@@ -1,74 +1,105 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orbit X</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#070b1d;color:#fff;padding-bottom:82px}
-header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#1e1b4b,#581c87);padding:14px 16px;display:flex;align-items:center}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#070b1d;color:#fff;padding-bottom:85px}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#1e1b4b,#581c87);padding:14px 16px;display:flex}
 .logo{font-size:27px;font-weight:900}.logo b{color:#ec4899}
 .icons{margin-left:auto;display:flex;gap:18px;font-size:23px}.icons span{cursor:pointer}
 main{max-width:620px;margin:auto;padding:14px}.page{display:none}.page.active{display:block}
-.card{background:rgba(30,27,75,.72);border:1px solid rgba(168,85,247,.35);border-radius:22px;padding:18px;margin:14px 0}
+.card{background:rgba(30,27,75,.75);border:1px solid rgba(168,85,247,.4);border-radius:22px;padding:18px;margin:14px 0}
 input,textarea{width:100%;background:#0f172a;color:#fff;border:1px solid #7c3aed;border-radius:15px;padding:14px;font-size:16px}
-.postBtn{background:linear-gradient(135deg,#ec4899,#7c3aed);color:#fff;border:0;border-radius:15px;padding:13px 22px;font-weight:bold;font-size:16px;cursor:pointer}
-.stories{display:flex;gap:15px;overflow:auto;padding:5px 2px}.story{text-align:center;font-size:12px;flex:none}
-.story img,.plus{width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid #ec4899}
-.plus{display:grid;place-items:center;background:#1e293b;font-size:32px}
+.btn{background:linear-gradient(135deg,#ec4899,#7c3aed);color:#fff;border:0;border-radius:15px;padding:13px 22px;font-weight:bold;font-size:16px;cursor:pointer}
+.stories{display:flex;gap:18px}.story{text-align:center;font-size:13px}
+.plus{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#1e293b;font-size:32px;border:3px solid #ec4899;cursor:pointer;margin-bottom:5px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-.head{display:flex;align-items:center;gap:11px}.avatar{width:50px;height:50px;border-radius:50%;object-fit:cover}
-.name{font-weight:bold}.verified{background:#0ea5e9;color:#fff;border-radius:50%;padding:1px 5px;font-size:12px}
-.time{color:#94a3b8;font-size:13px}.postImg{width:100%;border-radius:18px;margin-top:13px}
-.actions{display:flex;gap:24px;font-size:24px;margin-top:13px}.actions span{cursor:pointer}
-.composeIcons{display:flex;gap:22px;font-size:25px;align-items:center;margin-top:13px}
-.composeIcons span{cursor:pointer}.composeIcons button{margin-left:auto}
+.head{display:flex;align-items:center;gap:11px}.avatar{width:50px;height:50px;border-radius:50%;object-fit:cover;background:#7c3aed}
+.verified{background:#0ea5e9;border-radius:50%;padding:1px 5px;font-size:12px}.time{color:#94a3b8;font-size:13px}
+.postImg{width:100%;border-radius:18px;margin-top:13px}
+.actions{display:flex;gap:24px;font-size:23px;margin-top:13px}.actions span{cursor:pointer}
+.compose{display:flex;gap:22px;font-size:25px;align-items:center;margin-top:13px}.compose span{cursor:pointer}.compose button{margin-left:auto}
 nav{position:fixed;bottom:0;left:0;right:0;background:#0f172a;border-top:1px solid #581c87;display:flex;justify-content:space-around;padding:11px;z-index:30}
-nav span{text-align:center;font-size:12px;cursor:pointer;color:#cbd5e1}nav b{display:block;font-size:24px}
-nav .on{color:#ec4899}.add{background:linear-gradient(135deg,#ec4899,#7c3aed);width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:32px!important}
+nav span{text-align:center;font-size:12px;cursor:pointer;color:#cbd5e1}nav b{display:block;font-size:24px}nav .on{color:#ec4899}
+.add{background:linear-gradient(135deg,#ec4899,#7c3aed);width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:32px!important;color:#fff}
 .tabs{display:flex;gap:28px;justify-content:center;font-weight:bold;padding:12px}.tabs .on{color:#ec4899;border-bottom:3px solid #ec4899}
-.reel{position:relative;border-radius:24px;overflow:hidden;background:#000}.reel video{width:100%;height:72vh;object-fit:cover;display:block}
-.reelInfo{position:absolute;left:15px;bottom:18px;right:80px}.reelSide{position:absolute;right:14px;bottom:90px;text-align:center;font-size:29px;line-height:1.25}
-.follow{background:#ec4899;border:0;color:#fff;border-radius:20px;padding:7px 15px;font-weight:bold}
+.reel{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#581c87,#0f172a);min-height:72vh}
+.reel video{width:100%;height:72vh;object-fit:cover;display:none}
+.reelEmpty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.reelInfo{position:absolute;left:15px;bottom:18px;right:80px;display:none}
+.reelSide{position:absolute;right:14px;bottom:90px;text-align:center;font-size:29px;line-height:1.25;display:none}
 .cover{height:130px;border-radius:20px;background:linear-gradient(135deg,#ec4899,#7c3aed,#06b6d4);margin:-18px -18px 0}
-.setBtn{width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:rgba(15,23,42,.75);color:#fff;border:1px solid rgba(168,85,247,.35);border-radius:17px;padding:13px;margin:10px 0;font-size:16px;font-weight:bold;cursor:pointer}
+.setBtn{width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:rgba(15,23,42,.8);color:#fff;border:1px solid rgba(168,85,247,.4);border-radius:17px;padding:13px;margin:10px 0;font-size:16px;font-weight:bold;cursor:pointer}
 .setIcon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;flex:none}
 .setBtn i{margin-left:auto;font-style:normal;color:#94a3b8}
-</style>
-</head>
-<body>
+#login{position:fixed;inset:0;z-index:99;background:linear-gradient(160deg,#1e1b4b,#070b1d);display:grid;place-items:center;padding:20px}
+.loginBox{width:100%;max-width:400px;text-align:center}
+</style></head><body>
+
+<div id="login"><div class="loginBox">
+<h1 style="font-size:48px;margin:0">Orbit <span style="color:#ec4899">X</span></h1>
+<p style="color:#cbd5e1">Welcome Commander 🔥</p>
+<input id="loginName" value="Fatoh"><br><br>
+<input id="loginEmail" value="fatohdaniel41@gmail.com"><br><br>
+<button class="btn" style="width:100%" onclick="doLogin()">Login</button>
+<p style="color:#94a3b8;font-size:13px">You login only one time</p>
+</div></div>
+
 <header><div class="logo">Orbit <b>X</b></div><div class="icons">
 <span onclick="showPage('trending')">🔥</span><span onclick="showPage('search')">⌕</span>
-<span onclick="showPage('notifications')">♡</span><span onclick="showPage('settings')">⚙</span></div></header>
+<span onclick="showPage('notifications')">♡</span><span onclick="showPage('settings')">⚙</span>
+</div></header>
 
 <main>
 <section id="home" class="page active">
-<div class="stories" id="stories"></div>
-<div class="two"><button class="postBtn" onclick="showPage('friends')">👥 Friends</button>
-<button class="postBtn" onclick="showPage('chat')">💬 Chat</button></div>
-<div class="card"><div class="head"><img class="avatar" id="myAvatar"><textarea id="postText" rows="2" placeholder="What's happening in your orbit?"></textarea></div>
+<div class="stories">
+<div class="story"><div class="plus" onclick="pickMedia()">+</div>Create story</div>
+<div class="story"><div class="plus" style="border-color:#a855f7;font-size:27px" onclick="showPage('friends')">👥</div>Add friends</div>
+</div>
+<div class="two"><button class="btn" onclick="showPage('friends')">👥 Friends</button>
+<button class="btn" onclick="showPage('chat')">💬 Chat</button></div>
+<div class="card"><div class="head"><img class="avatar" id="myAvatar">
+<textarea id="postText" rows="2" placeholder="What's happening in your orbit?"></textarea></div>
 <img id="preview" class="postImg" style="display:none">
-<div class="composeIcons"><span onclick="pickMedia()">▧</span><span onclick="addEmoji()">☺</span>
-<span onclick="addPlace()">⌖</span><span onclick="pickMedia()">▷</span>
-<button class="postBtn" onclick="makePost()">Post</button></div></div>
+<div class="compose"><span onclick="pickMedia()">▧</span><span onclick="postText.value+=' 🔥'">☺</span>
+<span onclick="postText.value+=' 📍 Kumasi'">⌖</span><span onclick="pickMedia()">▷</span>
+<button class="btn" onclick="makePost()">Post</button></div></div>
 <div id="feed"></div>
 </section>
 
-<section id="reels" class="page"><div class="tabs"><span>Reels</span><span class="on">For You</span></div>
-<div class="reel"><video id="reelVideo" loop playsinline onclick="toggleReel()" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
-<div class="reelInfo"><div class="head"><img class="avatar" id="reelAvatar"><b id="reelName"></b><span class="verified">✔</span>
-<button class="follow" onclick="this.textContent='Following'">Follow</button></div><p id="reelCaption">My first Orbit X reel 🔥</p></div>
-<div class="reelSide">♡<br><small id="reelLikes">0</small><br>💬<br><small>0</small><br>
-<span onclick="shareApp()">➤</span><br>🔖</div></div></section>
+<section id="reels" class="page">
+<div class="tabs"><span>Reels</span><span class="on">For You</span></div>
+<div class="reel">
+<video id="reelVideo" loop playsinline onclick="toggleReel()"></video>
+<div class="reelEmpty" id="reelEmpty"><div>
+<div style="font-size:55px">🎬</div><h3>No reels yet</h3>
+<p style="color:#cbd5e1">Upload your first real reel</p>
+<button class="btn" onclick="pickMedia()">+ Upload Reel</button>
+</div></div>
+<div class="reelInfo" id="reelInfo"><div class="head">
+<img class="avatar" id="reelAvatar"><b id="reelName"></b><span class="verified">✔</span></div>
+<p id="reelCaption">My reel 🔥</p></div>
+<div class="reelSide" id="reelSide">
+<span id="reelHeart" onclick="likeReel()">♡</span><br><small id="reelLikes">0</small><br>
+💬<br><small>0</small><br><span onclick="shareApp()">➤</span>
+</div>
+</div>
+</section>
 
 <section id="profile" class="page"><div class="card" id="profileCard"></div></section>
 <section id="settings" class="page"></section>
-<section id="friends" class="page"><div class="card"><h2>👥 Friends</h2><div id="friendsList"></div></div></section>
+<section id="friends" class="page"><div class="card"><h2>👥 Add Friends</h2>
+<p style="color:#94a3b8">No friends yet. Invite your friends to Orbit X.</p>
+<button class="btn" style="width:100%" onclick="shareApp()">🔗 Invite Friends</button></div></section>
 <section id="chat" class="page"><div class="card"><h2>💬 Chat</h2><div id="chatBox"></div><br>
-<input id="chatText" placeholder="Message..."><br><br><button class="postBtn" style="width:100%" onclick="sendChat()">Send</button></div></section>
-<section id="search" class="page"><div class="card"><h2>⌕ Search People</h2><input placeholder="Search..." oninput="searchPeople(this.value)"><div id="searchList"></div></div></section>
-<section id="trending" class="page"><div class="card"><h2>🔥 Trending</h2><p>#OrbitX</p><p>#Commander</p><p>#Ghana</p></div></section>
-<section id="notifications" class="page"><div class="card"><h2>♡ Notifications</h2><p>Welcome to Orbit X 🔥</p></div></section>
+<input id="chatText" placeholder="Message..."><br><br>
+<button class="btn" style="width:100%" onclick="sendChat()">Send</button></div></section>
+<section id="search" class="page"><div class="card"><h2>⌕ Search People</h2>
+<input placeholder="Search..."><p style="color:#94a3b8">No people yet. Invite friends first.</p></div></section>
+<section id="trending" class="page"><div class="card"><h2>🔥 Trending</h2>
+<p>#OrbitX</p><p>#Commander</p><p>#Ghana</p></div></section>
+<section id="notifications" class="page"><div class="card"><h2>♡ Notifications</h2>
+<p>Welcome to Orbit X 🔥</p></div></section>
 </main>
 
 <nav>
@@ -80,22 +111,25 @@ nav .on{color:#ec4899}.add{background:linear-gradient(135deg,#ec4899,#7c3aed);wi
 </nav>
 
 <script>
-let myName=localStorage.name||"Fatoh";
-let myPhoto=localStorage.photo||"https://i.pravatar.cc/300?img=12";
-let myEmail=localStorage.email||"fatohdaniel41@gmail.com";
-let posts=JSON.parse(localStorage.posts||"[]"),picked="";
-let people=[{name:"Fatoh",photo:myPhoto},{name:"Commander",photo:"https://i.pravatar.cc/300?img=13"}];
+let myName=localStorage.getItem("name")||"Fatoh";
+let myEmail=localStorage.getItem("email")||"fatohdaniel41@gmail.com";
+let sp=localStorage.getItem("photo")||"";
+let myPhoto=(!sp||sp.includes("pravatar"))?"https://ui-avatars.com/api/?name=F&background=7c3aed&color=fff&size=300":sp;
+let posts=[];try{posts=JSON.parse(localStorage.getItem("posts")||"[]").filter(p=>!String(p.photo).includes("pravatar"))}catch(e){}
+let picked="",reelLiked=false;
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function save(){localStorage.name=myName;localStorage.photo=myPhoto;localStorage.posts=JSON.stringify(posts)}
+function save(){localStorage.setItem("name",myName);localStorage.setItem("email",myEmail);
+localStorage.setItem("photo",myPhoto);localStorage.setItem("posts",JSON.stringify(posts))}
+function doLogin(){myName=loginName.value.trim()||"Fatoh";myEmail=loginEmail.value.trim()||myEmail;
+localStorage.setItem("orbitLoggedIn","yes");save();login.style.display="none";start();showPage("home")}
+function signOut(){localStorage.removeItem("orbitLoggedIn");location.reload()}
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 document.getElementById(id).classList.add("active");
 document.querySelectorAll("nav span").forEach(n=>n.classList.remove("on"));
 let n=document.getElementById("nav-"+id);if(n)n.classList.add("on");
 if(id=="profile")loadProfile();if(id=="settings")loadSettings();window.scrollTo(0,0)}
-function loadStories(){stories.innerHTML=`<div class="story"><div class="plus" onclick="pickMedia()">+</div>Your story</div>`+
-people.map(p=>`<div class="story"><img src="${p.photo}"><br>${esc(p.name)}</div>`).join("")}
 function loadFeed(){feed.innerHTML=posts.length?posts.map((p,i)=>`<div class="card">
-<div class="head"><img class="avatar" src="${p.photo}"><div><div class="name">${esc(p.name)} <span class="verified">✔</span></div>
+<div class="head"><img class="avatar" src="${p.photo}"><div><b>${esc(p.name)}</b> <span class="verified">✔</span>
 <div class="time">${p.date}</div></div></div><p>${esc(p.text)}</p>
 ${p.img?`<img class="postImg" src="${p.img}">`:""}
 <div class="actions"><span onclick="likePost(${i})" style="color:${p.liked?"#ec4899":"#fff"}">♡ ${p.likes}</span>
@@ -104,28 +138,31 @@ ${p.comments.map(c=>`<p>💬 ${esc(c)}</p>`).join("")}</div>`).join("")
 :`<div class="card">No posts yet. Make your first post 🔥</div>`}
 function pickMedia(){let f=document.createElement("input");f.type="file";f.accept="image/*,video/*";
 f.onchange=()=>{let file=f.files[0];if(!file)return;
-if(file.type.startsWith("video")){reelVideo.src=URL.createObjectURL(file);showPage("reels");reelVideo.play();return}
+if(file.type.startsWith("video")){
+reelVideo.src=URL.createObjectURL(file);reelVideo.style.display="block";
+reelEmpty.style.display="none";reelInfo.style.display="block";reelSide.style.display="block";
+showPage("reels");reelVideo.play();return}
 let img=new Image();img.onload=()=>{let c=document.createElement("canvas"),s=Math.min(1,800/img.width);
 c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);
 picked=c.toDataURL("image/jpeg",.75);preview.src=picked;preview.style.display="block";showPage("home")};
 img.src=URL.createObjectURL(file)};f.click()}
 function makePost(){if(!postText.value.trim()&&!picked)return alert("Write something or add photo");
 posts.unshift({name:myName,photo:myPhoto,text:postText.value,img:picked,likes:0,liked:false,comments:[],date:new Date().toLocaleString()});
-postText.value="";picked="";preview.style.display="none";save();loadFeed();loadProfile()}
+postText.value="";picked="";preview.style.display="none";save();loadFeed()}
 function likePost(i){posts[i].liked=!posts[i].liked;posts[i].likes+=posts[i].liked?1:-1;save();loadFeed()}
 function commentPost(i){let c=prompt("Comment");if(c){posts[i].comments.push(c);save();loadFeed()}}
-function addEmoji(){postText.value+=" 🔥"}function addPlace(){postText.value+=" 📍 Kumasi"}
-function toggleReel(){reelVideo.paused?reelVideo.play():reelVideo.pause()}
-function shareApp(){navigator.share?navigator.share({title:"Orbit X",text:"Join me on Orbit X 🔥",url:location.href}):alert("Copy link: "+location.href)}
-function invite(){shareApp()}
+function toggleReel(){if(reelVideo.src)reelVideo.paused?reelVideo.play():reelVideo.pause()}
+function likeReel(){reelLiked=!reelLiked;reelHeart.textContent=reelLiked?"♥":"♡";
+reelHeart.style.color=reelLiked?"#ec4899":"#fff";reelLikes.textContent=reelLiked?1:0}
+function shareApp(){navigator.share?navigator.share({title:"Orbit X",text:"Join me on Orbit X 🔥",url:location.href}):alert(location.href)}
 function pickProfilePhoto(){let f=document.createElement("input");f.type="file";f.accept="image/*";
 f.onchange=()=>{let img=new Image();img.onload=()=>{let c=document.createElement("canvas"),s=Math.min(1,400/img.width);
 c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-myPhoto=c.toDataURL("image/jpeg",.75);save();start();alert("Profile photo saved ✅")};
+myPhoto=c.toDataURL("image/jpeg",.75);save();start();loadProfile();alert("Profile photo saved ✅")};
 img.src=URL.createObjectURL(f.files[0])};f.click()}
 function loadProfile(){profileCard.innerHTML=`<div class="cover"></div>
 <div style="text-align:center;margin-top:-58px">
-<img onclick="pickProfilePhoto()" style="width:115px;height:115px;border-radius:50%;object-fit:cover;border:4px solid #0f172a;cursor:pointer" src="${myPhoto}">
+<img onclick="pickProfilePhoto()" src="${myPhoto}" style="width:115px;height:115px;border-radius:50%;object-fit:cover;border:4px solid #0f172a;cursor:pointer;background:#7c3aed">
 <h2 style="margin:6px">${esc(myName)} <span class="verified">✔</span></h2>
 <p style="color:#94a3b8">@${esc(myName.toLowerCase().replaceAll(" ",""))} • Tap photo to change 📸</p>
 <div style="display:flex;justify-content:center;gap:38px;margin:18px 0">
@@ -133,31 +170,24 @@ function loadProfile(){profileCard.innerHTML=`<div class="cover"></div>
 <div><b style="font-size:21px">0</b><br><span style="color:#94a3b8">Followers</span></div>
 <div><b style="font-size:21px">0</b><br><span style="color:#94a3b8">Following</span></div></div></div>
 <input id="pName" value="${esc(myName)}"><br><br>
-<button class="postBtn" style="width:100%" onclick="saveProfile()">Save Profile</button><br><br>
-<button class="postBtn" style="width:100%;background:transparent;border:2px solid #a855f7" onclick="showPage('settings')">Edit Profile</button><br><br>
-<button class="postBtn" style="width:100%" onclick="signOut()">Sign Out</button>`}
-function saveProfile(){myName=pName.value.trim()||myName;save();start();alert("Profile saved ✅")}
-function signOut(){if(confirm("Sign out?"))alert("Signed out")}
+<button class="btn" style="width:100%" onclick="saveProfile()">Save Profile</button><br><br>
+<button class="btn" style="width:100%;background:transparent;border:2px solid #a855f7" onclick="showPage('settings')">Edit Profile</button><br><br>
+<button class="btn" style="width:100%" onclick="signOut()">Sign Out</button>`}
+function saveProfile(){myName=pName.value.trim()||myName;save();start();loadProfile();alert("Profile saved ✅")}
 function loadSettings(){let rows=[["👤","#a855f7","Edit Profile","showPage('profile')"],
-["🔗","#ec4899","Invite Friends","invite()"],["♡","#f43f5e","Notifications","showPage('notifications')"],
+["🔗","#ec4899","Invite Friends","shareApp()"],["♡","#f43f5e","Notifications","showPage('notifications')"],
 ["👥","#06b6d4","Friends","showPage('friends')"],["💬","#22c55e","Chat","showPage('chat')"],
 ["⌕","#f59e0b","Search People","showPage('search')"],["🔥","#ef4444","Trending","showPage('trending')"],
 ["🚀","#7c3aed","About Orbit X","alert('Orbit X 🔥')"],["🚪","#fb7185","Sign Out","signOut()"]];
 settings.innerHTML=`<div class="card"><h2>⚙ Settings</h2>
-<div class="head"><img class="avatar" src="${myPhoto}"><div><div class="name">${esc(myName)} <span class="verified">✔</span></div>
+<div class="head"><img class="avatar" src="${myPhoto}"><div><b>${esc(myName)}</b> <span class="verified">✔</span>
 <div class="time">${esc(myEmail)}</div></div></div><br>`+
 rows.map(r=>`<button class="setBtn" onclick="${r[3]}"><span class="setIcon" style="background:${r[1]}">${r[0]}</span>${r[2]}<i>›</i></button>`).join("")+`</div>`}
-function personRow(p){return `<div class="head" style="margin:15px 0"><img class="avatar" src="${p.photo}">
-<b>${esc(p.name)}</b><button class="follow" style="margin-left:auto" onclick="this.textContent='Following'">Follow</button></div>`}
-function searchPeople(q){searchList.innerHTML=people.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())).map(personRow).join("")}
 function sendChat(){if(chatText.value.trim()){chatBox.innerHTML+=`<p style="text-align:right"><span style="background:#7c3aed;padding:10px 14px;border-radius:18px">${esc(chatText.value)}</span></p>`;chatText.value=""}}
-function start(){myAvatar.src=myPhoto;reelAvatar.src=myPhoto;reelName.textContent=myName;
-loadStories();loadFeed();loadProfile();loadSettings();
-friendsList.innerHTML=people.map(personRow).join("");searchPeople("")}
+function start(){myAvatar.src=myPhoto;reelAvatar.src=myPhoto;reelName.textContent=myName;loadFeed();loadProfile();loadSettings()}
+if(localStorage.getItem("orbitLoggedIn")=="yes")login.style.display="none";
 start();
-</script>
-</body>
-</html>
+</script></body></html>
   
                                                                                                                                                                                                                                                                                               
                                                                                                                                                                                                                                                                                              
