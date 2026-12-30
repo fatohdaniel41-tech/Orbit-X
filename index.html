@@ -7,44 +7,46 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;max-width:100%}
 html,body{width:100%;overflow-x:hidden}
-body{margin:0;background:#07071a;color:#fff;padding-bottom:85px}
-button{border:1px solid rgba(168,85,247,.5);background:linear-gradient(145deg,#1e1b3a,#0f0f26);color:#fff;border-radius:999px;padding:10px 14px;font-weight:800;font-size:14px;box-shadow:0 0 14px rgba(168,85,247,.35)}
-button:active{transform:scale(.94)}
-header{position:sticky;top:0;background:#0b0b24;padding:12px;z-index:5}
+body{margin:0;background:#f0f2f5;color:#050505;padding-bottom:85px}
+button{border:0;background:#e4e6eb;color:#050505;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px}
+button:active{transform:scale(.94);background:#d8dadf}
+header{position:sticky;top:0;background:#fff;padding:10px 12px;z-index:5;box-shadow:0 1px 6px rgba(0,0,0,.15)}
 .top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:26px;font-weight:900}.logo span{color:#c026d3}
-.icons{display:flex;gap:7px}.icon{width:40px;height:40px;padding:0;border-radius:50%}
-.tabs{display:flex;gap:8px;margin-top:12px}.tabs button{flex:1}
-.active,.post{background:linear-gradient(90deg,#7c3aed,#d946ef)!important}
-.card{margin:12px;padding:15px;background:#12122b;border:1px solid #2e1065;border-radius:22px}
+.logo{font-size:28px;font-weight:900;color:#1877f2;letter-spacing:-1px}
+.icons{display:flex;gap:7px}.icon{width:40px;height:40px;padding:0;border-radius:50%;font-size:17px}
+.tabs{display:flex;gap:8px;margin-top:10px}.tabs button{flex:1;border-radius:8px;background:#fff;color:#65676b}
+.tabs button:active{color:#1877f2}
+.active,.post{background:#1877f2!important;color:#fff!important}
+.card{margin:10px 0;padding:14px;background:#fff}
 .page{display:none}
 .mind{display:flex;gap:10px;align-items:center}
-.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ec4899);display:grid;place-items:center;font-weight:900;flex:none}
-input{flex:1;min-width:0;padding:13px;border:0;border-radius:25px;background:#1e1b3a;color:#fff}
+.avatar{width:42px;height:42px;border-radius:50%;background:#1877f2;color:#fff;display:grid;place-items:center;font-weight:900;flex:none}
+input{flex:1;min-width:0;padding:12px 14px;border:0;border-radius:25px;background:#f0f2f5;color:#050505;font-size:15px}
 .actions,.postbtns{display:flex;gap:8px;margin-top:12px}
 .actions button,.postbtns button{flex:1}
-.stories{display:flex;gap:14px;padding:4px 14px}
-.story{text-align:center;font-size:13px;background:none;border:0;box-shadow:none}
-.ring{width:66px;height:66px;padding:3px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#ec4899)}
-.ring div{width:100%;height:100%;border-radius:50%;background:#1e1b3a;display:grid;place-items:center;font-size:25px}
-.posthead{display:flex;gap:10px;align-items:center}.posthead small{color:#aaa}
-.postimg{width:100%;border-radius:18px;margin-top:12px}
-.msg{padding:10px 13px;border-radius:18px;margin:7px 0;max-width:80%;width:fit-content}
-.me{background:linear-gradient(90deg,#7c3aed,#d946ef);margin-left:auto}
-nav{position:fixed;left:0;right:0;bottom:0;height:72px;background:#0b0b24;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #2e1065;z-index:5}
-nav button{background:none;border:0;box-shadow:none;padding:4px;font-size:21px}
+.postbtns{border-top:1px solid #ddd;padding-top:8px}
+.postbtns button{background:#fff;color:#65676b;border-radius:6px}
+.stories{display:flex;gap:10px;padding:10px;background:#fff;overflow-x:auto}
+.story{width:105px;height:180px;border-radius:14px;background:linear-gradient(#1877f2,#42b883);color:#fff;text-align:center;padding-top:120px;font-weight:700;flex:none}
+.posthead{display:flex;gap:10px;align-items:center}.posthead small{color:#65676b}
+.postimg{width:100%;margin-top:12px}
+.msg{padding:9px 13px;border-radius:18px;margin:7px 0;max-width:80%;width:fit-content}
+.me{background:#1877f2;color:#fff;margin-left:auto}
+nav{position:fixed;left:0;right:0;bottom:0;height:62px;background:#fff;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #ddd;z-index:5}
+nav button{background:#fff;padding:4px;font-size:22px;color:#65676b}
 nav small{display:block;font-size:11px}
-.plus{width:54px;height:54px;border-radius:50%!important;background:linear-gradient(135deg,#7c3aed,#d946ef)!important;margin-top:-26px}
+.plus{width:48px;height:48px;border-radius:50%!important;background:#1877f2!important;color:#fff!important}
+.grey{color:#65676b}
 </style>
 </head>
 <body>
 
 <header>
-<div class="top"><div class="logo">Orbit <span>X</span></div>
+<div class="top"><div class="logo">orbit x</div>
 <div class="icons">
 <button class="icon" onclick="showPage('videoPage')">🎥</button>
 <button class="icon" onclick="showPage('searchPage')">🔍</button>
-<button class="icon" onclick="showPage('notifyPage')">♡</button>
+<button class="icon" onclick="showPage('notifyPage')">🔔</button>
 <button class="icon" onclick="showPage('marketPage')">🛍️</button>
 </div></div>
 <div class="tabs">
@@ -54,46 +56,38 @@ nav small{display:block;font-size:11px}
 </div>
 </header>
 
-<section id="videoPage" class="card page"><h3>🎥 Video Call</h3><p>No calls yet</p><button class="post" onclick="alert('Calling...')">Start Call</button></section>
-
-<section id="searchPage" class="card page"><h3>🔍 Search</h3><div class="mind"><input id="searchText" placeholder="Search..."><button class="post" onclick="doSearch()">Search</button></div><p id="searchResult"></p></section>
-
-<section id="notifyPage" class="card page"><h3>♡ Notifications</h3><p style="color:#aaa">No notifications yet</p></section>
-
-<section id="friendsPage" class="card page"><h3>👥 Friends</h3><p style="color:#aaa">No friends yet</p><div class="mind"><input id="friendName" placeholder="Friend name"><button class="post" onclick="addFriend()">Add</button></div><div id="friendList"></div></section>
-
-<section id="settingsPage" class="card page"><h3>⚙️ Settings</h3><div class="actions"><button onclick="document.body.style.background='#000'">🌙 Dark</button><button onclick="document.body.style.background='#1e1b3a'">💜 Purple</button></div><div class="actions"><button onclick="alert('Logged out')">🚪 Logout</button></div></section>
+<section id="videoPage" class="card page"><h3>🎥 Video Call</h3><p class="grey">No calls yet</p><button class="post" onclick="alert('Calling...')">Start Call</button></section>
+<section id="searchPage" class="card page"><h3>🔍 Search</h3><div class="mind"><input id="searchText" placeholder="Search Orbit X"><button class="post" onclick="doSearch()">Search</button></div><p id="searchResult"></p></section>
+<section id="notifyPage" class="card page"><h3>🔔 Notifications</h3><p class="grey">No notifications yet</p></section>
+<section id="friendsPage" class="card page"><h3>👥 Friends</h3><div class="mind"><input id="friendName" placeholder="Friend name"><button class="post" onclick="addFriend()">Add</button></div><div id="friendList"></div></section>
+<section id="settingsPage" class="card page"><h3>⚙️ Settings</h3><div class="actions"><button onclick="darkMode()">🌙 Dark Mode</button><button onclick="alert('Logged out')">🚪 Logout</button></div></section>
 
 <section id="chatPage" class="card page">
-<h3>💬 Chat</h3><p style="color:#aaa">🔒 Private = only you + that person</p>
+<h3>💬 Chats</h3><p class="grey">🔒 Private = only you + that person</p>
 <div class="actions"><button onclick="showPrivate()">👤 Private Chat</button><button class="post" onclick="createGroup()">👥 Create Group</button></div>
 <div id="people"></div><div id="groups"></div>
 <div id="chatBox" style="display:none;margin-top:16px"><h4 id="chatTitle"></h4><div id="msgs" style="min-height:120px"></div>
-<div class="mind"><input id="chatText" placeholder="Type message..."><button class="post" onclick="sendMsg()">Send</button></div></div>
+<div class="mind"><input id="chatText" placeholder="Aa"><button class="post" onclick="sendMsg()">Send</button></div></div>
 </section>
 
-<section id="reelsPage" class="card page"><h3>🎬 Reels</h3><p style="color:#aaa">No reels yet</p><button class="post" onclick="pickVideo()">Upload Reel</button></section>
-
-<section id="marketPage" class="card page"><h3>🛒 Market</h3><p style="color:#aaa">No items yet</p><div class="mind"><input id="itemName" placeholder="Item name"><button class="post" onclick="addItem()">Sell</button></div><div id="items"></div></section>
-
-<section id="profilePage" class="card page"><div class="avatar" style="width:80px;height:80px;font-size:30px">U</div><h3>You</h3><p style="color:#aaa">Orbit X user</p><button class="post" onclick="editProfile()">✏️ Edit Profile</button></section>
+<section id="reelsPage" class="card page"><h3>🎬 Reels</h3><p class="grey">No reels yet</p><button class="post" onclick="pickVideo()">Upload Reel</button></section>
+<section id="marketPage" class="card page"><h3>🛒 Marketplace</h3><div class="mind"><input id="itemName" placeholder="Item name"><button class="post" onclick="addItem()">Sell</button></div><div id="items"></div></section>
+<section id="profilePage" class="card page"><div class="avatar" style="width:90px;height:90px;font-size:34px">U</div><h2>You</h2><button class="post" onclick="editProfile()">✏️ Edit Profile</button></section>
 
 <div id="homePage">
 <section class="card">
 <div class="mind"><div class="avatar">U</div><input id="text" placeholder="What's on your mind?"></div>
 <div id="preview"></div>
 <div class="actions">
-<button onclick="pickPicture()">🖼️ Picture</button>
-<button onclick="pickVideo()">🎬 Video</button>
+<button onclick="pickVideo()">🎥 Live</button>
+<button onclick="pickPicture()">🖼️ Photo</button>
 <button class="post" onclick="addPost()">Post</button>
 </div>
 <input type="file" id="picInput" accept="image/*" hidden onchange="showFile(this,'img')">
 <input type="file" id="vidInput" accept="video/*" hidden onchange="showFile(this,'video')">
 </section>
 
-<div class="stories">
-<button class="story" onclick="pickPicture()"><div class="ring"><div>➕</div></div>Your story</button>
-</div>
+<div class="stories"><div class="story" onclick="pickPicture()">➕<br>Create story</div></div>
 <main id="feed"></main>
 </div>
 
@@ -108,44 +102,36 @@ nav small{display:block;font-size:11px}
 <script>
 let currentChat="",chats={},mediaHTML="";
 function hidePages(){document.querySelectorAll(".page").forEach(function(p){p.style.display="none"})}
-function showPage(id){hidePages();document.getElementById("homePage").style.display="none";let p=document.getElementById(id);p.style.display="block";p.scrollIntoView({behavior:"smooth"})}
-function goHome(){hidePages();document.getElementById("homePage").style.display="block";window.scrollTo({top:0,behavior:"smooth"})}
+function showPage(id){hidePages();document.getElementById("homePage").style.display="none";let p=document.getElementById(id);p.style.display="block";window.scrollTo(0,0)}
+function goHome(){hidePages();document.getElementById("homePage").style.display="block";window.scrollTo(0,0)}
+function darkMode(){document.body.style.background="#18191a";document.body.style.color="#fff"}
 function doSearch(){let t=document.getElementById("searchText").value;document.getElementById("searchResult").textContent=t?"No result for: "+t:"Type something"}
 function addFriend(){let n=document.getElementById("friendName").value.trim();if(!n)return;document.getElementById("friendList").innerHTML+="<div class='actions'><button onclick=\"openPrivate('"+n+"')\">👤 "+n+" 💬</button></div>";document.getElementById("friendName").value=""}
 function addItem(){let n=document.getElementById("itemName").value.trim();if(!n)return;document.getElementById("items").innerHTML+="<div class='card'>🛍️ "+n+"</div>";document.getElementById("itemName").value=""}
 function editProfile(){let n=prompt("Your name?");if(n)alert("Saved: "+n)}
 function pickPicture(){document.getElementById("picInput").click()}
 function pickVideo(){document.getElementById("vidInput").click()}
-function showFile(input,type){
- let file=input.files[0];if(!file)return;
- let url=URL.createObjectURL(file);
- mediaHTML=type=="img"?"<img class='postimg' src='"+url+"'>":"<video class='postimg' controls src='"+url+"'></video>";
- document.getElementById("preview").innerHTML=mediaHTML;
- goHome();
-}
-function showPrivate(){
- let list=document.getElementById("friendList").innerHTML;
- document.getElementById("people").innerHTML=list?list:"<p style='color:#aaa'>Add friend first in Friends</p>";
-}
-function openPrivate(name){showPage("chatPage");currentChat="private_"+name;openBox("🔒 "+name)}
-function createGroup(){let name=prompt("Group name?");if(!name)return;document.getElementById("groups").innerHTML+="<div class='actions'><button onclick=\"openGroup('"+name+"')\">👥 "+name+"</button></div>";openGroup(name)}
-function openGroup(name){currentChat="group_"+name;openBox("👥 "+name)}
-function openBox(title){document.getElementById("chatBox").style.display="block";document.getElementById("chatTitle").textContent=title;if(!chats[currentChat])chats[currentChat]=[];renderMsgs()}
+function showFile(input,type){let f=input.files[0];if(!f)return;let url=URL.createObjectURL(f);mediaHTML=type=="img"?"<img class='postimg' src='"+url+"'>":"<video class='postimg' controls src='"+url+"'></video>";document.getElementById("preview").innerHTML=mediaHTML;goHome()}
+function showPrivate(){let l=document.getElementById("friendList").innerHTML;document.getElementById("people").innerHTML=l?l:"<p class='grey'>Add friend first</p>"}
+function openPrivate(n){showPage("chatPage");currentChat="private_"+n;openBox("🔒 "+n)}
+function createGroup(){let n=prompt("Group name?");if(!n)return;document.getElementById("groups").innerHTML+="<div class='actions'><button onclick=\"openGroup('"+n+"')\">👥 "+n+"</button></div>";openGroup(n)}
+function openGroup(n){currentChat="group_"+n;openBox("👥 "+n)}
+function openBox(t){document.getElementById("chatBox").style.display="block";document.getElementById("chatTitle").textContent=t;if(!chats[currentChat])chats[currentChat]=[];renderMsgs()}
 function renderMsgs(){document.getElementById("msgs").innerHTML=chats[currentChat].map(function(m){return "<div class='msg me'>"+m+"</div>"}).join("")}
 function sendMsg(){let t=document.getElementById("chatText").value.trim();if(!t||!currentChat)return;chats[currentChat].push(t);document.getElementById("chatText").value="";renderMsgs()}
-function like(b){b.textContent=b.textContent.includes("❤️")?"👍 Like":"❤️ Liked"}
+function like(b){b.textContent=b.textContent.includes("❤️")?"👍 Like":"❤️ Liked";b.style.color="#1877f2"}
 function commentBtn(b){let c=prompt("Comment?");if(c)b.parentElement.insertAdjacentHTML("beforebegin","<p>💬 "+c+"</p>")}
 function shareBtn(){if(navigator.share)navigator.share({title:"Orbit X",url:location.href});else alert("Link copied")}
 function addPost(){
  let t=document.getElementById("text").value.trim();
- if(!t&&!mediaHTML)return alert("Write something or add picture/video");
- document.getElementById("feed").insertAdjacentHTML("afterbegin",
- "<section class='card'><div class='posthead'><div class='avatar'>U</div><div><b>You</b><br><small>Now</small></div></div><p>"+t+"</p>"+mediaHTML+"<div class='postbtns'><button onclick='like(this)'>👍 Like</button><button onclick='commentBtn(this)'>💬 Comment</button><button onclick='shareBtn()'>↗️ Share</button></div></section>");
+ if(!t&&!mediaHTML)return alert("Write something first");
+ document.getElementById("feed").insertAdjacentHTML("afterbegin","<section class='card'><div class='posthead'><div class='avatar'>U</div><div><b>You</b><br><small>Just now • 🌍</small></div></div><p>"+t+"</p>"+mediaHTML+"<div class='postbtns'><button onclick='like(this)'>👍 Like</button><button onclick='commentBtn(this)'>💬 Comment</button><button onclick='shareBtn()'>↗️ Share</button></div></section>");
  document.getElementById("text").value="";document.getElementById("preview").innerHTML="";mediaHTML="";
 }
 </script>
 </body>
 </html>
+
 
 
 
