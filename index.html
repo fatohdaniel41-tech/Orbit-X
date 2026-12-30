@@ -44,6 +44,10 @@ nav .create span{font-size:32px;line-height:1}
 <main>
 <section id="home" class="page active">
 <div class="stories" id="stories"></div>
+<div style="display:flex;gap:10px;margin-bottom:12px">
+<button class="postBtn" style="flex:1" onclick="showPage('friends')">👥 Friends</button>
+<button class="postBtn" style="flex:1" onclick="showPage('chat')">💬 Chat</button>
+</div>
 <div class="card">
 <div class="compose"><img class="avatar" id="myAvatar" src="https://i.pravatar.cc/150?img=13">
 <input id="postText" placeholder="What's happening in your orbit?"></div>
@@ -51,22 +55,17 @@ nav .create span{font-size:32px;line-height:1}
 </div>
 <div id="feed"><div class="card">Loading...</div></div>
 </section>
-  <section id="reels" class="page"><div class="card"><h2>▶ Reels</h2><p>Video reels will load here.</p></div></section>
 
+<section id="reels" class="page"><div class="card"><h2>▶ Reels</h2><p>Video reels will load here.</p></div></section>
 <section id="create" class="page"><div class="card"><h2>Create Post</h2>
 <textarea id="createText" placeholder="Write something..."></textarea><br><br>
 <button class="postBtn" onclick="addPost2()">Post</button></div></section>
-
 <section id="chat" class="page"><div class="card" id="chatCard"><h2>💬 Chat</h2><p>Loading people...</p></div></section>
-
 <section id="profile" class="page"><div class="card" id="profileCard"><h2>Profile</h2><p>Loading...</p></div></section>
-
 <section id="trending" class="page"><div class="card"><h2>🔥 Trending</h2><p>Most liked posts coming here.</p></div></section>
-
 <section id="search" class="page"><div class="card" id="searchCard"><h2>🔎 People</h2><p>Loading...</p></div></section>
-
 <section id="notifications" class="page"><div class="card" id="notifCard"><h2>Notifications</h2><p>Loading...</p></div></section>
-
+<section id="friends" class="page"><div class="card" id="friendsCard"><h2>👥 Friends</h2><p>Loading...</p></div></section>
 <section id="settings" class="page"><div class="card"><h2>⚙ Settings</h2>
 <button class="postBtn" onclick="signOut()">Sign Out</button></div></section>
 </main>
@@ -97,12 +96,12 @@ window.onerror=function(m,s,l){alert("Error line "+l+": "+m)};
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");scrollTo(0,0)}
 
 const firebaseConfig={
-apiKey:"PASTE_OLD_API_KEY",
-authDomain:"PASTE_OLD_AUTH_DOMAIN",
-projectId:"PASTE_OLD_PROJECT_ID",
-storageBucket:"PASTE_OLD_STORAGE_BUCKET",
-messagingSenderId:"PASTE_OLD_SENDER_ID",
-appId:"PASTE_OLD_APP_ID"
+apiKey:"AIzaSyC8k-EcijFSBKM9uH0JhPuHcltc1i169QU",
+authDomain:"orbit-x-adbf9.firebaseapp.com",
+projectId:"orbit-x-adbf9",
+storageBucket:"orbit-x-adbf9.firebasestorage.app",
+messagingSenderId:"486206973432",
+appId:"1:486206973432:web:f80417d8ea77515144a20d"
 };
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore();
@@ -113,7 +112,6 @@ async function signUp(){try{
 let r=await auth.createUserWithEmailAndPassword(gEmail.value,gPass.value);
 await db.collection("users").doc(r.user.uid).set({name:gName.value||"Commander",email:gEmail.value,photo:myPhoto,created:Date.now()});
 }catch(e){gMsg.textContent=e.message}}
-
 async function signIn(){try{await auth.signInWithEmailAndPassword(gEmail.value,gPass.value)}catch(e){gMsg.textContent=e.message}}
 function signOut(){auth.signOut()}
 
@@ -124,7 +122,8 @@ if(d.exists){myName=d.data().name||myName;myPhoto=d.data().photo||myPhoto}}catch
 myAvatar.src=myPhoto;
 loadFeed();loadStories();loadPeople();loadProfile();loadNotifications();
 });
-  document.querySelector("main").insertAdjacentHTML("beforeend",`
+
+document.querySelector("main").insertAdjacentHTML("beforeend",`
 <section id="chatRoom" class="page"><div class="card">
 <button class="postBtn" onclick="showPage('chat')">← Back</button>
 <h2 id="chatTitle">Chat</h2>
@@ -186,10 +185,9 @@ html+=`<div class="head" style="margin:14px 0"><img class="avatar" src="${esc(u.
 <button class="postBtn" onclick="openChat('${doc.id}','${esc(u.name||"User")}')">💬</button></div>`});
 searchCard.innerHTML="<h2>🔎 People</h2>"+(html||"<p>No other people yet.</p>");
 chatCard.innerHTML="<h2>💬 Chat</h2>"+(html||"<p>No other people yet.</p>");
-if(document.getElementById("friendsCard"))friendsCard.innerHTML="<h2>👥 Friends</h2>"+(html||"<p>No friends yet.</p>");
+friendsCard.innerHTML="<h2>👥 Friends</h2>"+(html||"<p>No friends yet.</p>");
 });
 }
-
 async function followUser(id){
 await db.collection("users").doc(me.uid).collection("following").doc(id).set({created:Date.now()});
 await db.collection("users").doc(id).collection("notifications").add({text:myName+" followed you",created:Date.now()});
