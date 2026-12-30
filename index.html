@@ -1,58 +1,86 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit X</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#070b1d;color:#fff;padding-bottom:85px}
-header{position:sticky;top:0;background:linear-gradient(135deg,#1e1b4b,#581c87);padding:15px;display:flex;z-index:5}
-.logo{font-size:27px;font-weight:900}.logo b{color:#ec4899}.icons{margin-left:auto;font-size:22px;letter-spacing:12px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;color:#fff;padding-bottom:85px;background:radial-gradient(circle at 20% 0,#581c87 0,transparent 35%),radial-gradient(circle at 90% 20%,#9d174d 0,transparent 30%),#050816}
+header{position:sticky;top:0;background:rgba(30,27,75,.9);backdrop-filter:blur(14px);border-bottom:1px solid #ec489955;padding:15px;display:flex;z-index:5}
+.logo{font-size:27px;font-weight:900;text-shadow:0 0 18px #ec4899}.logo b{color:#ec4899}
+.icons{margin-left:auto;font-size:22px;letter-spacing:10px}.icons span{position:relative;cursor:pointer}
+.badge{position:absolute;top:-7px;right:-9px;background:#ef4444;color:#fff;font-size:11px;letter-spacing:0;border-radius:50%;padding:2px 6px}
 main{max-width:620px;margin:auto;padding:14px}.page{display:none}.page.active{display:block}
-.card{background:rgba(30,27,75,.78);border:1px solid #a855f766;border-radius:22px;padding:18px;margin:14px 0}
+.card{background:linear-gradient(145deg,rgba(49,46,129,.82),rgba(15,23,42,.92));border:1px solid #a855f766;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0009}
 input,textarea{width:100%;background:#0f172a;color:#fff;border:1px solid #7c3aed;border-radius:15px;padding:14px;font-size:16px;margin:6px 0}
-.btn{background:linear-gradient(135deg,#ec4899,#7c3aed);color:#fff;border:0;border-radius:15px;padding:13px 20px;font-weight:bold}
-.stories{display:flex;gap:18px}.story{text-align:center;font-size:13px}
-.plus{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#1e293b;font-size:30px;border:3px solid #ec4899;margin-bottom:5px;overflow:hidden}
+.btn{background:linear-gradient(135deg,#ec4899,#7c3aed);color:#fff;border:0;border-radius:15px;padding:13px 20px;font-weight:bold;box-shadow:0 8px 22px #ec489955}.btn:active{transform:scale(.96)}
+.stories{display:flex;gap:18px;overflow-x:auto;padding:4px}.story{text-align:center;font-size:13px;flex:none;cursor:pointer}
+.plus{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#1e293b;font-size:30px;border:3px solid #ec4899;margin-bottom:5px;overflow:hidden;box-shadow:0 0 22px #ec4899}
 .plus img{width:100%;height:100%;object-fit:cover}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.two .btn{width:100%}
 .head{display:flex;gap:11px;align-items:center}.av{width:50px;height:50px;border-radius:50%;background:#7c3aed;display:grid;place-items:center;font-size:24px;overflow:hidden;flex:none}
 .av img{width:100%;height:100%;object-fit:cover}.time{color:#94a3b8;font-size:13px}
-.img{width:100%;border-radius:18px;margin-top:12px}.actions{display:flex;gap:24px;font-size:18px;margin-top:12px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0f172a;border-top:1px solid #581c87;display:flex;justify-content:space-around;padding:11px;z-index:5}
-nav span{text-align:center;font-size:12px;color:#cbd5e1}nav b{display:block;font-size:24px}nav .on{color:#ec4899}
-.add{background:linear-gradient(135deg,#ec4899,#7c3aed);width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff}
-#gate{position:fixed;inset:0;background:linear-gradient(160deg,#1e1b4b,#070b1d);z-index:99;display:grid;place-items:center;padding:20px}
+.img{width:100%;border-radius:18px;margin-top:12px}.actions{display:flex;gap:24px;font-size:18px;margin-top:12px}.actions span{cursor:pointer}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,15,35,.94);backdrop-filter:blur(16px);border-top:1px solid #581c87;display:flex;justify-content:space-around;padding:11px;z-index:5}
+nav span{text-align:center;font-size:12px;color:#cbd5e1;cursor:pointer}nav b{display:block;font-size:24px}nav .on{color:#ec4899}
+.add{background:linear-gradient(135deg,#ec4899,#7c3aed);width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff;box-shadow:0 0 24px #ec4899}
+#gate{position:fixed;inset:0;background:radial-gradient(circle at 50% 15%,#7c3aed,transparent 45%),linear-gradient(160deg,#1e1b4b,#050816);z-index:99;display:grid;place-items:center;padding:20px}
 .gateBox{width:100%;max-width:400px;text-align:center}.gateBox .btn{width:100%}
 .msg{background:#1e293b;padding:12px;border-radius:15px;margin:8px 0;max-width:85%}.me{background:#7c3aed;margin-left:auto}
 .setBtn{width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:#0f172acc;color:#fff;border:1px solid #a855f766;border-radius:17px;padding:13px;margin:10px 0;font-size:16px;font-weight:bold}
-.setIcon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;flex:none}
-.setBtn i{margin-left:auto;font-style:normal;color:#94a3b8}
+.setIcon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;flex:none}.setBtn i{margin-left:auto;font-style:normal;color:#94a3b8}
+.reel{height:72vh;border-radius:24px;overflow:hidden;position:relative;margin:14px 0;background:#000}
+.reel img,.reel video{width:100%;height:100%;object-fit:cover}
+.reelInfo{position:absolute;left:14px;bottom:14px;right:14px;text-shadow:0 2px 8px #000}
+#viewer{position:fixed;inset:0;background:#000e;z-index:98;display:none;place-items:center;padding:18px}
+#viewer img{max-width:100%;max-height:88vh;border-radius:20px}
+.emoji{font-size:28px;letter-spacing:8px;line-height:1.8}
 </style></head><body>
 <div id="gate"><div class="gateBox"><h1 style="font-size:48px">Orbit <span style="color:#ec4899">X</span></h1>
 <input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
 <button class="btn" onclick="signIn()">Sign In</button><br><br>
-<button class="btn" style="background:#1e293b" onclick="signUp()">Create Account</button>
-<p id="status">Loading...</p></div></div>
+<button class="btn" style="background:#1e293b" onclick="signUp()">Create Account</button><p id="status">Loading...</p></div></div>
+<div id="viewer" onclick="this.style.display='none'"><div><img id="viewerImg"><h3 id="viewerName"></h3></div></div>
 
-<header><div class="logo">Orbit <b>X</b></div>
-<div class="icons"><span>🔥</span><span>⌕</span><span>♡</span><span onclick="show('settings')">⚙</span></div></header>
+<header><div class="logo" onclick="show('home')">Orbit <b>X</b></div>
+<div class="icons"><span onclick="trending()">🔥</span><span onclick="show('search')">⌕</span>
+<span onclick="show('notifs')">♡<i class="badge" id="notifBadge" style="display:none">0</i></span>
+<span onclick="show('settings')">⚙</span></div></header>
 
-<main id="home" class="page active">
-<div class="stories" id="stories"></div>
-<div class="two"><button class="btn" onclick="show('chat')">👥 Friends</button>
-<button class="btn" onclick="show('chat')">💬 Chat</button></div>
+<main id="home" class="page active"><div class="stories" id="stories"></div>
+<div class="two"><button class="btn" onclick="show('friends')">👥 Friends</button><button class="btn" onclick="show('chat')">💬 Chat</button></div>
 <div class="card"><div class="head"><div class="av" id="myAv">👨‍🚀</div>
 <textarea id="postText" rows="2" placeholder="What's happening in your orbit?"></textarea></div>
+<div class="emoji" id="emojiBox" style="display:none"></div>
 <img id="prev" class="img" style="display:none">
 <div style="display:flex;gap:22px;font-size:25px;margin-top:12px;align-items:center">
-<span onclick="pick()">▧</span><span>☺</span><span>⌖</span><span onclick="pick()">▷</span>
+<span onclick="pick()">▧</span><span onclick="toggleEmoji()">☺</span><span onclick="addLocation()">⌖</span><span onclick="show('reels')">▷</span>
 <button class="btn" style="margin-left:auto" onclick="makePost()">Post</button></div></div>
-<div id="feed">Loading...</div>
-</main>
+<h3 id="feedTitle"></h3><div id="feed">Loading...</div></main>
 
-<main id="chat" class="page"><div class="card"><h2>💬 Private Chat</h2>
-<div id="chatList"></div><h3 id="chatTitle">Tap a person 👆</h3><div id="msgs"></div>
+<main id="search" class="page"><div class="card"><h2>🔍 Search</h2>
+<input id="searchInput" placeholder="Search people, posts, market" oninput="doSearch()">
+<div id="searchResults">Type to search</div></div></main>
+
+<main id="notifs" class="page"><div class="card"><h2>🔔 Notifications</h2><div id="notifList">Loading...</div>
+<br><button class="btn" style="width:100%" onclick="clearNotifs()">Mark all read</button></div></main>
+
+<main id="friends" class="page"><div class="card"><h2>👥 Friends</h2><div id="friendsList"></div></div></main>
+
+<main id="reels" class="page"><button class="btn" style="width:100%" onclick="addReel()">＋ Upload Reel Photo</button>
+<div id="reelsList">Loading...</div></main>
+
+<main id="chat" class="page"><div class="card"><h2>💬 Private Chat</h2><div id="chatList"></div>
+<h3 id="chatTitle">Tap a person 👆</h3><div id="msgs"></div>
 <input id="chatInput" placeholder="Write message" onkeydown="if(event.key=='Enter')sendMsg()">
-<button class="btn" style="width:100%" onclick="sendMsg()">Send</button><br><br>
-<button class="btn" style="width:100%;background:#1e293b" onclick="show('home')">⌂ Back Home</button>
-</div></main>
+<button class="btn" style="width:100%" onclick="sendMsg()">Send</button></div></main>
+
+<main id="market" class="page"><div class="card"><h2>🛍️ Orbit Market</h2>
+<input id="itemName" placeholder="Item name"><input id="itemPrice" placeholder="Price, eg GH₵ 500">
+<input id="itemPhone" placeholder="WhatsApp number"><img id="itemPrev" class="img" style="display:none">
+<button class="btn" style="width:100%;background:#1e293b" onclick="pickItem()">📸 Add Photo</button><br><br>
+<button class="btn" style="width:100%" onclick="sellItem()">Sell Item</button></div><div id="marketList"></div></main>
+
+<main id="profile" class="page"><div class="card" style="text-align:center">
+<div class="av" id="profAv" style="width:95px;height:95px;margin:auto;font-size:48px">👨‍🚀</div>
+<h2 id="profName"></h2><p id="profBio"></p><p><b id="profFollowing">0</b> Following</p>
+<button class="btn" onclick="show('settings')">Edit Profile</button></div><div id="myPosts"></div></main>
 
 <main id="settings" class="page"><div class="card"><h2>⚙️ Settings</h2>
 <div class="head"><div class="av" id="setAv">👨‍🚀</div><div><b id="setName"></b><div class="time" id="setEmail"></div></div></div><br>
@@ -60,16 +88,15 @@ nav span{text-align:center;font-size:12px;color:#cbd5e1}nav b{display:block;font
 <button class="setBtn" onclick="pickPhoto()"><span class="setIcon" style="background:#ec4899">📸</span>Profile Photo<i>›</i></button>
 <button class="setBtn" onclick="toggleSet('notif','Notifications')"><span class="setIcon" style="background:#f59e0b">🔔</span>Notifications <span id="notifState"></span><i>›</i></button>
 <button class="setBtn" onclick="toggleSet('private','Private Account')"><span class="setIcon" style="background:#0ea5e9">🔒</span>Private Account <span id="privateState"></span><i>›</i></button>
+<button class="setBtn" onclick="changePass()"><span class="setIcon" style="background:#334155">🔑</span>Change Password<i>›</i></button>
 <button class="setBtn" onclick="shareApp()"><span class="setIcon" style="background:#06b6d4">🔗</span>Invite Friends<i>›</i></button>
-<button class="setBtn" onclick="show('chat')"><span class="setIcon" style="background:#22c55e">💬</span>Private Chat<i>›</i></button>
 <button class="setBtn" onclick="auth.signOut()"><span class="setIcon" style="background:#dc2626">🚪</span>Log Out<i>›</i></button>
 <button class="setBtn" onclick="delAccount()"><span class="setIcon" style="background:#991b1b">🗑️</span>Delete Account<i>›</i></button>
-<br><button class="btn" style="width:100%" onclick="show('home')">⌂ Back Home</button>
 </div></main>
 
-<nav><span class="on" onclick="show('home')"><b>⌂</b>Home</span><span onclick="show('home')"><b>▷</b>Reels</span>
-<span onclick="pick()"><b class="add">+</b></span><span onclick="alert('Market coming next 🛍️')"><b>🛍️</b>Market</span>
-<span onclick="show('settings')"><b>👤</b>Profile</span></nav>
+<nav><span class="on" onclick="show('home')"><b>⌂</b>Home</span><span onclick="show('reels')"><b>▷</b>Reels</span>
+<span onclick="pick()"><b class="add">+</b></span><span onclick="show('market')"><b>🛍️</b>Market</span>
+<span onclick="show('profile')"><b>👤</b>Profile</span></nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -77,58 +104,108 @@ nav span{text-align:center;font-size:12px;color:#cbd5e1}nav b{display:block;font
 <script>
 firebase.initializeApp({apiKey:"AIzaSyD5hjmubjjnRN4X0khRJefeBAJzfFEZSlM",authDomain:"nova-orbit-d89f0.firebaseapp.com",projectId:"nova-orbit-d89f0",storageBucket:"nova-orbit-d89f0.firebasestorage.app",messagingSenderId:"908117744691",appId:"1:908117744691:web:e790e10dda1c1d83529746"});
 const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
-let me=null,myName="Commander",myPhoto="",myBio="",mySettings={},picked="",users=[],chatWith=null,unsub=null;
+let me=null,myName="Commander",myPhoto="",myBio="",mySettings={},following=[],picked="",itemImg="",users=[],posts=[],marketItems=[],chatWith=null,unsub=null,trend=false;
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function fmt(t){if(!t)return"";let d=t.toDate?t.toDate():new Date(t);return isNaN(d)?"":d.toLocaleString()}
-function show(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");scrollTo(0,0)}
+function show(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");scrollTo(0,0);if(id=="profile")loadProfile()}
 async function signIn(){try{$("status").textContent="Signing in...";await auth.signInWithEmailAndPassword($("email").value.trim(),$("pass").value)}catch(e){$("status").textContent=e.message}}
 async function signUp(){try{$("status").textContent="Creating...";await auth.createUserWithEmailAndPassword($("email").value.trim(),$("pass").value)}catch(e){$("status").textContent=e.message}}
 auth.onAuthStateChanged(async u=>{me=u;if(!u){$("gate").style.display="grid";$("status").textContent="Please sign in";return}
 $("gate").style.display="none";let r=db.collection("users").doc(u.uid),s=await r.get();
-if(!s.exists){await r.set({name:u.email.split("@")[0],email:u.email,bio:"Exploring Orbit X 🪐",photo:"",settings:{},createdAt:Date.now()});s=await r.get()}
-let d=s.data();myName=d.name||"Commander";myPhoto=d.photo||"";myBio=d.bio||"";mySettings=d.settings||{};
+if(!s.exists){await r.set({name:u.email.split("@")[0],email:u.email,bio:"Exploring Orbit X 🪐",photo:"",settings:{},following:[],createdAt:Date.now()});s=await r.get()}
+let d=s.data();myName=d.name||"Commander";myPhoto=d.photo||"";myBio=d.bio||"";mySettings=d.settings||{};following=d.following||[];
 if(myPhoto)$("myAv").innerHTML=`<img src="${myPhoto}">`;
-loadFeed();loadStories();loadUsers();loadSettings()});
+loadFeed();loadStories();loadUsers();loadSettings();loadMarket();loadNotifs()});
 function shrink(f,cb){let i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{let s=Math.min(1,900/i.width),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.72))};i.src=u}
 function choose(cb){let f=document.createElement("input");f.type="file";f.accept="image/*";f.onchange=()=>{if(f.files[0])shrink(f.files[0],cb)};f.click()}
 function pick(){choose(d=>{picked=d;$("prev").src=d;$("prev").style.display="block";show("home")})}
+function toggleEmoji(){let b=$("emojiBox");b.style.display=b.style.display=="none"?"block":"none";
+b.innerHTML="😀 😂 😍 🔥 ❤️ 👍 🙏 😎 🥳 😭 👏 💯 🪐 🚀".split(" ").map(e=>`<span onclick="addEmoji('${e}')">${e}</span>`).join(" ")}
+function addEmoji(e){$("postText").value+=e;$("postText").focus()}
+function addLocation(){if(!navigator.geolocation)return alert("No location");
+navigator.geolocation.getCurrentPosition(p=>{$("postText").value+=` 📍 https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`},()=>alert("Allow location"))}
+async function notify(to,text){if(to&&to!=me.uid)db.collection("notifications").add({to,text,from:myName,read:false,createdAt:Date.now()})}
 async function makePost(){let t=$("postText").value.trim();if(!t&&!picked)return alert("Write or add photo");
 await db.collection("posts").add({text:t,image:picked,name:myName,photo:myPhoto,uid:me.uid,likes:0,likedBy:[],createdAt:Date.now()});
 $("postText").value="";picked="";$("prev").style.display="none"}
 function loadStories(){db.collection("stories").orderBy("createdAt","desc").limit(10).onSnapshot(s=>{
 let h=`<div class="story"><div class="plus" onclick="addStory()">+</div>Create story</div>`;
-s.forEach(doc=>{let x=doc.data();h+=`<div class="story"><div class="plus"><img src="${x.image}"></div>${esc(x.name)}</div>`});
-h+=`<div class="story"><div class="plus">👥</div>Add friends</div>`;$("stories").innerHTML=h})}
+s.forEach(doc=>{let x=doc.data();h+=`<div class="story" data-img="${x.image}" data-n="${esc(x.name)}" onclick="viewStory(this)"><div class="plus"><img src="${x.image}"></div>${esc(x.name)}</div>`});
+h+=`<div class="story" onclick="show('friends')"><div class="plus">👥</div>Add friends</div>`;$("stories").innerHTML=h})}
+function viewStory(el){$("viewerImg").src=el.dataset.img;$("viewerName").textContent=el.dataset.n;$("viewer").style.display="grid"}
 function addStory(){choose(async d=>{await db.collection("stories").add({image:d,name:myName,photo:myPhoto,uid:me.uid,createdAt:Date.now()});alert("Story ✅")})}
-function loadFeed(){db.collection("posts").orderBy("createdAt","desc").onSnapshot(s=>{let h="";
-s.forEach(doc=>{let p=doc.data();h+=`<div class="card"><div class="head"><div class="av">${p.photo?`<img src="${p.photo}">`:"👨‍🚀"}</div><div><b>${esc(p.name)}</b> ✔<div class="time">${fmt(p.createdAt)}</div></div></div><p>${esc(p.text)}</p>${p.image?`<img class="img" src="${p.image}">`:""}<div class="actions"><span onclick="like('${doc.id}')">♡ ${p.likes||0}</span><span onclick="comment('${doc.id}')">💬 Comment</span><span>➤</span></div><div id="c-${doc.id}"></div></div>`;loadComments(doc.id)});
-$("feed").innerHTML=h||"No posts yet"},e=>$("feed").textContent=e.message)}
-async function like(id){let r=db.collection("posts").doc(id),p=(await r.get()).data(),l=p.likedBy||[];l=l.includes(me.uid)?l.filter(x=>x!=me.uid):[...l,me.uid];r.update({likedBy:l,likes:l.length})}
+function postHTML(p,id){return `<div class="card"><div class="head"><div class="av">${p.photo?`<img src="${p.photo}">`:"👨‍🚀"}</div><div><b>${esc(p.name)}</b> ✔<div class="time">${fmt(p.createdAt)}</div></div>${p.uid==me.uid?`<span style="margin-left:auto" onclick="delPost('${id}')">🗑️</span>`:""}</div><p>${esc(p.text)}</p>${p.image?`<img class="img" src="${p.image}">`:""}<div class="actions"><span onclick="like('${id}')">♡ ${p.likes||0}</span><span onclick="comment('${id}')">💬 Comment</span><span data-t="${esc(p.text)}" onclick="sharePost(this.dataset.t)">➤ Share</span></div><div id="c-${id}"></div></div>`}
+function loadFeed(){db.collection("posts").orderBy("createdAt","desc").onSnapshot(s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));renderFeed();
+$("reelsList").innerHTML=posts.filter(p=>p.image).map(p=>`<div class="reel"><img src="${p.image}"><div class="reelInfo"><b>${esc(p.name)}</b><p>${esc(p.text)}</p><span onclick="like('${p.id}')">♡ ${p.likes||0}</span> &nbsp; <span onclick="comment('${p.id}')">💬</span></div></div>`).join("")||"No reels yet. Upload photo 📸"},e=>$("feed").textContent=e.message)}
+function renderFeed(){let list=trend?[...posts].sort((a,b)=>(b.likes||0)-(a.likes||0)):posts;
+$("feedTitle").textContent=trend?"🔥 Trending":"";
+$("feed").innerHTML=list.map(p=>postHTML(p,p.id)).join("")||"No posts yet";list.forEach(p=>loadComments(p.id))}
+function trending(){trend=!trend;show("home");renderFeed()}
+async function delPost(id){if(confirm("Delete post?"))db.collection("posts").doc(id).delete()}
+function sharePost(t){navigator.share?navigator.share({title:"Orbit X",text:t||"Orbit X 🪐",url:location.href}):alert(location.href)}
+function addReel(){choose(async d=>{let t=prompt("Reel caption")||"";
+await db.collection("posts").add({text:t,image:d,type:"reel",name:myName,photo:myPhoto,uid:me.uid,likes:0,likedBy:[],createdAt:Date.now()});alert("Reel ✅")})}
+async function like(id){let r=db.collection("posts").doc(id),p=(await r.get()).data(),l=p.likedBy||[],adding=!l.includes(me.uid);
+l=adding?[...l,me.uid]:l.filter(x=>x!=me.uid);await r.update({likedBy:l,likes:l.length});
+if(adding)notify(p.uid,myName+" liked your post ❤️")}
 function loadComments(id){db.collection("posts").doc(id).collection("comments").orderBy("createdAt").onSnapshot(s=>{let e=$("c-"+id);if(e)e.innerHTML=s.docs.map(d=>`<p><b>${esc(d.data().name)}:</b> ${esc(d.data().text)}</p>`).join("")})}
-async function comment(id){let t=prompt("Comment");if(t)db.collection("posts").doc(id).collection("comments").add({text:t,name:myName,uid:me.uid,createdAt:Date.now()})}
-function loadUsers(){db.collection("users").onSnapshot(s=>{users=[];s.forEach(d=>users.push({id:d.id,...d.data()}));
-$("chatList").innerHTML=users.filter(u=>u.id!=me.uid).map(u=>`<div class="head" style="margin:12px 0" data-n="${esc(u.name)}" onclick="openChat('${u.id}',this.dataset.n)"><div class="av">${u.photo?`<img src="${u.photo}">`:"👨‍🚀"}</div><b>${esc(u.name)}</b></div>`).join("")||"No people yet"})}
+async function comment(id){let t=prompt("Comment");if(!t)return;
+await db.collection("posts").doc(id).collection("comments").add({text:t,name:myName,uid:me.uid,createdAt:Date.now()});
+let p=(await db.collection("posts").doc(id).get()).data();notify(p.uid,myName+" commented: "+t)}
+function loadUsers(){db.collection("users").onSnapshot(s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));
+$("chatList").innerHTML=users.filter(u=>u.id!=me.uid).map(u=>`<div class="head" style="margin:12px 0" data-n="${esc(u.name)}" onclick="openChat('${u.id}',this.dataset.n)"><div class="av">${u.photo?`<img src="${u.photo}">`:"👨‍🚀"}</div><b>${esc(u.name)}</b></div>`).join("")||"No people yet";
+$("friendsList").innerHTML=users.filter(u=>u.id!=me.uid).map(u=>`<div class="head" style="margin:14px 0"><div class="av">${u.photo?`<img src="${u.photo}">`:"👨‍🚀"}</div><div><b>${esc(u.name)}</b><div class="time">${esc(u.bio||"")}</div></div><button class="btn" style="margin-left:auto;padding:9px 14px" onclick="follow('${u.id}')">${following.includes(u.id)?"Following ✓":"Follow"}</button></div>`).join("")||"No people yet"})}
+async function follow(uid){let adding=!following.includes(uid);
+following=adding?[...following,uid]:following.filter(x=>x!=uid);
+await db.collection("users").doc(me.uid).set({following},{merge:true});loadUsers();
+if(adding)notify(uid,myName+" followed you 👥")}
+function doSearch(){let q=$("searchInput").value.toLowerCase().trim();if(!q){$("searchResults").textContent="Type to search";return}
+let h="<h3>People</h3>"+users.filter(u=>(u.name||"").toLowerCase().includes(q)).map(u=>`<p>👤 <b>${esc(u.name)}</b></p>`).join("");
+h+="<h3>Posts</h3>"+posts.filter(p=>(p.text||"").toLowerCase().includes(q)).map(p=>`<p>📝 ${esc(p.text)}</p>`).join("");
+h+="<h3>Market</h3>"+marketItems.filter(x=>(x.name||"").toLowerCase().includes(q)).map(x=>`<p>🛍️ ${esc(x.name)} - ${esc(x.price)}</p>`).join("");
+$("searchResults").innerHTML=h}
+function loadNotifs(){db.collection("notifications").where("to","==",me.uid).onSnapshot(s=>{
+let list=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.createdAt-a.createdAt);
+let unread=list.filter(n=>!n.read).length;
+$("notifBadge").style.display=unread?"block":"none";$("notifBadge").textContent=unread;
+$("notifList").innerHTML=list.map(n=>`<div class="msg">${esc(n.text)}<div class="time">${fmt(n.createdAt)}</div></div>`).join("")||"No notifications 🔔"},e=>$("notifList").textContent=e.message)}
+async function clearNotifs(){let s=await db.collection("notifications").where("to","==",me.uid).get();
+s.forEach(d=>d.ref.update({read:true}))}
 function openChat(uid,name){chatWith=uid;show("chat");$("chatTitle").textContent="💬 "+name;
 let id=[me.uid,uid].sort().join("_");if(unsub)unsub();
 unsub=db.collection("privateChats").doc(id).collection("messages").orderBy("createdAt").limitToLast(50)
 .onSnapshot(s=>{$("msgs").innerHTML=s.docs.map(d=>{let m=d.data();return `<div class="msg ${m.uid==me.uid?"me":""}"><b>${esc(m.name)}:</b> ${esc(m.text)}</div>`}).join("")||"Say hi 👋"},e=>$("msgs").textContent=e.message)}
 async function sendMsg(){let t=$("chatInput").value.trim();if(!t)return;if(!chatWith)return alert("Tap person first");
 $("chatInput").value="";let id=[me.uid,chatWith].sort().join("_");
-await db.collection("privateChats").doc(id).collection("messages").add({text:t,name:myName,uid:me.uid,to:chatWith,createdAt:Date.now()})}
+await db.collection("privateChats").doc(id).collection("messages").add({text:t,name:myName,uid:me.uid,to:chatWith,createdAt:Date.now()});
+notify(chatWith,myName+" messaged you 💬")}
+function pickItem(){choose(d=>{itemImg=d;$("itemPrev").src=d;$("itemPrev").style.display="block"})}
+async function sellItem(){let n=$("itemName").value.trim(),p=$("itemPrice").value.trim(),ph=$("itemPhone").value.trim();
+if(!n||!p)return alert("Write item + price");
+await db.collection("market").add({name:n,price:p,phone:ph,image:itemImg,seller:myName,uid:me.uid,createdAt:Date.now()});
+$("itemName").value="";$("itemPrice").value="";$("itemPhone").value="";itemImg="";$("itemPrev").style.display="none";alert("Listed 🛍️✅")}
+function loadMarket(){db.collection("market").orderBy("createdAt","desc").onSnapshot(s=>{marketItems=s.docs.map(d=>({id:d.id,...d.data()}));
+$("marketList").innerHTML=marketItems.map(x=>`<div class="card">${x.image?`<img class="img" src="${x.image}">`:""}<h3>${esc(x.name)}</h3><b style="color:#ec4899;font-size:20px">${esc(x.price)}</b><p>Seller: ${esc(x.seller)}</p><div style="display:flex;gap:10px"><button class="btn" style="flex:1" onclick="openChat('${x.uid}','${esc(x.seller)}')">💬 Chat Seller</button>${x.phone?`<a href="https://wa.me/${x.phone.replace(/[^0-9]/g,"")}" target="_blank" style="flex:1"><button class="btn" style="width:100%;background:#16a34a">WhatsApp</button></a>`:""}</div>${x.uid==me.uid?`<br><button class="btn" style="width:100%;background:#dc2626" onclick="delItem('${x.id}')">🗑️ Delete</button>`:""}</div>`).join("")||"No items yet"})}
+async function delItem(id){if(confirm("Delete item?"))db.collection("market").doc(id).delete()}
+function loadProfile(){$("profName").textContent=myName;$("profBio").textContent=myBio;$("profFollowing").textContent=following.length;
+if(myPhoto)$("profAv").innerHTML=`<img src="${myPhoto}">`;
+$("myPosts").innerHTML=posts.filter(p=>p.uid==me.uid).map(p=>postHTML(p,p.id)).join("")||"<p style='text-align:center'>No posts yet</p>"}
 function loadSettings(){$("setName").textContent=myName;$("setEmail").textContent=me.email;
 if(myPhoto)$("setAv").innerHTML=`<img src="${myPhoto}">`;
-$("notifState").textContent=mySettings.notif?"ON":"OFF";
-$("privateState").textContent=mySettings.private?"ON":"OFF"}
+$("notifState").textContent=mySettings.notif?"ON":"OFF";$("privateState").textContent=mySettings.private?"ON":"OFF"}
 async function toggleSet(k,label){mySettings[k]=!mySettings[k];
 await db.collection("users").doc(me.uid).set({settings:mySettings},{merge:true});loadSettings();alert(label+" "+(mySettings[k]?"ON ✅":"OFF"))}
 async function editProfile(){let n=prompt("Your name",myName);if(n===null)return;let b=prompt("Bio",myBio);if(b===null)return;
 myName=n||myName;myBio=b;await db.collection("users").doc(me.uid).set({name:myName,bio:myBio},{merge:true});loadSettings();alert("Saved ✅")}
 function pickPhoto(){choose(async d=>{myPhoto=d;await db.collection("users").doc(me.uid).set({photo:myPhoto},{merge:true});
 $("myAv").innerHTML=`<img src="${d}">`;loadSettings();alert("Photo saved 📸")})}
+async function changePass(){let p=prompt("New password, 6+ letters");if(!p)return;
+try{await me.updatePassword(p);alert("Password changed 🔑")}catch(e){alert("Log out, log in again, then change")}}
 function shareApp(){navigator.share?navigator.share({title:"Orbit X",text:"Join me on Orbit X 🪐",url:location.href}):alert(location.href)}
 async function delAccount(){if(!confirm("Delete account forever?"))return;
 try{await db.collection("users").doc(me.uid).delete();await me.delete()}catch(e){alert("Log out, log in again, then delete")}}
 </script></body></html>
+       
 
 
 
