@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orbit X</title><link rel="icon" href="icon.png">
 <style>
@@ -20,11 +20,12 @@ nav button{background:none;border:0;color:#c4b5fd}
 <div id="login" class="card" style="text-align:center;margin-top:30px">
 <img src="icon.png" style="width:170px;height:170px;object-fit:cover;border-radius:40px">
 <h1>Orbit <span style="color:#e879f9">X</span></h1><p class="small">Connect beyond limits.</p>
-<input id="name" placeholder="Your name (new account)"><input id="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password">
+<input id="nameInput" placeholder="Your name (new account)">
+<input id="emailInput" placeholder="Email">
+<input id="passwordInput" type="password" placeholder="Password">
 <button class="btn" style="width:100%" onclick="signIn()">Log In</button>
 <button class="btn" style="width:100%;margin-top:8px" onclick="signUp()">Create Account</button>
-<p id="status"></p></div>
+<p id="loginStatus"></p></div>
 
 <div id="app" style="display:none">
 <div style="display:flex;justify-content:space-between;align-items:center">
@@ -141,8 +142,13 @@ const auth=firebase.auth(),db=firebase.firestore();
 let me=null,media="",video="",dmUser=null,dmId="",dmUnsub=null,replyTo="";
 let allUsers=[],allReqs=[],marketImg="",marketCat="All",marketItems=[],reelPosts=[],reelMuted=true,chatLoaded=false;
 
-async function signIn(){try{await auth.signInWithEmailAndPassword(email.value.trim(),password.value)}catch(e){status.textContent=e.message}}
-async function signUp(){try{let r=await auth.createUserWithEmailAndPassword(email.value.trim(),password.value);if(name.value)await r.user.updateProfile({displayName:name.value})}catch(e){status.textContent=e.message}}
+async function signIn(){loginStatus.textContent="Logging in... ⏳";
+try{await auth.signInWithEmailAndPassword(emailInput.value.trim(),passwordInput.value)}
+catch(e){loginStatus.textContent="❌ "+e.message;alert(e.message)}}
+async function signUp(){loginStatus.textContent="Creating account... ⏳";
+try{let r=await auth.createUserWithEmailAndPassword(emailInput.value.trim(),passwordInput.value);
+if(nameInput.value.trim())await r.user.updateProfile({displayName:nameInput.value.trim()})}
+catch(e){loginStatus.textContent="❌ "+e.message;alert(e.message)}}
 auth.onAuthStateChanged(u=>{me=u;login.style.display=u?"none":"block";app.style.display=u?"block":"none";
 if(u){savePresence();loadFeed();loadFriendsData();loadMarket();loadProfile();
 if('Notification' in window&&Notification.permission=='default')Notification.requestPermission()}});
@@ -168,11 +174,10 @@ let docs=s.docs.map(d=>({id:d.id,...d.data()}));
 feed.innerHTML=docs.map(p=>postHTML(p,p.id)).join("")||"No posts yet";
 reelPosts=docs.filter(p=>p.video||p.img);drawReels();loadMyPosts(docs)})}
 
-/* REELS */
 function drawReels(){let saved=JSON.parse(localStorage.getItem("savedReels")||"[]");
 reelFeed.innerHTML=reelPosts.length?reelPosts.map(p=>`
 <div class="reelItem" data-id="${p.id}" style="position:relative;height:78vh;scroll-snap-align:start;background:#000;border-radius:24px;overflow:hidden;margin-bottom:12px">
-${p.video?`<video class="reelVideo" src="${p.video}" loop playsinline muted style="width:100%;height:100%;object-fit:cover" onclick="tapReel(this)"></video>`
+${p.video?`<video src="${p.video}" loop playsinline muted style="width:100%;height:100%;object-fit:cover" onclick="tapReel(this)"></video>`
 :`<img src="${p.img}" style="width:100%;height:100%;object-fit:cover">`}
 <div style="position:absolute;left:14px;right:80px;bottom:16px;text-shadow:0 2px 8px #000">
 <b>@${(p.name||p.email||'orbitx').split('@')[0]} ✔️</b>
@@ -213,7 +218,6 @@ liveBox.innerHTML=`<div class="card"><b style="color:#f87171">🔴 LIVE</b><vide
 liveVideo.srcObject=s;window.liveStream=s}catch(e){alert("Allow camera 📷")}}
 function stopLive(){if(window.liveStream)liveStream.getTracks().forEach(t=>t.stop());liveBox.innerHTML=""}
 
-/* CHAT */
 function loadChat(){if(chatLoaded)return;chatLoaded=true;
 db.collection("messages").orderBy("createdAt","asc").limit(100).onSnapshot(s=>{
 chatBox.innerHTML=s.docs.map(d=>{let m=d.data(),mine=m.uid==me.uid;
@@ -231,6 +235,135 @@ ${u.photo?`<img src="${u.photo}" class="avatar">`:'<div class="avatar">👤</div
 <div><b>${u.name||u.email}</b><br><span class="small">${on?'🟢 Online':'⚪ Offline'}</span></div>
 <span style="margin-left:auto">💬</span></div>`}).join(""):'<div class="card">No other users yet. Invite friend 💜</div>'})}
 function openDM(u){dmUser=u;dmId=[me.uid,u.uid].sort().join("_");dmName.textContent=u.name||u.email;show('dm');
-db.collection("chats").doc(dmId).onSnapshot(d=>{let c=d.data()||{};
-dmStatus.textContent=(c.typingUid==u.uid&&Date.now()-(c.typingAt||0)<4000)?"✍️ typing...":(Date.now()-(u.lastSeen||0)<3                                                                                                                                                                                                                                                                              
+db.collection(
+  replyTo="";replyBox.textContent=""}
+function sendMedia(accept,type){let i=document.createElement('input');i.type='file';i.accept=accept;
+i.onchange=()=>{let f=i.files[0];if(!f||f.size>650000)return alert("Small file under 650KB");
+let r=new FileReader();r.onload=()=>{let m={text:'',uid:me.uid,read:false,createdAt:Date.now()};m[type]=r.result;
+db.collection("chats").doc(dmId).collection("messages").add(m)};r.readAsDataURL(f)};i.click()}
+let recorder,chunks=[];
+async function voiceNote(){if(recorder&&recorder.state=='recording'){recorder.stop();return}
+try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});
+recorder=new MediaRecorder(stream);chunks=[];
+recorder.ondataavailable=e=>chunks.push(e.data);
+recorder.onstop=()=>{voiceBtn.textContent='🎤';stream.getTracks().forEach(t=>t.stop());
+let blob=new Blob(chunks,{type:'audio/webm'});if(blob.size>650000)return alert("Voice too long");
+let r=new FileReader();r.onload=()=>db.collection("chats").doc(dmId).collection("messages")
+.add({text:'',audio:r.result,uid:me.uid,read:false,createdAt:Date.now()});r.readAsDataURL(blob)};
+recorder.start();voiceBtn.textContent='⏹️ Stop'}catch(e){alert("Allow microphone 🎤")}}
+function reactMsg(id){let r=prompt('React 😍 ❤️ 🔥 😂','😍');if(r)db.collection("chats").doc(dmId).collection("messages").doc(id).update({reaction:r})}
+function replyMsg(t){replyTo=t;replyBox.textContent='↩️ Replying: '+t;dmMsg.focus()}
+function deleteMsg(id){if(confirm("Delete?"))db.collection("chats").doc(dmId).collection("messages").doc(id).delete()}
+document.addEventListener("input",e=>{if(e.target.id=="dmMsg"&&dmId)
+db.collection("chats").doc(dmId).set({typingUid:me.uid,typingAt:Date.now()},{merge:true})});
+document.addEventListener("keydown",e=>{if(e.target.id=="dmMsg"&&e.key=="Enter")sendDM();
+if(e.target.id=="chatMsg"&&e.key=="Enter")sendChat()});
+
+function loadFriendsData(){db.collection("users").onSnapshot(s=>{allUsers=s.docs.map(d=>d.data()).filter(u=>u.uid&&u.uid!=me.uid);drawFriends()});
+db.collection("friendRequests").onSnapshot(s=>{allReqs=s.docs.map(d=>({id:d.id,...d.data()}));drawFriends()})}
+function friendIds(uid){let ids=[];allReqs.filter(r=>r.status=="accepted").forEach(r=>{
+if(r.from==uid)ids.push(r.to);if(r.to==uid)ids.push(r.from)});return ids}
+function reqBetween(uid){return allReqs.find(r=>(r.from==me.uid&&r.to==uid)||(r.from==uid&&r.to==me.uid))}
+function userCard(u,btns){let on=Date.now()-(u.lastSeen||0)<30000;
+let mutual=friendIds(me.uid).filter(id=>friendIds(u.uid).includes(id)).length;
+return `<div class="card head">${u.photo?`<img src="${u.photo}" class="avatar">`:'<div class="avatar">👤</div>'}
+<div><b>${u.name||u.email}</b><br><span class="small">@${(u.username||'orbitx').replace('@','')} • ${on?'🟢 Online':'⚪ Offline'}<br>🤝 ${mutual} mutual</span></div>
+<div style="margin-left:auto;display:flex;flex-direction:column;gap:6px">${btns}</div></div>`}
+function drawFriends(){if(!me)return;
+let q=(friendSearch.value||"").toLowerCase(),blocked=JSON.parse(localStorage.getItem("blocked")||"[]");
+let users=allUsers.filter(u=>!blocked.includes(u.email)&&((u.name||"")+(u.username||"")+u.email).toLowerCase().includes(q))
+.sort((a,b)=>(b.lastSeen||0)-(a.lastSeen||0));
+let inc=allReqs.filter(r=>r.to==me.uid&&r.status=="pending");
+reqBadge.innerHTML=inc.length?`<span class="badge">${inc.length}</span>`:"";
+reqBox.innerHTML=inc.length?inc.map(r=>{let u=users.find(x=>x.uid==r.from)||{uid:r.from,name:r.fromName,email:""};
+return userCard(u,`<button class="btn" onclick="acceptReq('${r.id}')">✅ Accept</button>
+<button class="btn" style="background:#475569" onclick="declineReq('${r.id}')">❌ Decline</button>`)}).join(""):'<div class="card small">No requests</div>';
+let ids=friendIds(me.uid),friends=users.filter(u=>ids.includes(u.uid));
+myFriendsBox.innerHTML=friends.length?friends.map(u=>userCard(u,
+`<button class="btn" onclick='openDM(${JSON.stringify(u)})'>💬 Message</button>
+<button class="btn" style="background:#475569" onclick="unfriend('${u.uid}')">❌ Unfriend</button>`)).join(""):'<div class="card small">No friends yet</div>';
+let people=users.filter(u=>!ids.includes(u.uid));
+peopleBox.innerHTML=people.length?people.map(u=>{let r=reqBetween(u.uid),btn="";
+if(r&&r.status=="pending"&&r.from==me.uid)btn=`<button class="btn" style="background:#475569" onclick="declineReq('${r.id}')">⏳ Requested</button>`;
+else if(r&&r.status=="pending")btn=`<button class="btn" onclick="acceptReq('${r.id}')">✅ Accept</button>`;
+else btn=`<button class="btn" onclick='sendReq(${JSON.stringify(u)})'>➕ Add Friend</button>`;
+return userCard(u,btn+`<button class="btn" onclick='openDM(${JSON.stringify(u)})'>💬 Message</button>
+<button class="btn" style="background:#dc2626" onclick="blockPerson('${u.email}')">🚫 Block</button>`)}).join(""):'<div class="card small">No people yet</div>'}
+async function sendReq(u){await db.collection("friendRequests").doc(me.uid+"_"+u.uid).set({from:me.uid,to:u.uid,fromName:me.displayName||me.email,toName:u.name||u.email,status:"pending",createdAt:Date.now()});alert("Request sent ➕")}
+function acceptReq(id){db.collection("friendRequests").doc(id).update({status:"accepted"});alert("Now friends 👫")}
+function declineReq(id){db.collection("friendRequests").doc(id).delete()}
+function unfriend(uid){let r=reqBetween(uid);if(r&&confirm("Unfriend?"))db.collection("friendRequests").doc(r.id).delete()}
+function blockPerson(email){let b=JSON.parse(localStorage.getItem("blocked")||"[]");if(!b.includes(email))b.push(email);
+localStorage.setItem("blocked",JSON.stringify(b));drawFriends()}
+
+catRow.innerHTML=["All","Phones","Fashion","Shoes","Food","Cars","Home"].map(c=>
+`<button class="btn" style="white-space:nowrap" onclick="marketCat='${c}';drawMarket()">${c}</button>`).join("");
+function shrinkImage(file,cb){let img=new Image(),r=new FileReader();
+r.onload=()=>img.src=r.result;img.onload=()=>{let c=document.createElement('canvas');
+let s=Math.min(1,700/img.width);c.width=img.width*s;c.height=img.height*s;
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.75))};r.readAsDataURL(file)}
+function pickSellPhoto(){let i=document.createElement('input');i.type='file';i.accept='image/*';
+i.onchange=()=>shrinkImage(i.files[0],d=>{marketImg=d;sellPreview.innerHTML=`<img src="${d}" class="postimg">`});i.click()}
+async function sellItem(){if(!sellName.value||!sellPrice.value)return alert("Name and price");
+await db.collection("market").add({name:sellName.value,price:Number(sellPrice.value),img:marketImg,
+location:sellLoc.value||"Kumasi",category:sellCat.value||"Fashion",condition:sellCond.value||"New",
+seller:me.displayName||me.email,sellerEmail:me.email,uid:me.uid,createdAt:Date.now()});
+sellName.value="";sellPrice.value="";marketImg="";sellPreview.innerHTML="";alert("Item posted 🛍️")}
+function loadMarket(){db.collection("market").orderBy("createdAt","desc").onSnapshot(s=>{
+marketItems=s.docs.map(d=>({id:d.id,...d.data()}));drawMarket()})}
+function drawMarket(){if(!me)return;let q=(marketSearch.value||"").toLowerCase();
+let favs=JSON.parse(localStorage.getItem("favItems")||"[]");
+let items=marketItems.filter(x=>(marketCat=="All"||(x.category||"").toLowerCase()==marketCat.toLowerCase())&&
+(x.name+x.category+x.location).toLowerCase().includes(q));
+marketBox.innerHTML=items.length?items.map(x=>`<div class="card">
+${x.img?`<img src="${x.img}" class="postimg">`:'<div style="font-size:70px;text-align:center">🛍️</div>'}
+<h3>${x.name}</h3><b style="color:#e879f9;font-size:22px">GH₵ ${x.price}</b>
+<p class="small">🏷️ ${x.category} • ✨ ${x.condition}<br>📍 ${x.location}<br>👤 ${x.seller}</p>
+<div class="row"><button class="btn" onclick="favItem('${x.id}')">${favs.includes(x.id)?'❤️ Saved':'🤍 Favorite'}</button>
+${x.uid==me.uid?`<button class="btn" style="background:#dc2626" onclick="deleteItem('${x.id}')">🗑️ Delete</button>`
+:`<button class="btn" onclick='chatSeller(${JSON.stringify({uid:x.uid,name:x.seller,email:x.sellerEmail})},"${x.name}")'>💬 Chat Seller</button>`}
+</div></div>`).join(""):'<div class="card">No items yet 🛍️</div>'}
+function favItem(id){let f=JSON.parse(localStorage.getItem("favItems")||"[]");
+f=f.includes(id)?f.filter(x=>x!=id):[...f,id];localStorage.setItem("favItems",JSON.stringify(f));drawMarket()}
+function deleteItem(id){if(confirm("Delete item?"))db.collection("market").doc(id).delete()}
+function chatSeller(s,item){openDM(s);setTimeout(()=>dmMsg.value="Hi, I want to buy your "+item+" 🛍️",500)}
+
+function pickProfilePic(){let i=document.createElement('input');i.type='file';i.accept='image/*';
+i.onchange=()=>shrinkImage(i.files[0],async d=>{profileImg.src=d;
+await db.collection("users").doc(me.uid).set({photo:d},{merge:true});alert("Saved ✅")});i.click()}
+function pickCover(){let i=document.createElement('input');i.type='file';i.accept='image/*';
+i.onchange=()=>shrinkImage(i.files[0],async d=>{coverImg.src=d;
+await db.collection("users").doc(me.uid).set({cover:d},{merge:true});alert("Saved ✅")});i.click()}
+async function saveProfile(){await db.collection("users").doc(me.uid).set({
+name:editName.value||me.displayName||me.email,username:editUser.value,bio:editBio.value,
+location:editLoc.value,email:me.email,uid:me.uid,lastSeen:Date.now()},{merge:true});
+if(editName.value)await me.updateProfile({displayName:editName.value});loadProfile();alert("Profile saved 💜")}
+async function loadProfile(){if(!me)return;let d=await db.collection("users").doc(me.uid).get(),u=d.data()||{};
+profileName.textContent=u.name||me.displayName||"You";
+profileUser.textContent="@"+(u.username||"orbitx").replace("@","");
+profileBio.textContent=u.bio||"Connect beyond limits 💜";
+profileLoc.textContent="📍 "+(u.location||"Kumasi, Ghana 🇬🇭");
+if(u.photo)profileImg.src=u.photo;if(u.cover)coverImg.src=u.cover;
+editName.value=u.name||"";editUser.value=u.username||"";editBio.value=u.bio||"";editLoc.value=u.location||""}
+function loadMyPosts(docs){let mine=docs.filter(p=>p.uid==me.uid);
+myPostCount.textContent=mine.length;
+myPosts.innerHTML=mine.length?mine.map(p=>postHTML(p,p.id)).join(""):'<div class="card">No posts yet</div>'}
+
+function loadSettings(){setEmail.textContent=me.email;loadBlocked()}
+async function changePass(){if(newPass.value.length<6)return alert("6+ characters");
+try{let c=firebase.auth.EmailAuthProvider.credential(me.email,oldPass.value);
+await me.reauthenticateWithCredential(c);await me.updatePassword(newPass.value);
+alert("Password changed ✅")}catch(e){alert(e.message)}}
+function getBlocked(){return JSON.parse(localStorage.getItem("blocked")||"[]")}
+function blockUser(){if(!blockName.value.trim())return;let b=getBlocked();b.push(blockName.value.trim());
+localStorage.setItem("blocked",JSON.stringify(b));blockName.value="";loadBlocked()}
+function unblockUser(i){let b=getBlocked();b.splice(i,1);localStorage.setItem("blocked",JSON.stringify(b));loadBlocked()}
+function loadBlocked(){let b=getBlocked();
+blockedList.innerHTML=b.length?b.map((x,i)=>`<div class="head" style="justify-content:space-between;margin:8px 0">
+<span>🚫 ${x}</span><button class="btn" onclick="unblockUser(${i})">Unblock</button></div>`).join("")
+:'<span class="small">No blocked users</span>'}
+async function deleteAccount(){if(!confirm("Delete forever?"))return;
+try{let c=firebase.auth.EmailAuthProvider.credential(me.email,delPass.value);
+await me.reauthenticateWithCredential(c);await me.delete();alert("Deleted")}catch(e){alert(e.message)}}
+</script></body></html>
                                                                                                                                                                                                                                                                                              
