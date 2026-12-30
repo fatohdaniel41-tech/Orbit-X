@@ -7,31 +7,41 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(circle at top,#2e1065,#050816 55%);color:white;padding-bottom:90px;min-height:100vh}
+body{margin:0;font-family:Arial,sans-serif;color:white;padding-bottom:90px;min-height:100vh;background-image:linear-gradient(rgba(5,8,22,.72),rgba(5,8,22,.94)),url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900');background-size:cover;background-attachment:fixed;background-color:#050816}
 body.light{background:#f3e8ff;color:#111}body.gold{background:radial-gradient(circle at top,#713f12,#1a1200 60%)}
 body.fire{background:radial-gradient(circle at top,#7f1d1d,#1a0500 60%)}body.galaxy{background:radial-gradient(circle at top,#581c87,#12002e 60%)}
 body.light .card{background:white}body.light input,body.light textarea{background:white;color:#111}
 #splash{position:fixed;inset:0;background:#050816;z-index:100;display:flex;align-items:center;justify-content:center}
 #splash img{width:280px;height:280px;object-fit:cover;border-radius:40px;box-shadow:0 0 60px #7c3aed}
-header{position:sticky;top:0;background:rgba(5,8,22,.88);backdrop-filter:blur(14px);padding:14px;display:flex;justify-content:space-between;align-items:center;z-index:10;border-bottom:1px solid rgba(139,92,246,.35)}
+header{position:sticky;top:0;background:rgba(5,8,22,.82);backdrop-filter:blur(14px);padding:14px;display:flex;justify-content:space-between;align-items:center;z-index:10;border-bottom:1px solid rgba(139,92,246,.35)}
 .logo{font-size:27px;font-weight:900;background:linear-gradient(90deg,#c084fc,#818cf8,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
 .iconBtn{background:rgba(30,41,59,.85);color:white;border:1px solid rgba(139,92,246,.45);border-radius:50%;width:43px;height:43px;font-size:19px;margin-left:4px;box-shadow:0 0 14px rgba(124,58,237,.35)}
 .page{display:none;padding:15px;max-width:650px;margin:auto}.page.active{display:block}
 #reels{padding:0;max-width:none}
-.card{background:rgba(17,24,39,.82);backdrop-filter:blur(12px);border:1px solid rgba(139,92,246,.35);border-radius:24px;padding:17px;margin:15px 0;box-shadow:0 10px 35px rgba(0,0,0,.35),0 0 18px rgba(124,58,237,.18)}
+.card{background:rgba(17,24,39,.78);backdrop-filter:blur(14px);border:1px solid rgba(139,92,246,.38);border-radius:24px;padding:17px;margin:15px 0;box-shadow:0 10px 35px rgba(0,0,0,.4),0 0 18px rgba(124,58,237,.2)}
 input,textarea,select{width:100%;padding:15px;margin:7px 0;border-radius:16px;border:1px solid rgba(139,92,246,.35);background:rgba(15,23,42,.9);color:white;font-size:16px;outline:none}
 .btn{width:100%;padding:15px;border:0;border-radius:16px;background:linear-gradient(90deg,#7c3aed,#a855f7,#6366f1);color:white;font-size:16px;font-weight:800;margin:7px 0;text-align:left;box-shadow:0 8px 24px rgba(124,58,237,.45)}
 .btn2{background:rgba(30,41,59,.95);box-shadow:none}.red{background:#dc2626}.center{text-align:center}
+.compact{display:flex;align-items:center;gap:10px}.compact input{flex:1;border-radius:30px;margin:0;min-width:0}
+.postPill{background:linear-gradient(90deg,#7c3aed,#a855f7);color:white;border:0;border-radius:30px;padding:11px 18px;font-weight:800;box-shadow:0 0 18px rgba(168,85,247,.6)}
+.smallIcons{display:flex;gap:20px;padding:14px 4px 0;align-items:center}
+.smallIcons span{font-size:15px;font-weight:bold;color:#c4b5fd}
+.hiddenBox{display:none}.hiddenBox.open{display:block}
+.pollRow{display:flex;align-items:center;gap:12px;font-weight:bold;font-size:18px;padding:19px 17px}
+.pollRow small{display:block;color:#cbd5e1;font-weight:normal;font-size:13px;margin-top:3px}
+.pollRow span:last-child{margin-left:auto;font-size:26px}
+.time{color:#94a3b8;font-weight:normal}
 #stories{display:flex;gap:16px;overflow-x:auto;padding:8px 2px 4px}
 .storyCard{min-width:78px;height:102px;position:relative;text-align:center;font-size:13px}
-.storyCard img.bg{position:absolute;top:0;left:5px;width:68px;height:68px;object-fit:cover;border-radius:50%;border:3px solid #a855f7;box-shadow:0 0 18px rgba(168,85,247,.8)}
+.storyCard img.bg{position:absolute;top:0;left:5px;width:68px;height:68px;object-fit:cover;border-radius:50%;border:3px solid #a855f7;box-shadow:0 0 18px rgba(168,85,247,.9)}
 .storyCard b{position:absolute;top:74px;left:0;right:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini{width:68px;height:68px;background:linear-gradient(#312e81,#7c3aed);border:3px solid #a855f7;border-radius:50%;margin:auto;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;box-shadow:0 0 18px rgba(168,85,247,.8);font-size:28px}
+.mini{width:68px;height:68px;background:linear-gradient(#312e81,#7c3aed);border:3px solid #a855f7;border-radius:50%;margin:auto;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;box-shadow:0 0 18px rgba(168,85,247,.9);font-size:28px}
 .mini img,.avatar img{width:100%;height:100%;object-fit:cover}
 .postHead{display:flex;gap:11px;align-items:center}
-.avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(#312e81,#7c3aed);border:2px solid #a855f7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.avatar{width:50px;height:50px;min-width:50px;border-radius:50%;background:linear-gradient(#312e81,#7c3aed);border:2px solid #a855f7;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .postImg{width:100%;border-radius:20px;margin-top:12px}
-.postBtns{display:flex;gap:8px;margin-top:12px}.postBtns button{flex:1;padding:12px;border:1px solid rgba(139,92,246,.3);border-radius:14px;background:rgba(30,41,59,.9);color:white;font-weight:bold}
+.postBtns{display:flex;gap:8px;margin-top:10px}
+.postBtns button{flex:1;background:none;border:0;color:white;font-size:15px;text-align:left;padding:8px 2px;font-weight:bold}
 #reelsList{height:calc(100dvh - 230px);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
 .reel{position:relative;height:calc(100dvh - 230px);scroll-snap-align:start;scroll-snap-stop:always;background:black;overflow:hidden}
 .reel img,.reel video{width:100%;height:100%;object-fit:cover}
@@ -76,11 +86,19 @@ nav button{flex:1;background:none;border:0;color:white;padding:10px 1px;font-siz
 <p id="gateStatus">Loading...</p></div></div>
 
 <main id="home" class="page active"><div id="stories"></div>
-<div class="card"><h3>Create Post</h3><textarea id="postText" placeholder="What's happening in your orbit?"></textarea>
-<input type="file" accept="image/*" onchange="previewPost(event)"><img id="postPreview" class="postImg" style="display:none">
-<button class="btn center" onclick="createPost()">Post 🚀 +10 🪙</button></div>
-<div class="card"><h3>📊 Create Poll</h3><input id="pollQ" placeholder="Question, e.g. Best food?">
-<input id="pollA" placeholder="Option A"><input id="pollB" placeholder="Option B">
+<div class="card">
+<div class="compact"><div class="avatar">👨‍🚀</div>
+<input placeholder="What's happening in your orbit?" onclick="toggleBox('postBox')">
+<button class="postPill" onclick="toggleBox('postBox')">Post</button></div>
+<div class="smallIcons"><span onclick="toggleBox('postBox')">🖼️</span><span>GIF</span><span onclick="toggleBox('pollBox')">📊</span><span>😀</span><span onclick="showPage('near')">📍</span><span>📅</span></div>
+<div id="postBox" class="hiddenBox">
+<textarea id="postText" placeholder="Write your post..."></textarea>
+<input type="file" accept="image/*" onchange="previewPost(event)">
+<img id="postPreview" class="postImg" style="display:none">
+<button class="btn center" onclick="createPost()">Post 🚀 +10 🪙</button></div></div>
+<div class="card pollRow" onclick="toggleBox('pollBox')"><span>📊</span><span>Create Poll<small>Ask your orbit a question</small></span><span>›</span></div>
+<div id="pollBox" class="card hiddenBox">
+<input id="pollQ" placeholder="Question, e.g. Best food?"><input id="pollA" placeholder="Option A"><input id="pollB" placeholder="Option B">
 <button class="btn center" onclick="createPoll()">Post Poll 📊</button></div>
 <div id="pollList"></div><div id="feed"></div></main>
 
@@ -89,7 +107,6 @@ nav button{flex:1;background:none;border:0;color:white;padding:10px 1px;font-siz
 <input type="file" accept="image/*,video/*" onchange="previewReel(event)">
 <img id="reelPreview" class="postImg" style="display:none"><p id="reelStatus"></p>
 <button class="btn center" onclick="createReel()">Post Reel 🎬 +10 🪙</button></div><div id="reelsList"></div></main>
-
 <main id="trending" class="page"><h2>🔥 Trending Reels</h2><div id="trendingList"></div></main>
 <main id="near" class="page"><h2>📍 Near Me</h2><div class="card"><div id="nearList"></div></div></main>
 <main id="notifications" class="page"><h2>🔔 Notifications</h2><div class="card"><div id="notifList">Loading...</div></div></main>
@@ -146,7 +163,10 @@ auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 let currentUser=null,myName="Commander",myPhoto="",myCity="",myCoins=0,postImgData="",itemImgData="",reelData="",reelType="image",allUsers=[],following=[],currentSave=null,currentDM=null,currentPlanet=null,duetOf="",recorder=null,voiceChunks=[];
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function verified(n){return n==="Commander"?" ✅":""}
+function timeAgo(t){let s=(Date.now()-t)/1000;if(s<3600)return Math.max(1,Math.floor(s/60))+"m";if(s<86400)return Math.floor(s/3600)+"h";return Math.floor(s/86400)+"d"}
+function fmt(n){return n>=1000?(n/1000).toFixed(1)+"K":n}
 function goodMedia(x){return x&&x.length>100}
+function toggleBox(id){document.getElementById(id).classList.toggle("open")}
 function badges(coins){let b='<span class="badge">⭐ Rising Star</span>';if(coins>=50)b+='<span class="badge">🔥 Hot Creator</span>';if(coins>=200)b+='<span class="badge">👑 Commander</span>';if(coins>=500)b+='<span class="badge">🏆 Orbit Legend</span>';return b}
 function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",3000)}
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");scrollTo(0,0);if(id!=="reels")document.querySelectorAll(".reel video").forEach(v=>v.pause());if(id==="near")loadNear()}
@@ -162,8 +182,4 @@ async function deleteAccount(){if(confirm("Delete account forever?"))try{await d
 async function createPoll(){if(!pollQ.value||!pollA.value||!pollB.value)return toast("Fill poll");await db.collection("polls").add({q:pollQ.value,a:pollA.value,b:pollB.value,votesA:[],votesB:[],name:myName,uid:currentUser.uid,createdAt:Date.now()});pollQ.value=pollA.value=pollB.value="";earn(5)}
 function loadPolls(){db.collection("polls").orderBy("createdAt","desc").onSnapshot(s=>{let h="";s.forEach(doc=>{let p=doc.data();h+=`<div class="card"><b>📊 ${esc(p.name)}${verified(p.name)}</b><h3>${esc(p.q)}</h3><button class="btn" onclick="votePoll('${doc.id}','A')">${esc(p.a)} • ${(p.votesA||[]).length}</button><button class="btn btn2" onclick="votePoll('${doc.id}','B')">${esc(p.b)} • ${(p.votesB||[]).length}</button></div>`});pollList.innerHTML=h})}
 async function votePoll(id,side){let r=db.collection("polls").doc(id),p=(await r.get()).data();let a=(p.votesA||[]).filter(x=>x!==currentUser.uid),b=(p.votesB||[]).filter(x=>x!==currentUser.uid);if(side==="A")a.push(currentUser.uid);else b.push(currentUser.uid);await r.update({votesA:a,votesB:b})}
-function openDM(uid,personName){currentDM=[currentUser.uid,uid].sort().join("_");dmTitle.textContent="💬 "+personName;showPage('dmPage');db.collection("dms").doc(currentDM).collection("msgs").orderBy("createdAt").limitToLast(50).onSnapshot(s=>{let h="";s.forEach(doc=>{let m=doc.data();h+=`<div class="msg ${m.uid===currentUser.uid?"me":""}"><b>${esc(m.name)}:</b> ${esc(m.text)}</div>`});dmMsgs.innerHTML=h||"Say hello 👋"})}
-async function sendDM(){let t=dmInput.value.trim();if(!t||!currentDM)return;dmInput.value="";await db.collection("dms").doc(currentDM).collection("msgs").add({text:t,name:myName,uid:currentUser.uid,createdAt:Date.now()})}
-async function createPlanet(){if(!planetName.value.trim())return toast("Write planet name");await db.collection("planets").add({name:planetName.value,desc:planetDesc.value,owner:myName,uid:currentUser.uid,members:[currentUser.uid],createdAt:Date.now()});planetName.value="";planetDesc.value="";toast("Planet created 🪐")}
-function loadPlanets(){db.collection("planets").orderBy("createdAt","desc").onSnapshot(s=>{let h="";s.forEach(doc=>{let p=doc.data();h+=`<div class="card"><h3>🪐 ${esc(p.name)}</h3><p>${esc(p.desc||"")}</p><small>Owner: ${esc(p.owner)}${verified(p.owner)} • ${(p.members||[]).length} members</small><button class="btn center" onclick="openPlanet('${doc.id}','${esc(p.name)}')">Enter Planet 🚀</button></div>`});planetList.innerHTML=h||"No planets yet"})}
-async function openPlanet(id,planetName){currentPlanet=id;planetTitle.textContent="🪐 "+planetName;showPage('planetPage');let ref=db.collection("planets").doc(id),p=(await ref.get()).data(),m=p.members||[];if(!m.includes(currentUser.uid))await ref.update({members:[...m,currentUser.uid]});db.collection("planets").doc(id).collection("posts").orderBy("createdAt","desc").onSnapshot(s=>{let h="";s.forEach(doc=>{let x=doc.data();h+=`<div class="card"><b oncl 
+function openDM(uid,personName){currentDM=[currentUser.uid,uid].sort(
