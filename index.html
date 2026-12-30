@@ -1,115 +1,236 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit X</title>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit X</title><link rel="icon" href="icon.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:radial-gradient(circle at 50% 0,#a855f7,#3b0764 35%,#120024 75%);color:#fff;min-height:100vh}
-.top{display:flex;justify-content:space-between;align-items:center;padding:14px;position:sticky;top:0;background:#2a0655dd;z-index:9}
-.logo{font-size:26px;font-weight:bold}.logo span{color:#ff4fd8}
-.btn{background:#ffffff22;border:1px solid #ffffff55;color:#fff;padding:8px 10px;border-radius:20px}
-.planet{text-align:center}.planet div{font-size:80px;filter:drop-shadow(0 0 25px #ff4fd8)}
-.card{margin:14px;padding:16px;background:#ffffff1c;border:1px solid #ffffff44;border-radius:26px}
-input{width:100%;padding:14px;border-radius:18px;border:0;margin:6px 0}
-.stories{display:flex;gap:15px;padding:12px 16px;overflow:auto}.story{text-align:center;position:relative}
-.story div,.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(45deg,#ff4fd8,#00d4ff);display:grid;place-items:center;font-size:29px;border:3px solid #ff4fd8}
-.avatar{width:52px;height:52px}.online{position:absolute;right:2px;top:48px;width:14px;height:14px;background:#22ff88;border-radius:50%;border:2px solid #fff}
-.actions{display:flex;justify-content:space-between;margin-top:12px;font-size:14px}
-.post img,.reel img,.product img{width:100%;border-radius:20px}
-.bottom{position:fixed;bottom:12px;left:12px;right:12px;background:#1d053add;border-radius:30px;display:flex;justify-content:space-around;padding:13px;text-align:center;z-index:9}
-.plus{background:linear-gradient(45deg,#ff4fd8,#7b2ff7);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:31px;margin-top:-27px}
-.row{display:flex;gap:12px;align-items:center;padding:14px;background:#ffffff18;margin:12px 14px;border-radius:22px}
-.badge{background:#ff4fd8;border-radius:50%;padding:3px 8px;margin-left:auto}
-.big{width:100%;padding:15px;border:0;border-radius:20px;background:linear-gradient(45deg,#ff4fd8,#7b2ff7);color:#fff;font-size:18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
-.page{display:none}.active{display:block}h2{padding:0 16px}.small{opacity:.85;font-size:13px}
-.reactions{font-size:23px;display:flex;gap:14px}.comment{background:#00000033;padding:10px;border-radius:16px;margin-top:8px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:radial-gradient(circle at 80% 0,#4c1d95,#120626 55%);color:#fff;padding:16px;padding-bottom:100px}
+.btn{background:linear-gradient(90deg,#e879f9,#7c3aed);color:#fff;border:0;border-radius:16px;padding:13px;font-weight:bold}
+.card{background:#1b0b3acc;border:1px solid #6d28d9;border-radius:24px;padding:16px;margin:14px 0}
+textarea,input{width:100%;background:#160a33;color:#fff;border:1px solid #7c3aed;border-radius:16px;padding:14px;margin:6px 0}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+nav{position:fixed;left:0;right:0;bottom:0;background:#160a33ee;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #7c3aed;z-index:9}
+nav button{background:none;border:0;color:#c4b5fd}
+.plus{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#e879f9,#7c3aed);color:#fff!important;font-size:32px;margin-top:-28px;border:3px solid #e879f9!important}
+.page{display:none}.active{display:block}.small{color:#c4b5fd;font-size:13px}
+.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(#db2777,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:26px;object-fit:cover}
+.head{display:flex;gap:12px;align-items:center}.postimg{width:100%;border-radius:20px;margin-top:10px}
+.actions{display:flex;justify-content:space-between;margin-top:12px}
+.tools{display:flex;justify-content:space-between;padding:12px 4px}.badge{background:#ff4fd8;border-radius:50%;padding:3px 8px}
 </style></head><body>
 
-<div id="login" style="padding:45px 22px;text-align:center">
-<div style="font-size:90px">🪐</div><h1>Orbit <span style="color:#ff4fd8">X</span></h1><p>Your World. One Orbit. 💜</p>
-<input id="name" placeholder="Your name"><input id="email" placeholder="Email / Phone"><input id="pass" type="password" placeholder="Password"><br><br>
-<button class="big" onclick="enter()">Enter Orbit X 💜</button><p>Sign up free • Forgot password?</p></div>
+<div id="login" class="card" style="text-align:center;margin-top:30px">
+<img src="icon.png" style="width:170px;height:170px;object-fit:cover;border-radius:40px">
+<h1>Orbit <span style="color:#e879f9">X</span></h1><p class="small">Connect beyond limits.</p>
+<input id="name" placeholder="Your name (new account)"><input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button class="btn" style="width:100%" onclick="signIn()">Log In</button>
+<button class="btn" style="width:100%;margin-top:8px" onclick="signUp()">Create Account</button>
+<p id="status"></p></div>
 
 <div id="app" style="display:none">
-<div class="top"><div class="logo">Orbit <span>X</span> 🪐</div>
-<div><button class="btn" onclick="show('friends')">👥 Friends</button> <button class="btn" onclick="show('chat')">💬 Chat 3</button> <button class="btn">🔔 5</button> <button class="btn" onclick="show('settings')">⚙️</button></div></div>
-<div style="margin:0 14px"><input placeholder="🔍 Search people, posts, market..."></div>
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h1 style="margin:5px 0"><img src="icon.png" style="width:44px;height:44px;border-radius:50%;vertical-align:middle"> Orbit <span style="color:#e879f9">X</span></h1>
+<div style="font-size:24px"><span onclick="show('friends')">👥</span> <span onclick="show('chat');loadChat()">💬</span> <span onclick="show('settings');loadSettings()">⚙️</span></div></div>
+<p class="small">Connect beyond limits.</p>
 
 <section id="home" class="page active">
-<div class="planet"><div>🪐</div><b>Your World. One Orbit.</b><br><span class="small">Good vibes. Real people.</span></div>
-<div class="stories">
-<div class="story"><div>➕</div>Create<br>Story</div>
-<div class="story"><div>😍</div><span class="online"></span>Ama</div>
-<div class="story"><div>😎</div><span class="online"></span>Kofi</div>
-<div class="story"><div>🥰</div>Efua</div>
-<div class="story"><div>🔥</div><span class="online"></span>Yaw</div>
-<div class="story"><div>👑</div>Queen</div></div>
+<div class="card"><div class="head"><div class="avatar">😎</div>
+<textarea id="postText" placeholder="What's on your mind?" style="margin:0"></textarea></div>
+<div id="preview"></div>
+<div class="tools"><span onclick="pickMedia('image/*')">🖼️ Picture</span><span onclick="pickMedia('video/*')">🎬 Video</span>
+<span onclick="emojiBox.style.display=emojiBox.style.display=='none'?'block':'none'">😊 Emoji</span>
+<span onclick="locBox.style.display=locBox.style.display=='none'?'block':'none'">📍 Location</span></div>
+<div id="emojiBox" style="display:none;font-size:28px"></div>
+<div id="locBox" style="display:none"><input id="locInput" placeholder="📍 Kumasi">
+<button class="btn" style="width:100%" onclick="postText.value+=' 📍 '+locInput.value;locBox.style.display='none'">Add Location</button></div>
+<button class="btn" style="width:100%" onclick="addPost()">Post</button></div>
+<h2>Feed <span class="small">For You</span></h2><div id="feed">Loading...</div></section>
 
-<div class="card"><input id="postText" placeholder="What's on your mind?">
-<div class="actions"><span>🖼️ Picture</span><span>🎥 Video</span><span>😊 Emoji</span><span>📍 Location</span><span>🔴 Live</span></div><br>
-<button class="big" onclick="createPost()">Post to Orbit 💜</button></div>
+<section id="reels" class="page">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2>🎬 Reels</h2>
+<div><button class="btn" onclick="goLive()">🔴 Live</button> <button class="btn" onclick="uploadReel()">➕ Upload</button></div></div>
+<input id="reelCaption" placeholder="Caption for your reel... 🔥"><div id="liveBox"></div>
+<div id="reelFeed" style="height:78vh;overflow-y:auto;scroll-snap-type:y mandatory;border-radius:24px"></div></section>
 
-<div id="feed">
-<div class="card post">
-<div class="row" style="margin:0;padding:0;background:none"><div class="avatar">😍</div>
-<div><b>Ama Serwaa ✔️</b><br><span class="small">Kumasi • 2h • 🌍 Public</span></div>
-<button class="btn" style="margin-left:auto" onclick="this.textContent='Following ✅'">Follow</button></div>
-<p>Good vibes. Real people. This is our Orbit 💜🌌</p>
-<img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800">
-<p>❤️😍🔥 2.4k &nbsp; 💬 318 comments &nbsp; ↗️ 96 shares</p>
-<div class="reactions"><span onclick="this.textContent='❤️'">🤍</span><span>😍</span><span>🔥</span><span>💬</span><span>↗️</span><span style="margin-left:auto">🔖</span></div>
-<div class="comment"><b>Kofi:</b> WOOW 😲💜</div>
-<div class="comment"><b>Efua:</b> I love Orbit X 😍</div>
-<input placeholder="Write a comment..."></div>
+<section id="chat" class="page"><h2>💬 Chat</h2>
+<button class="btn" style="width:100%" onclick="show('private');loadUsers()">👤 Private Chat</button>
+<button class="btn" style="width:100%;margin-top:8px">👥 Group Chat</button>
+<div id="chatBox" style="min-height:280px;margin-top:12px"></div>
+<div style="display:flex;gap:8px"><input id="chatMsg" placeholder="Type message..." style="flex:1">
+<button class="btn" onclick="sendChat()">Send</button></div></section>
 
-<div class="card post"><b>Kofi Mensah ✔️</b> <span class="small">• Accra • 5h</span>
-<p>Purple planet energy 🪐✨</p><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800">
-<p>❤️ 5.1k &nbsp; 💬 902 &nbsp; ↗️ Share</p></div>
-</div></section>
+<section id="private" class="page"><h2>💬 Private Chat</h2>
+<input id="searchUser" placeholder="🔍 Search people..." oninput="loadUsers()">
+<div id="userList"></div></section>
 
-<section id="chat" class="page"><h2>💬 Chat</h2><div style="padding:0 14px"><input placeholder="Search friends..."></div>
-<div class="row"><div class="avatar">😍</div><div><b>Ama ✔️</b><br>Woow Orbit X is beautiful 💜</div><span class="badge">2</span></div>
-<div class="row"><div class="avatar">😎</div><div><b>Kofi</b><br>Let's meet in Kumasi</div><span class="badge">1</span></div>
-<div class="row"><div class="avatar">🥰</div><div><b>Efua</b><br>I love this app 😍</div></div>
-<div class="card" id="msgs"><b>Ama:</b> Hi 💜</div>
-<div style="padding:0 14px"><input id="msg" placeholder="Type message... 😊 🎤 📷"><button class="big" onclick="sendMsg()">Send 💬</button></div></section>
+<section id="dm" class="page">
+<div class="head"><button class="btn" onclick="show('private')">←</button><div class="avatar">👤</div>
+<div><b id="dmName">Chat</b><br><span class="small" id="dmStatus"></span></div></div>
+<div id="dmBox" style="min-height:300px;margin-top:14px"></div><div id="replyBox" class="small"></div>
+<div style="display:flex;gap:8px"><input id="dmMsg" placeholder="Type message..." style="flex:1">
+<button class="btn" onclick="sendDM()">Send</button></div>
+<div style="display:flex;gap:8px;margin-top:8px">
+<button class="btn" style="flex:1" onclick="sendMedia('image/*','img')">📷</button>
+<button class="btn" style="flex:1" onclick="sendMedia('video/*','video')">🎬</button>
+<button class="btn" style="flex:1" id="voiceBtn" onclick="voiceNote()">🎤</button>
+<button class="btn" style="flex:1" onclick="dmMsg.value+=' 😍'">😊</button></div></section>
 
-<section id="reels" class="page"><h2>🎬 Reels</h2>
-<div class="card reel"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800"><p><b>@Ama ✔️</b> Dancing in Kumasi 🔥 ❤️ 99k</p></div></section>
+<section id="friends" class="page"><h2>👥 Friends <span id="reqBadge"></span></h2>
+<input id="friendSearch" placeholder="🔍 Search name or @username..." oninput="drawFriends()">
+<h3>🔔 Friend Requests</h3><div id="reqBox"></div>
+<h3>👫 My Friends</h3><div id="myFriendsBox"></div>
+<h3>⭐ People You May Know</h3><div id="peopleBox"></div></section>
 
-<section id="market" class="page"><h2>🛍️ Market</h2><div class="grid">
-<div class="card product" style="margin:0"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><b>Shoes</b><br>GH₵ 350<br><button class="btn">Buy 🛒</button></div>
-<div class="card product" style="margin:0"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"><b>Watch</b><br>GH₵ 500<br><button class="btn">Buy 🛒</button></div>
-</div></section>
+<section id="market" class="page"><h2>🛍️ Market</h2>
+<input id="marketSearch" placeholder="🔍 Search market..." oninput="drawMarket()">
+<div style="display:flex;gap:8px;overflow:auto" id="catRow"></div>
+<div class="card"><h3>➕ Sell Item</h3><div id="sellPreview"></div>
+<button class="btn" style="width:100%" onclick="pickSellPhoto()">📷 Item Photo</button>
+<input id="sellName" placeholder="Item name"><input id="sellPrice" type="number" placeholder="Price GH₵">
+<input id="sellLoc" placeholder="📍 Location"><input id="sellCat" placeholder="Category: Phones/Fashion/Shoes/Food/Cars/Home">
+<input id="sellCond" placeholder="Condition: New / Used">
+<button class="btn" style="width:100%" onclick="sellItem()">Post Item 🛍️</button></div>
+<h3>🔥 Items For Sale</h3><div id="marketBox"></div></section>
 
-<section id="profile" class="page"><div class="card" style="text-align:center">
-<div class="avatar" style="margin:auto;width:95px;height:95px;font-size:48px">😎</div>
-<h2 id="profileName">You</h2><p>@orbitx • Kumasi, Ghana 🇬🇭<br><b>128</b> Posts • <b>1.2k</b> Friends • <b>8.5k</b> Followers</p>
-<button class="big">Edit Profile</button></div></section>
+<section id="profile" class="page">
+<div class="card" style="padding:0;overflow:hidden">
+<img id="coverImg" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900" style="width:100%;height:170px;object-fit:cover">
+<div style="text-align:center;padding:16px;margin-top:-55px">
+<img id="profileImg" src="icon.png" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #e879f9">
+<h2 id="profileName">You</h2><div class="small" id="profileUser">@orbitx</div>
+<p id="profileBio">Connect beyond limits 💜</p><p class="small" id="profileLoc">📍 Kumasi, Ghana 🇬🇭</p>
+<p><b id="myPostCount">0</b> Posts • <b>0</b> Followers • <b>0</b> Following</p>
+<div class="row"><button class="btn" onclick="editBox.style.display=editBox.style.display=='none'?'block':'none'">✏️ Edit Profile</button>
+<button class="btn" onclick="invite()">↗️ Share</button></div>
+<div id="editBox" style="display:none;text-align:left;margin-top:14px">
+<button class="btn" style="width:100%" onclick="pickProfilePic()">📷 Profile Picture</button>
+<button class="btn" style="width:100%;margin-top:8px" onclick="pickCover()">🖼️ Cover Photo</button>
+<input id="editName" placeholder="Your name"><input id="editUser" placeholder="@username">
+<input id="editBio" placeholder="Bio"><input id="editLoc" placeholder="📍 Location">
+<button class="btn" style="width:100%" onclick="saveProfile()">Save Profile 💜</button></div>
+</div></div><h3>📸 My Posts</h3><div id="myPosts"></div></section>
 
-<section id="friends" class="page"><h2>👥 Friends</h2>
-<div class="row"><div class="avatar">😍</div><div><b>Ama Serwaa ✔️</b><br><span class="small">12 mutual friends</span></div><button class="btn" style="margin-left:auto" onclick="this.textContent='Friends ✅'">Add</button></div>
-<div class="row"><div class="avatar">🥰</div><div><b>Efua Boateng</b><br><span class="small">8 mutual friends</span></div><button class="btn" style="margin-left:auto" onclick="this.textContent='Friends ✅'">Add</button></div></section>
+<section id="settings" class="page"><h2>⚙️ Settings</h2>
+<div class="card">👤 <b>Account</b><br><span class="small" id="setEmail"></span></div>
+<div class="card" onclick="show('profile')">✏️ <b>Edit Profile</b></div>
+<div class="card">🔔 <b>Notifications</b> <span style="float:right">ON ✅</span></div>
+<div class="card">🔒 <b>Privacy</b> <span style="float:right">Public 🌍</span></div>
+<div class="card">🌙 <b>Purple Mode</b> <span style="float:right">ON 💜</span></div>
+<div class="card" onclick="invite()">👥 <b>Invite Friends</b></div>
+<div class="card"><h3>🔐 Change Password</h3>
+<input id="oldPass" type="password" placeholder="Old password"><input id="newPass" type="password" placeholder="New password">
+<button class="btn" style="width:100%" onclick="changePass()">Change Password</button></div>
+<div class="card"><h3>🚫 Blocked Users</h3>
+<input id="blockName" placeholder="Name or email to block">
+<button class="btn" style="width:100%" onclick="blockUser()">Block User</button><div id="blockedList"></div></div>
+<div class="card"><h3 style="color:#f87171">🗑️ Delete Account</h3>
+<input id="delPass" type="password" placeholder="Password to confirm">
+<button class="btn" style="width:100%;background:#dc2626" onclick="deleteAccount()">Delete My Account</button></div>
+<div class="card" onclick="auth.signOut()">🚪 <b>Log Out</b></div></section>
 
-<section id="settings" class="page"><h2>⚙️ Settings</h2><div class="card">👤 Account<br><br>🔔 Notifications<br><br>🔒 Privacy<br><br>🌙 Purple Mode ✅<br><br>💰 Wallet<br><br>🚪 Logout</div></section>
-
-<br><br><br>
-<div class="bottom"><span onclick="show('home')">🏠<br>Home</span><span onclick="show('reels')">🎬<br>Reels</span><span class="plus" onclick="show('home')">＋</span><span onclick="show('market')">🛍️<br>Market</span><span onclick="show('profile')">👤<br>Profile</span></div>
+<nav><button onclick="show('home')">🏠<br>Home</button><button onclick="show('reels')">🎬<br>Reels</button>
+<button class="plus" onclick="show('home');postText.focus()">＋</button>
+<button onclick="show('market')">🛍️<br>Market</button><button onclick="show('profile');loadProfile()">👤<br>Profile</button></nav>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-firebase.initializeApp({
-  apiKey:"AIzaSyD5hjmubjjnRN4X0khRJefeBAJzfFEZSlM",
-  authDomain:"YOUR_PROJECT.firebaseapp.com",
-  projectId:"YOUR_PROJECT",
-  storageBucket:"YOUR_PROJECT.appspot.com",
-  messagingSenderId:"YOUR_ID",
-  appId:"YOUR_APP_ID"
-});
-function enter(){if(!name.value)return alert('Enter your name');profileName.textContent=name.value;login.style.display='none';app.style.display='block'}
-function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-function createPost(){if(!postText.value)return;feed.innerHTML='<div class="card post"><b>'+name.value+' ✔️</b><br><br>'+postText.value+'<p>🤍 0 💬 0 ↗️ Share</p></div>'+feed.innerHTML;postText.value=''}
-function sendMsg(){if(!msg.value)return;msgs.innerHTML+='<br><br><b>You:</b> '+msg.value;msg.value=''}
-</script></body></html>                                                                                                                                                                                                                                                                              
+firebase.initializeApp({apiKey:"AIzaSyD5hjmubjjnRN4X0khRJefeBAJzfFEZSlM",authDomain:"nova-orbit-d89f0.firebaseapp.com",projectId:"nova-orbit-d89f0",storageBucket:"nova-orbit-d89f0.firebasestorage.app",messagingSenderId:"908117744691",appId:"1:908117744691:web:e790e10dda1c1d83529746"});
+const auth=firebase.auth(),db=firebase.firestore();
+let me=null,media="",video="",dmUser=null,dmId="",dmUnsub=null,replyTo="";
+let allUsers=[],allReqs=[],marketImg="",marketCat="All",marketItems=[],reelPosts=[],reelMuted=true,chatLoaded=false;
+
+async function signIn(){try{await auth.signInWithEmailAndPassword(email.value.trim(),password.value)}catch(e){status.textContent=e.message}}
+async function signUp(){try{let r=await auth.createUserWithEmailAndPassword(email.value.trim(),password.value);if(name.value)await r.user.updateProfile({displayName:name.value})}catch(e){status.textContent=e.message}}
+auth.onAuthStateChanged(u=>{me=u;login.style.display=u?"none":"block";app.style.display=u?"block":"none";
+if(u){savePresence();loadFeed();loadFriendsData();loadMarket();loadProfile();
+if('Notification' in window&&Notification.permission=='default')Notification.requestPermission()}});
+function savePresence(){if(!me)return;db.collection("users").doc(me.uid).set({uid:me.uid,name:me.displayName||me.email,email:me.email,lastSeen:Date.now()},{merge:true})}
+setInterval(savePresence,10000);
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');scrollTo(0,0)}
+function invite(){let l="https://fatohdaniel41-tech.github.io/Orbit-X/";if(navigator.share)navigator.share({title:"Orbit X",text:"Join me on Orbit X 💜",url:l});else prompt("Copy link:",l)}
+emojiBox.innerHTML="😀 😂 😍 🔥 ❤️ 👍 😭 🙏".split(" ").map(e=>`<span onclick="postText.value+='${e}'">${e}</span>`).join(" ");
+
+function pickMedia(accept){let i=document.createElement('input');i.type='file';i.accept=accept;
+i.onchange=()=>{let f=i.files[0];if(!f)return;if(f.size>650000)return alert("Too big ❌ Use small file under 650KB");
+let r=new FileReader();r.onload=()=>{if(accept.includes('video')){video=r.result;media="";preview.innerHTML=`<video src="${video}" class="postimg" controls></video>`}
+else{media=r.result;video="";preview.innerHTML=`<img src="${media}" class="postimg">`}};r.readAsDataURL(f)};i.click()}
+async function addPost(){if(!postText.value.trim()&&!media&&!video)return alert("Write something");
+try{await db.collection("posts").add({text:postText.value,img:media,video:video,email:me.email,name:me.displayName||me.email,uid:me.uid,likes:0,views:0,createdAt:Date.now()});
+let was=video;postText.value="";media="";video="";preview.innerHTML="";if(was)show('reels')}catch(e){alert(e.message)}}
+function postHTML(p,id){return `<div class="card"><div class="head"><div class="avatar">👤</div>
+<div><b>${p.name||p.email} <span style="color:#38bdf8">✔️</span></b><br><span class="small">${p.createdAt?new Date(p.createdAt).toLocaleString():''} • 🌍</span></div></div>
+<p>${p.text||''}</p>${p.img?`<img src="${p.img}" class="postimg">`:''}${p.video?`<video src="${p.video}" class="postimg" controls playsinline></video>`:''}
+<div class="actions"><span onclick="likeReel('${id}')">❤️ ${p.likes||0}</span><span onclick="commentReel('${id}')">💬 Comment</span><span onclick="invite()">↗️ Share</span></div></div>`}
+function loadFeed(){db.collection("posts").orderBy("createdAt","desc").onSnapshot(s=>{
+let docs=s.docs.map(d=>({id:d.id,...d.data()}));
+feed.innerHTML=docs.map(p=>postHTML(p,p.id)).join("")||"No posts yet";
+reelPosts=docs.filter(p=>p.video||p.img);drawReels();loadMyPosts(docs)})}
+
+/* REELS */
+function drawReels(){let saved=JSON.parse(localStorage.getItem("savedReels")||"[]");
+reelFeed.innerHTML=reelPosts.length?reelPosts.map(p=>`
+<div class="reelItem" data-id="${p.id}" style="position:relative;height:78vh;scroll-snap-align:start;background:#000;border-radius:24px;overflow:hidden;margin-bottom:12px">
+${p.video?`<video class="reelVideo" src="${p.video}" loop playsinline muted style="width:100%;height:100%;object-fit:cover" onclick="tapReel(this)"></video>`
+:`<img src="${p.img}" style="width:100%;height:100%;object-fit:cover">`}
+<div style="position:absolute;left:14px;right:80px;bottom:16px;text-shadow:0 2px 8px #000">
+<b>@${(p.name||p.email||'orbitx').split('@')[0]} ✔️</b>
+${p.uid!=me.uid?`<button class="btn" style="padding:6px 12px" onclick="followCreator('${p.uid}','${p.name||p.email}')">➕ Follow</button>`:''}
+<p>${p.text||''}</p><div class="small">🎵 Original audio<br>👁️ ${p.views||0} views</div></div>
+<div style="position:absolute;right:12px;bottom:20px;text-align:center;font-size:28px;line-height:1.9">
+<div onclick="likeReel('${p.id}')">❤️<div class="small">${p.likes||0}</div></div>
+<div onclick="commentReel('${p.id}')">💬</div><div onclick="invite()">↗️</div>
+<div onclick="saveReel('${p.id}')">${saved.includes(p.id)?'🔖':'🤍'}</div>
+${p.uid==me.uid?`<div onclick="deleteReel('${p.id}')">🗑️</div>`:`<div onclick="alert('Reported ⚠️')">⚠️</div>`}
+</div></div>`).join(""):'<div class="card">No reels yet 🎬</div>';
+let seen=new Set(),obs=new IntersectionObserver(es=>es.forEach(e=>{
+let v=e.target.querySelector('video');
+if(e.isIntersecting){if(v){v.muted=reelMuted;v.play().catch(()=>{})}
+let id=e.target.dataset.id;if(!seen.has(id)){seen.add(id);
+db.collection("posts").doc(id).update({views:firebase.firestore.FieldValue.increment(1)}).catch(()=>{})}}
+else if(v)v.pause()}),{root:reelFeed,threshold:.65});
+document.querySelectorAll('.reelItem').forEach(x=>obs.observe(x))}
+function tapReel(v){if(v.paused)v.play();else{reelMuted=!reelMuted;v.muted=reelMuted;alert(reelMuted?'🔇 Muted':'🔊 Sound on')}}
+function likeReel(id){db.collection("posts").doc(id).update({likes:firebase.firestore.FieldValue.increment(1)})}
+async function commentReel(id){let ref=db.collection("posts").doc(id).collection("comments");
+let s=await ref.orderBy("createdAt","asc").get();
+let old=s.docs.map(d=>d.data().name+': '+d.data().text).join("\n");
+let t=prompt((old?old+"\n\n":"")+"Write comment 💬");if(!t)return;
+await ref.add({text:t,uid:me.uid,name:me.displayName||me.email,createdAt:Date.now()});alert("Comment posted 💬")}
+function saveReel(id){let s=JSON.parse(localStorage.getItem("savedReels")||"[]");
+s=s.includes(id)?s.filter(x=>x!=id):[...s,id];localStorage.setItem("savedReels",JSON.stringify(s));drawReels()}
+function followCreator(uid,n){db.collection("friendRequests").doc(me.uid+"_"+uid).set({from:me.uid,to:uid,fromName:me.displayName||me.email,toName:n,status:"pending",createdAt:Date.now()});alert("Follow request sent ➕")}
+function deleteReel(id){if(confirm("Delete reel?"))db.collection("posts").doc(id).delete()}
+function uploadReel(){let i=document.createElement('input');i.type='file';i.accept='video/*,image/*';
+i.onchange=()=>{let f=i.files[0];if(!f)return;if(f.size>650000)return alert("Too big ❌ Under 650KB");
+let r=new FileReader();r.onload=async()=>{let v=f.type.startsWith('video');
+await db.collection("posts").add({text:reelCaption.value,img:v?"":r.result,video:v?r.result:"",email:me.email,name:me.displayName||me.email,uid:me.uid,likes:0,views:0,createdAt:Date.now()});
+reelCaption.value="";alert("Reel posted 🎬")};r.readAsDataURL(f)};i.click()}
+async function goLive(){try{let s=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+liveBox.innerHTML=`<div class="card"><b style="color:#f87171">🔴 LIVE</b><video id="liveVideo" autoplay muted playsinline class="postimg"></video>
+<button class="btn" style="width:100%;background:#dc2626" onclick="stopLive()">End Live</button></div>`;
+liveVideo.srcObject=s;window.liveStream=s}catch(e){alert("Allow camera 📷")}}
+function stopLive(){if(window.liveStream)liveStream.getTracks().forEach(t=>t.stop());liveBox.innerHTML=""}
+
+/* CHAT */
+function loadChat(){if(chatLoaded)return;chatLoaded=true;
+db.collection("messages").orderBy("createdAt","asc").limit(100).onSnapshot(s=>{
+chatBox.innerHTML=s.docs.map(d=>{let m=d.data(),mine=m.uid==me.uid;
+return `<div style="display:flex;justify-content:${mine?'flex-end':'flex-start'};margin:8px 0">
+<div style="max-width:78%;padding:12px;border-radius:20px;background:${mine?'linear-gradient(90deg,#e879f9,#7c3aed)':'#2a145e'}">
+${mine?'':`<b>${m.name}</b><br>`}${m.text}</div></div>`}).join("")||'<div class="card">Say hi 💜</div>'})}
+async function sendChat(){if(!chatMsg.value.trim())return;let t=chatMsg.value;chatMsg.value="";
+await db.collection("messages").add({text:t,uid:me.uid,email:me.email,name:me.displayName||me.email,createdAt:Date.now()})}
+function loadUsers(){db.collection("users").onSnapshot(s=>{
+let q=(searchUser.value||"").toLowerCase();
+let users=s.docs.map(d=>d.data()).filter(u=>u.uid&&u.uid!=me.uid&&((u.name||"")+u.email).toLowerCase().includes(q));
+userList.innerHTML=users.length?users.map(u=>{let on=Date.now()-(u.lastSeen||0)<30000;
+return `<div class="card head" onclick='openDM(${JSON.stringify(u)})'>
+${u.photo?`<img src="${u.photo}" class="avatar">`:'<div class="avatar">👤</div>'}
+<div><b>${u.name||u.email}</b><br><span class="small">${on?'🟢 Online':'⚪ Offline'}</span></div>
+<span style="margin-left:auto">💬</span></div>`}).join(""):'<div class="card">No other users yet. Invite friend 💜</div>'})}
+function openDM(u){dmUser=u;dmId=[me.uid,u.uid].sort().join("_");dmName.textContent=u.name||u.email;show('dm');
+db.collection("chats").doc(dmId).onSnapshot(d=>{let c=d.data()||{};
+dmStatus.textContent=(c.typingUid==u.uid&&Date.now()-(c.typingAt||0)<4000)?"✍️ typing...":(Date.now()-(u.lastSeen||0)<3                                                                                                                                                                                                                                                                              
                                                                                                                                                                                                                                                                                              
