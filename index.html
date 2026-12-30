@@ -7,50 +7,53 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#050816;color:white;padding-bottom:85px}
-body.light{background:#f3e8ff;color:#111}body.gold{background:#1a1200}body.fire{background:#1a0500}body.galaxy{background:#12002e}
+body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(circle at top,#2e1065,#050816 55%);color:white;padding-bottom:90px;min-height:100vh}
+body.light{background:#f3e8ff;color:#111}body.gold{background:radial-gradient(circle at top,#713f12,#1a1200 60%)}
+body.fire{background:radial-gradient(circle at top,#7f1d1d,#1a0500 60%)}body.galaxy{background:radial-gradient(circle at top,#581c87,#12002e 60%)}
 body.light .card{background:white}body.light input,body.light textarea{background:white;color:#111}
 #splash{position:fixed;inset:0;background:#050816;z-index:100;display:flex;align-items:center;justify-content:center}
-#splash img{width:280px;height:280px;object-fit:cover;border-radius:32px}
-header{position:sticky;top:0;background:#0b1026;padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:10}
-.logo{font-size:24px;font-weight:bold;color:#8b5cf6}
-.iconBtn{background:#1e293b;color:white;border:0;border-radius:50%;width:42px;height:42px;font-size:19px}
+#splash img{width:280px;height:280px;object-fit:cover;border-radius:40px;box-shadow:0 0 60px #7c3aed}
+header{position:sticky;top:0;background:rgba(5,8,22,.88);backdrop-filter:blur(14px);padding:14px;display:flex;justify-content:space-between;align-items:center;z-index:10;border-bottom:1px solid rgba(139,92,246,.35)}
+.logo{font-size:27px;font-weight:900;background:linear-gradient(90deg,#c084fc,#818cf8,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.iconBtn{background:rgba(30,41,59,.85);color:white;border:1px solid rgba(139,92,246,.45);border-radius:50%;width:43px;height:43px;font-size:19px;margin-left:4px;box-shadow:0 0 14px rgba(124,58,237,.35)}
 .page{display:none;padding:15px;max-width:650px;margin:auto}.page.active{display:block}
 #reels{padding:0;max-width:none}
-.card{background:#111827;border:1px solid #26324d;border-radius:18px;padding:16px;margin:14px}
-input,textarea,select{width:100%;padding:14px;margin:7px 0;border-radius:12px;border:1px solid #334155;background:#0f172a;color:white;font-size:16px}
-.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#7c3aed;color:white;font-size:16px;font-weight:bold;margin:7px 0;text-align:left}
-.btn2{background:#1e293b}.red{background:#dc2626}.center{text-align:center}
-#stories{display:flex;gap:12px;overflow-x:auto}
-.storyCard{min-width:105px;height:165px;background:linear-gradient(#312e81,#7c3aed);border-radius:18px;padding:10px;position:relative;overflow:hidden;text-align:center}
-.storyCard img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mini{width:42px;height:42px;background:#111827;border:3px solid #8b5cf6;border-radius:50%;margin:auto;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+.card{background:rgba(17,24,39,.82);backdrop-filter:blur(12px);border:1px solid rgba(139,92,246,.35);border-radius:24px;padding:17px;margin:15px 0;box-shadow:0 10px 35px rgba(0,0,0,.35),0 0 18px rgba(124,58,237,.18)}
+input,textarea,select{width:100%;padding:15px;margin:7px 0;border-radius:16px;border:1px solid rgba(139,92,246,.35);background:rgba(15,23,42,.9);color:white;font-size:16px;outline:none}
+.btn{width:100%;padding:15px;border:0;border-radius:16px;background:linear-gradient(90deg,#7c3aed,#a855f7,#6366f1);color:white;font-size:16px;font-weight:800;margin:7px 0;text-align:left;box-shadow:0 8px 24px rgba(124,58,237,.45)}
+.btn2{background:rgba(30,41,59,.95);box-shadow:none}.red{background:#dc2626}.center{text-align:center}
+#stories{display:flex;gap:16px;overflow-x:auto;padding:8px 2px 4px}
+.storyCard{min-width:78px;height:102px;position:relative;text-align:center;font-size:13px}
+.storyCard img.bg{position:absolute;top:0;left:5px;width:68px;height:68px;object-fit:cover;border-radius:50%;border:3px solid #a855f7;box-shadow:0 0 18px rgba(168,85,247,.8)}
+.storyCard b{position:absolute;top:74px;left:0;right:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini{width:68px;height:68px;background:linear-gradient(#312e81,#7c3aed);border:3px solid #a855f7;border-radius:50%;margin:auto;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;box-shadow:0 0 18px rgba(168,85,247,.8);font-size:28px}
 .mini img,.avatar img{width:100%;height:100%;object-fit:cover}
-.postHead{display:flex;gap:10px;align-items:center}
-.avatar{width:48px;height:48px;border-radius:50%;background:#312e81;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.postImg{width:100%;border-radius:14px;margin-top:10px}
-.postBtns{display:flex;gap:7px}.postBtns button{flex:1;padding:11px;border:0;border-radius:10px;background:#1e293b;color:white}
+.postHead{display:flex;gap:11px;align-items:center}
+.avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(#312e81,#7c3aed);border:2px solid #a855f7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.postImg{width:100%;border-radius:20px;margin-top:12px}
+.postBtns{display:flex;gap:8px;margin-top:12px}.postBtns button{flex:1;padding:12px;border:1px solid rgba(139,92,246,.3);border-radius:14px;background:rgba(30,41,59,.9);color:white;font-weight:bold}
 #reelsList{height:calc(100dvh - 230px);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
 .reel{position:relative;height:calc(100dvh - 230px);scroll-snap-align:start;scroll-snap-stop:always;background:black;overflow:hidden}
 .reel img,.reel video{width:100%;height:100%;object-fit:cover}
 .reelInfo{position:absolute;left:14px;bottom:20px;right:85px;text-shadow:0 2px 8px black;z-index:2}
 .reelActions{position:absolute;right:10px;bottom:14px;display:flex;flex-direction:column;gap:10px;z-index:2;text-align:center;font-size:12px}
-.reelActions button{width:50px;height:50px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:white;font-size:22px}
-.followBtn{background:#7c3aed!important;color:white;border:0;border-radius:20px;padding:7px 14px;font-weight:bold;margin-left:8px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0b1026;display:flex;border-top:1px solid #26324d;z-index:20}
-nav button{flex:1;background:none;border:0;color:white;padding:9px 1px;font-size:10px}
-#toast{display:none;position:fixed;top:75px;left:15px;right:15px;background:#7c3aed;padding:14px;border-radius:14px;z-index:60;text-align:center;font-weight:bold}
-#authGate{position:fixed;inset:0;background:#050816;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
-.gateBox{width:100%;max-width:430px;background:#111827;border-radius:22px;padding:24px;text-align:center}
-.msg{background:#1e293b;padding:12px;border-radius:15px;margin:9px 0;max-width:85%}.msg.me{background:#7c3aed;margin-left:auto}
-#profilePic{display:none;width:110px;height:110px;border-radius:50%;object-fit:cover;margin:auto}
+.reelActions button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:white;font-size:22px}
+.followBtn{background:linear-gradient(90deg,#7c3aed,#a855f7)!important;color:white;border:0;border-radius:20px;padding:7px 14px;font-weight:bold;margin-left:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(5,8,22,.92);backdrop-filter:blur(16px);display:flex;border-top:1px solid rgba(139,92,246,.4);z-index:20}
+nav button{flex:1;background:none;border:0;color:white;padding:10px 1px;font-size:10px}
+#toast{display:none;position:fixed;top:78px;left:15px;right:15px;background:linear-gradient(90deg,#7c3aed,#a855f7);padding:14px;border-radius:16px;z-index:60;text-align:center;font-weight:bold}
+#authGate{position:fixed;inset:0;background:radial-gradient(circle at top,#2e1065,#050816 60%);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+.gateBox{width:100%;max-width:430px;background:rgba(17,24,39,.9);border:1px solid rgba(139,92,246,.4);border-radius:28px;padding:24px;text-align:center;box-shadow:0 0 45px rgba(124,58,237,.4)}
+.msg{background:rgba(30,41,59,.95);padding:12px;border-radius:18px;margin:9px 0;max-width:85%}.msg.me{background:linear-gradient(90deg,#7c3aed,#a855f7);margin-left:auto}
+#profilePic{display:none;width:115px;height:115px;border-radius:50%;object-fit:cover;margin:auto;border:4px solid #a855f7;box-shadow:0 0 28px rgba(168,85,247,.8)}
 #viewer{display:none;position:fixed;inset:0;background:black;z-index:90;align-items:center;justify-content:center;flex-direction:column}
 #viewer img,#viewer video{max-width:100%;max-height:82vh}
 #viewerBar{display:flex;gap:10px;margin-top:14px}
-#viewerBar button{padding:13px 20px;border:0;border-radius:12px;background:#7c3aed;color:white;font-weight:bold}
-.notif{padding:13px;border-bottom:1px solid #26324d}
-.badge{display:inline-block;background:#312e81;padding:6px 10px;border-radius:20px;margin:3px}
+#viewerBar button{padding:13px 20px;border:0;border-radius:14px;background:linear-gradient(90deg,#7c3aed,#a855f7);color:white;font-weight:bold}
+.notif{padding:13px;border-bottom:1px solid rgba(139,92,246,.25)}
+.badge{display:inline-block;background:linear-gradient(90deg,#312e81,#7c3aed);padding:7px 11px;border-radius:20px;margin:3px}
 </style>
+<script>setTimeout(function(){var s=document.getElementById("splash");if(s)s.style.display="none"},3000)</script>
 </head>
 <body>
 <div id="splash"><img src="icon.png"></div>
@@ -64,7 +67,6 @@ nav button{flex:1;background:none;border:0;color:white;padding:9px 1px;font-size
 <input type="file" id="storyFile" accept="image/*" style="display:none" onchange="uploadStory(event)">
 <input type="file" id="duetFile" accept="image/*,video/*" style="display:none" onchange="finishDuet(event)">
 <div id="viewer"><div id="viewerContent"></div><div id="viewerBar"><button onclick="saveCurrent()">⬇️ Save</button><button onclick="closeViewer()">✕ Close</button></div></div>
-
 <div id="authGate"><div class="gateBox">
 <img src="icon.png" style="width:120px;height:120px;border-radius:24px;object-fit:cover">
 <h1>🪐 Orbit X</h1><p>Sign in to enter your orbit</p>
@@ -73,15 +75,11 @@ nav button{flex:1;background:none;border:0;color:white;padding:9px 1px;font-size
 <button class="btn btn2 center" id="gateSignUp">Create Account</button>
 <p id="gateStatus">Loading...</p></div></div>
 
-<main id="home" class="page active">
-<div id="stories"></div>
-<div class="card"><h3>Create Post</h3>
-<textarea id="postText" placeholder="What's happening in your orbit?"></textarea>
-<input type="file" accept="image/*" onchange="previewPost(event)">
-<img id="postPreview" class="postImg" style="display:none">
+<main id="home" class="page active"><div id="stories"></div>
+<div class="card"><h3>Create Post</h3><textarea id="postText" placeholder="What's happening in your orbit?"></textarea>
+<input type="file" accept="image/*" onchange="previewPost(event)"><img id="postPreview" class="postImg" style="display:none">
 <button class="btn center" onclick="createPost()">Post 🚀 +10 🪙</button></div>
-<div class="card"><h3>📊 Create Poll</h3>
-<input id="pollQ" placeholder="Question, e.g. Best food?">
+<div class="card"><h3>📊 Create Poll</h3><input id="pollQ" placeholder="Question, e.g. Best food?">
 <input id="pollA" placeholder="Option A"><input id="pollB" placeholder="Option B">
 <button class="btn center" onclick="createPoll()">Post Poll 📊</button></div>
 <div id="pollList"></div><div id="feed"></div></main>
@@ -90,55 +88,40 @@ nav button{flex:1;background:none;border:0;color:white;padding:9px 1px;font-size
 <input id="reelText" placeholder="Reel caption"><input id="reelMusic" placeholder="🎵 Music name">
 <input type="file" accept="image/*,video/*" onchange="previewReel(event)">
 <img id="reelPreview" class="postImg" style="display:none"><p id="reelStatus"></p>
-<button class="btn center" onclick="createReel()">Post Reel 🎬 +10 🪙</button></div>
-<div id="reelsList"></div></main>
+<button class="btn center" onclick="createReel()">Post Reel 🎬 +10 🪙</button></div><div id="reelsList"></div></main>
 
 <main id="trending" class="page"><h2>🔥 Trending Reels</h2><div id="trendingList"></div></main>
 <main id="near" class="page"><h2>📍 Near Me</h2><div class="card"><div id="nearList"></div></div></main>
 <main id="notifications" class="page"><h2>🔔 Notifications</h2><div class="card"><div id="notifList">Loading...</div></div></main>
-
 <main id="planets" class="page"><h2>🪐 Planets</h2><div class="card"><h3>Create Planet</h3>
 <input id="planetName" placeholder="Football Planet ⚽"><input id="planetDesc" placeholder="About this planet">
 <button class="btn center" onclick="createPlanet()">Create Planet 🪐</button></div><div id="planetList"></div></main>
-
 <main id="planetPage" class="page"><button class="btn btn2" onclick="showPage('planets')">⬅️ Planets</button>
 <h2 id="planetTitle">🪐 Planet</h2><div class="card"><textarea id="planetPostText" placeholder="Post in this planet..."></textarea>
 <button class="btn center" onclick="postInPlanet()">Post 🪐</button></div><div id="planetPosts"></div></main>
-
 <main id="dmPage" class="page"><button class="btn btn2" onclick="showPage('friends')">⬅️ Back</button>
 <h2 id="dmTitle">💬 Private Chat</h2><div class="card"><div id="dmMsgs"></div>
-<input id="dmInput" placeholder="Write private message...">
-<button class="btn center" onclick="sendDM()">Send 💬</button></div></main>
-
+<input id="dmInput" placeholder="Write private message..."><button class="btn center" onclick="sendDM()">Send 💬</button></div></main>
 <main id="userPage" class="page"><button class="btn btn2" onclick="showPage('home')">⬅️ Back</button>
 <h2 id="userPageName">👨‍🚀 Person</h2><div id="userBadges"></div><div id="userActions"></div>
 <h3>Posts</h3><div id="userPosts"></div><h3>Reels</h3><div id="userReels"></div></main>
-
 <main id="search" class="page"><h2>🔍 Search</h2><div class="card"><input id="searchInput" placeholder="Search people..." oninput="searchNova()"><div id="searchResults"></div></div></main>
 <main id="friends" class="page"><h2>👥 Friends</h2><button class="btn center" onclick="showPage('near')">📍 Near Me</button><div class="card"><div id="friendsList">Loading...</div></div></main>
 <main id="market" class="page"><h2>🛍️ Market</h2><div class="card">
 <input id="itemName" placeholder="Item name"><input id="itemPrice" placeholder="Price GH₵ 50">
 <input type="file" accept="image/*" onchange="previewItem(event)">
 <button class="btn center" onclick="addItem()">Add to Market</button></div><div id="marketList"></div></main>
-
 <main id="chat" class="page"><h2>💬 Public Chat</h2><div class="card"><div id="msgs"></div>
-<input id="chatInput" placeholder="Write a message...">
-<button class="btn center" onclick="sendMsg()">Send</button>
+<input id="chatInput" placeholder="Write a message..."><button class="btn center" onclick="sendMsg()">Send</button>
 <button class="btn btn2 center" id="voiceBtn" onclick="toggleVoice()">🎙️ Record Voice Note</button></div></main>
-
 <main id="profile" class="page"><h2>👨‍🚀 Profile</h2><div class="card" style="text-align:center">
-<img id="profilePic"><div style="font-size:70px">👨‍🚀</div>
-<h2 id="displayName">Commander</h2><p id="displayBio"></p>
+<img id="profilePic"><div style="font-size:70px">👨‍🚀</div><h2 id="displayName">Commander</h2><p id="displayBio"></p>
 <p>🪙 <b id="coinText">0</b> Orbit Coins</p><div id="myBadges"></div>
 <input type="file" accept="image/*" onchange="showPic(event)">
 <input id="name" placeholder="Your name"><textarea id="bio" placeholder="Your bio"></textarea>
 <input id="city" placeholder="📍 Your city, e.g. Kumasi">
-<select id="theme" onchange="applyTheme(this.value)">
-<option value="">🎨 Purple Theme</option><option value="gold">👑 Gold Theme</option>
-<option value="fire">🔥 Fire Theme</option><option value="galaxy">🌌 Galaxy Theme</option><option value="light">☀️ Light Theme</option>
-</select>
+<select id="theme" onchange="applyTheme(this.value)"><option value="">🎨 Purple Theme</option><option value="gold">👑 Gold Theme</option><option value="fire">🔥 Fire Theme</option><option value="galaxy">🌌 Galaxy Theme</option><option value="light">☀️ Light Theme</option></select>
 <button class="btn center" onclick="saveProfile()">Save Profile</button></div></main>
-
 <main id="settings" class="page"><h2>⚙️ Settings</h2><div class="card">
 <button class="btn btn2" onclick="showPage('profile')">👨‍🚀 Edit Profile</button>
 <button class="btn btn2" onclick="changePassword()">🔑 Change Password</button>
@@ -148,14 +131,10 @@ nav button{flex:1;background:none;border:0;color:white;padding:9px 1px;font-size
 <button class="btn red center" onclick="deleteAccount()">🗑️ Delete Account</button></div></main>
 
 <nav>
-<button onclick="showPage('home')">🏠<br>Home</button>
-<button onclick="showPage('reels')">🎬<br>Reels</button>
-<button onclick="showPage('planets')">🪐<br>Planets</button>
-<button onclick="showPage('friends')">👥<br>Friends</button>
-<button onclick="showPage('market')">🛍️<br>Market</button>
-<button onclick="showPage('chat')">💬<br>Chat</button>
-<button onclick="showPage('profile')">👨‍🚀<br>Profile</button>
-</nav>
+<button onclick="showPage('home')">🏠<br>Home</button><button onclick="showPage('reels')">🎬<br>Reels</button>
+<button onclick="showPage('planets')">🪐<br>Planets</button><button onclick="showPage('friends')">👥<br>Friends</button>
+<button onclick="showPage('market')">🛍️<br>Market</button><button onclick="showPage('chat')">💬<br>Chat</button>
+<button onclick="showPage('profile')">👨‍🚀<br>Profile</button></nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -164,10 +143,10 @@ nav button{flex:1;background:none;border:0;color:white;padding:9px 1px;font-size
 firebase.initializeApp({apiKey:"AIzaSyD5hjmubjjnRN4X0khRJefeBAJzfFEZSlM",authDomain:"nova-orbit-d89f0.firebaseapp.com",projectId:"nova-orbit-d89f0",storageBucket:"nova-orbit-d89f0.firebasestorage.app",messagingSenderId:"908117744691",appId:"1:908117744691:web:e790e10dda1c1d83529746"});
 const auth=firebase.auth(),db=firebase.firestore();
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-setTimeout(()=>document.getElementById("splash").style.display="none",2500);
 let currentUser=null,myName="Commander",myPhoto="",myCity="",myCoins=0,postImgData="",itemImgData="",reelData="",reelType="image",allUsers=[],following=[],currentSave=null,currentDM=null,currentPlanet=null,duetOf="",recorder=null,voiceChunks=[];
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function verified(n){return n==="Commander"?" ✅":""}
+function goodMedia(x){return x&&x.length>100}
 function badges(coins){let b='<span class="badge">⭐ Rising Star</span>';if(coins>=50)b+='<span class="badge">🔥 Hot Creator</span>';if(coins>=200)b+='<span class="badge">👑 Commander</span>';if(coins>=500)b+='<span class="badge">🏆 Orbit Legend</span>';return b}
 function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",3000)}
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");scrollTo(0,0);if(id!=="reels")document.querySelectorAll(".reel video").forEach(v=>v.pause());if(id==="near")loadNear()}
@@ -180,25 +159,11 @@ async function notify(toUid,text){if(toUid&&toUid!==currentUser.uid)await db.col
 function loadNotifications(){db.collection("notifications").where("toUid","==",currentUser.uid).onSnapshot(s=>{let a=[];s.forEach(d=>a.push(d.data()));a.sort((x,y)=>y.createdAt-x.createdAt);notifList.innerHTML=a.map(n=>`<div class="notif">🔔 <b>${esc(n.fromName)}${verified(n.fromName)}</b> ${esc(n.text)}</div>`).join("")||"No notifications yet"})}
 async function changePassword(){let p=prompt("New password");if(p)try{await currentUser.updatePassword(p);toast("Password changed ✅")}catch(e){alert(e.message)}}
 async function deleteAccount(){if(confirm("Delete account forever?"))try{await db.collection("users").doc(currentUser.uid).delete();await currentUser.delete()}catch(e){alert(e.message)}}
-
 async function createPoll(){if(!pollQ.value||!pollA.value||!pollB.value)return toast("Fill poll");await db.collection("polls").add({q:pollQ.value,a:pollA.value,b:pollB.value,votesA:[],votesB:[],name:myName,uid:currentUser.uid,createdAt:Date.now()});pollQ.value=pollA.value=pollB.value="";earn(5)}
 function loadPolls(){db.collection("polls").orderBy("createdAt","desc").onSnapshot(s=>{let h="";s.forEach(doc=>{let p=doc.data();h+=`<div class="card"><b>📊 ${esc(p.name)}${verified(p.name)}</b><h3>${esc(p.q)}</h3><button class="btn" onclick="votePoll('${doc.id}','A')">${esc(p.a)} • ${(p.votesA||[]).length}</button><button class="btn btn2" onclick="votePoll('${doc.id}','B')">${esc(p.b)} • ${(p.votesB||[]).length}</button></div>`});pollList.innerHTML=h})}
 async function votePoll(id,side){let r=db.collection("polls").doc(id),p=(await r.get()).data();let a=(p.votesA||[]).filter(x=>x!==currentUser.uid),b=(p.votesB||[]).filter(x=>x!==currentUser.uid);if(side==="A")a.push(currentUser.uid);else b.push(currentUser.uid);await r.update({votesA:a,votesB:b})}
-
-function openDM(uid,personName){currentDM=[currentUser.uid,uid].sort().join("_");dmTitle.textContent="💬 "+personName;showPage('dmPage');
-db.collection("dms").doc(currentDM).collection("msgs").orderBy("createdAt").limitToLast(50).onSnapshot(s=>{let h="";s.forEach(doc=>{let m=doc.data();h+=`<div class="msg ${m.uid===currentUser.uid?"me":""}"><b>${esc(m.name)}:</b> ${esc(m.text)}</div>`});dmMsgs.innerHTML=h||"Say hello 👋"})}
+function openDM(uid,personName){currentDM=[currentUser.uid,uid].sort().join("_");dmTitle.textContent="💬 "+personName;showPage('dmPage');db.collection("dms").doc(currentDM).collection("msgs").orderBy("createdAt").limitToLast(50).onSnapshot(s=>{let h="";s.forEach(doc=>{let m=doc.data();h+=`<div class="msg ${m.uid===currentUser.uid?"me":""}"><b>${esc(m.name)}:</b> ${esc(m.text)}</div>`});dmMsgs.innerHTML=h||"Say hello 👋"})}
 async function sendDM(){let t=dmInput.value.trim();if(!t||!currentDM)return;dmInput.value="";await db.collection("dms").doc(currentDM).collection("msgs").add({text:t,name:myName,uid:currentUser.uid,createdAt:Date.now()})}
-
 async function createPlanet(){if(!planetName.value.trim())return toast("Write planet name");await db.collection("planets").add({name:planetName.value,desc:planetDesc.value,owner:myName,uid:currentUser.uid,members:[currentUser.uid],createdAt:Date.now()});planetName.value="";planetDesc.value="";toast("Planet created 🪐")}
 function loadPlanets(){db.collection("planets").orderBy("createdAt","desc").onSnapshot(s=>{let h="";s.forEach(doc=>{let p=doc.data();h+=`<div class="card"><h3>🪐 ${esc(p.name)}</h3><p>${esc(p.desc||"")}</p><small>Owner: ${esc(p.owner)}${verified(p.owner)} • ${(p.members||[]).length} members</small><button class="btn center" onclick="openPlanet('${doc.id}','${esc(p.name)}')">Enter Planet 🚀</button></div>`});planetList.innerHTML=h||"No planets yet"})}
-async function openPlanet(id,planetName){currentPlanet=id;planetTitle.textContent="🪐 "+planetName;showPage('planetPage');
-let ref=db.collection("planets").doc(id),p=(await ref.get()).data(),m=p.members||[];if(!m.includes(currentUser.uid))await ref.update({members:[...m,currentUser.uid]});
-db.collection("planets").doc(id).collection("posts").orderBy("createdAt","desc").onSnapshot(s=>{let h="";s.forEach(doc=>{let x=doc.data();h+=`<div class="card"><b onclick="openUser('${x.uid}','${esc(x.name)}')">👤 ${esc(x.name)}${verified(x.name)} ›</b><p>${esc(x.text)}</p></div>`});planetPosts.innerHTML=h||"No posts yet"})}
-async function postInPlanet(){let t=planetPostText.value.trim();if(!t||!currentPlanet)return;planetPostText.value="";await db.collection("planets").doc(currentPlanet).collection("posts").add({text:t,name:myName,uid:currentUser.uid,createdAt:Date.now()})}
-
-async function openUser(uid,personName){showPage('userPage');userPageName.textContent="👨‍🚀 "+personName+verified(personName);
-let u=(await db.collection("users").doc(uid).get()).data()||{};userBadges.innerHTML=badges(u.coins||0)+`<p>🪙 ${u.coins||0} coins ${u.city?"• 📍 "+esc(u.city):""}</p>`;
-userActions.innerHTML=uid===currentUser.uid?"":`<button class="btn center" onclick="openDM('${uid}','${esc(personName)}')">💬 Private Chat</button><button class="btn btn2 center" onclick="followUser('${uid}')">${following.includes(uid)?"Following":"Follow"}</button><button class="btn center" onclick="giftCoins('${uid}')">🪙 Gift 10 Coins</button>`;
-userPosts.innerHTML="Loading...";userReels.innerHTML="Loading...";
-let ps=await db.collection("posts").where("uid","==",uid).get(),h="";ps.forEach(doc=>{let p=doc.data();h+=`<div class="card"><p>${esc(p.text)}</p>${p.image?`<img class="postImg" src="${p.image}" onclick="openMedia('posts','${doc.id}')">`:""}<button class="btn center" onclick="saveMedia('posts','${doc.id}')">⬇️ Save</button></div>`});userPosts.innerHTML=h||"No posts";
-let rs=await db.collection("reels").where("uid","==",uid).get();h="";rs.forEach(doc=>{let r=doc.data();if(r.image&&r.image.st
+async function openPlanet(id,planetName){currentPlanet=id;planetTitle.textContent="🪐 "+planetName;showPage('planetPage');let ref=db.collection("planets").doc(id),p=(await ref.get()).data(),m=p.members||[];if(!m.includes(currentUser.uid))await ref.update({members:[...m,currentUser.uid]});db.collection("planets").doc(id).collection("posts").orderBy("createdAt","desc").onSnapshot(s=>{let h="";s.forEach(doc=>{let x=doc.data();h+=`<div class="card"><b oncl 
