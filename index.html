@@ -3,131 +3,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Orbit X</title>
+<title>Nova Orbit</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif;max-width:100%}
-html,body{width:100%;overflow-x:hidden}
-body{margin:0;background:#f0f2f5;color:#050505;padding-bottom:85px}
-button{border:0;background:#e4e6eb;color:#050505;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px}
-button:active{transform:scale(.94);background:#d8dadf}
-header{position:sticky;top:0;background:#fff;padding:10px 12px;z-index:5;box-shadow:0 1px 6px rgba(0,0,0,.15)}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:28px;font-weight:900;color:#1877f2;letter-spacing:-1px}
-.icons{display:flex;gap:7px}.icon{width:40px;height:40px;padding:0;border-radius:50%;font-size:17px}
-.tabs{display:flex;gap:8px;margin-top:10px}.tabs button{flex:1;border-radius:8px;background:#fff;color:#65676b}
-.tabs button:active{color:#1877f2}
-.active,.post{background:#1877f2!important;color:#fff!important}
-.card{margin:10px 0;padding:14px;background:#fff}
-.page{display:none}
-.mind{display:flex;gap:10px;align-items:center}
-.avatar{width:42px;height:42px;border-radius:50%;background:#1877f2;color:#fff;display:grid;place-items:center;font-weight:900;flex:none}
-input{flex:1;min-width:0;padding:12px 14px;border:0;border-radius:25px;background:#f0f2f5;color:#050505;font-size:15px}
-.actions,.postbtns{display:flex;gap:8px;margin-top:12px}
-.actions button,.postbtns button{flex:1}
-.postbtns{border-top:1px solid #ddd;padding-top:8px}
-.postbtns button{background:#fff;color:#65676b;border-radius:6px}
-.stories{display:flex;gap:10px;padding:10px;background:#fff;overflow-x:auto}
-.story{width:105px;height:180px;border-radius:14px;background:linear-gradient(#1877f2,#42b883);color:#fff;text-align:center;padding-top:120px;font-weight:700;flex:none}
-.posthead{display:flex;gap:10px;align-items:center}.posthead small{color:#65676b}
-.postimg{width:100%;margin-top:12px}
-.msg{padding:9px 13px;border-radius:18px;margin:7px 0;max-width:80%;width:fit-content}
-.me{background:#1877f2;color:#fff;margin-left:auto}
-nav{position:fixed;left:0;right:0;bottom:0;height:62px;background:#fff;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #ddd;z-index:5}
-nav button{background:#fff;padding:4px;font-size:22px;color:#65676b}
-nav small{display:block;font-size:11px}
-.plus{width:48px;height:48px;border-radius:50%!important;background:#1877f2!important;color:#fff!important}
-.grey{color:#65676b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#050816;color:white;padding-bottom:85px}
+header{position:sticky;top:0;background:#0b1026;padding:14px;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.logo{font-size:25px;font-weight:bold;color:#8b5cf6}
+#bell{position:relative;background:#1e293b;color:white;border:0;border-radius:50%;width:44px;height:44px;font-size:21px}
+#dot{position:absolute;top:-4px;right:-4px;background:red;color:white;border-radius:50%;padding:2px 6px;font-size:12px}
+.page{display:none;padding:15px;max-width:650px;margin:auto}
+.page.active{display:block}
+.card{background:#111827;border:1px solid #26324d;border-radius:18px;padding:16px;margin:14px 0}
+input,textarea{width:100%;padding:14px;margin:7px 0;border-radius:12px;border:1px solid #334155;background:#0f172a;color:white;font-size:16px}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#7c3aed;color:white;font-size:16px;font-weight:bold;margin:7px 0}
+.btn2{background:#1e293b}
+#stories{display:flex;gap:12px;overflow-x:auto;padding:5px 0}
+.storyCard{min-width:105px;height:165px;background:linear-gradient(#312e81,#7c3aed);border-radius:18px;padding:10px}
+.mini{width:42px;height:42px;background:#111827;border:3px solid #8b5cf6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden}
+.mini img{width:100%;height:100%;object-fit:cover}
+.big{font-size:48px;text-align:center;margin-top:18px}
+.name{text-align:center;font-weight:bold}
+.postHead{display:flex;gap:10px;align-items:center}
+.avatar{width:48px;height:48px;border-radius:50%;background:#312e81;display:flex;align-items:center;justify-content:center;font-size:26px;overflow:hidden;flex-shrink:0}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.postBtns{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.postBtns button{flex:1;padding:11px;border:0;border-radius:10px;background:#1e293b;color:white}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b1026;display:flex;z-index:10;border-top:1px solid #26324d}
+nav button{flex:1;background:none;border:0;color:white;padding:9px 2px;font-size:12px}
+#toast{display:none;position:fixed;top:75px;left:15px;right:15px;background:#7c3aed;padding:14px;border-radius:14px;z-index:30;text-align:center;font-weight:bold}
+#viewer{display:none;position:fixed;inset:0;background:black;z-index:40;align-items:center;justify-content:center;text-align:center;font-size:32px;padding:25px}
+#authGate{position:fixed;inset:0;background:#050816;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+.gateBox{width:100%;max-width:430px;background:#111827;border-radius:22px;padding:24px;text-align:center}
+#gateStatus{color:#c4b5fd;min-height:24px}
+.msg{background:#1e293b;padding:12px;border-radius:15px;margin:9px 0;max-width:85%;width:fit-content}
+.msg.me{background:#7c3aed;margin-left:auto}
+.reelWrap{position:relative;background:black;border-radius:18px;overflow:hidden}
+.reelWrap video{width:100%;height:72vh;object-fit:cover;display:block}
+.sideBtns{position:absolute;right:10px;bottom:25px;text-align:center}
+.sideBtns button{width:52px;height:52px;border-radius:50%;border:0;background:rgba(30,41,59,.85);color:white;font-size:23px;display:block;margin-top:13px}
+#profilePic{display:none;width:110px;height:110px;border-radius:50%;object-fit:cover;margin:auto}
+audio{width:100%}
 </style>
 </head>
 <body>
+<header><div class="logo">🪐 Nova Orbit</div><button id="bell">🔔<span id="dot">1</span></button></header>
+<div id="toast"></div>
+<div id="viewer" onclick="this.style.display='none'"></div>
 
-<header>
-<div class="top"><div class="logo">orbit x</div>
-<div class="icons">
-<button class="icon" onclick="showPage('videoPage')">🎥</button>
-<button class="icon" onclick="showPage('searchPage')">🔍</button>
-<button class="icon" onclick="showPage('notifyPage')">🔔</button>
-<button class="icon" onclick="showPage('marketPage')">🛍️</button>
+<div id="authGate"><div class="gateBox">
+<h1>🪐 Nova Orbit</h1><p>Sign in to enter your orbit</p>
+<input id="gateEmail" type="email" placeholder="Email">
+<input id="gatePassword" type="password" placeholder="Password">
+<button class="btn" id="gateSignIn">Sign In</button>
+<button class="btn btn2" id="gateSignUp">Create Account</button>
+<button class="btn btn2" onclick="showTerms()">Terms</button>
+<button class="btn btn2" onclick="showPrivacy()">Privacy Policy</button>
+<p><small>By creating account you accept Terms and Privacy Policy. No nudity, abuse, scam or spam.</small></p>
+<p id="gateStatus">Loading...</p>
 </div></div>
-<div class="tabs">
-<button onclick="showPage('friendsPage')">👥 Friends</button>
-<button onclick="showPage('chatPage')">💬 Chat</button>
-<button onclick="showPage('settingsPage')">⚙️ Settings</button>
-</div>
-</header>
 
-<section id="videoPage" class="card page"><h3>🎥 Video Call</h3><p class="grey">No calls yet</p><button class="post" onclick="alert('Calling...')">Start Call</button></section>
-<section id="searchPage" class="card page"><h3>🔍 Search</h3><div class="mind"><input id="searchText" placeholder="Search Orbit X"><button class="post" onclick="doSearch()">Search</button></div><p id="searchResult"></p></section>
-<section id="notifyPage" class="card page"><h3>🔔 Notifications</h3><p class="grey">No notifications yet</p></section>
-<section id="friendsPage" class="card page"><h3>👥 Friends</h3><div class="mind"><input id="friendName" placeholder="Friend name"><button class="post" onclick="addFriend()">Add</button></div><div id="friendList"></div></section>
-<section id="settingsPage" class="card page"><h3>⚙️ Settings</h3><div class="actions"><button onclick="darkMode()">🌙 Dark Mode</button><button onclick="alert('Logged out')">🚪 Logout</button></div></section>
+<main id="home" class="page active">
+<div id="stories"></div>
+<div class="card"><h3>Create Post</h3>
+<textarea id="postText" placeholder="What's happening in your orbit?"></textarea>
+<button class="btn" onclick="createPost()">Post 🚀</button></div>
+<div id="feed"></div>
+</main>
 
-<section id="chatPage" class="card page">
-<h3>💬 Chats</h3><p class="grey">🔒 Private = only you + that person</p>
-<div class="actions"><button onclick="showPrivate()">👤 Private Chat</button><button class="post" onclick="createGroup()">👥 Create Group</button></div>
-<div id="people"></div><div id="groups"></div>
-<div id="chatBox" style="display:none;margin-top:16px"><h4 id="chatTitle"></h4><div id="msgs" style="min-height:120px"></div>
-<div class="mind"><input id="chatText" placeholder="Aa"><button class="post" onclick="sendMsg()">Send</button></div></div>
-</section>
+<main id="friends" class="page"><h2>👥 Friends</h2>
+<div class="card"><p>Tap 💬 Message for private chat 🔒 Only you + that person see it.</p>
+<div id="friendsList"><p>No friends yet 🚀</p></div></div></main>
 
-<section id="reelsPage" class="card page"><h3>🎬 Reels</h3><p class="grey">No reels yet</p><button class="post" onclick="pickVideo()">Upload Reel</button></section>
-<section id="marketPage" class="card page"><h3>🛒 Marketplace</h3><div class="mind"><input id="itemName" placeholder="Item name"><button class="post" onclick="addItem()">Sell</button></div><div id="items"></div></section>
-<section id="profilePage" class="card page"><div class="avatar" style="width:90px;height:90px;font-size:34px">U</div><h2>You</h2><button class="post" onclick="editProfile()">✏️ Edit Profile</button></section>
+<main id="reelz" class="page"><h2>🎞️ Reels</h2>
+<div class="card"><p>Upload a video under 500MB.</p>
+<input type="file" accept="video/*" onchange="postVideo(event)"></div>
+<div id="myVideos"></div></main>
 
-<div id="homePage">
-<section class="card">
-<div class="mind"><div class="avatar">U</div><input id="text" placeholder="What's on your mind?"></div>
-<div id="preview"></div>
-<div class="actions">
-<button onclick="pickVideo()">🎥 Live</button>
-<button onclick="pickPicture()">🖼️ Photo</button>
-<button class="post" onclick="addPost()">Post</button>
-</div>
-<input type="file" id="picInput" accept="image/*" hidden onchange="showFile(this,'img')">
-<input type="file" id="vidInput" accept="video/*" hidden onchange="showFile(this,'video')">
-</section>
+<main id="market" class="page"><h2>🛍️ Market</h2>
+<div class="card"><h3>Sell something</h3>
+<input id="itemName" placeholder="Item name">
+<input id="itemPrice" placeholder="Price, example GH₵ 50">
+<button class="btn" onclick="addItem()">Add to Market</button></div>
+<div id="marketList"></div></main>
 
-<div class="stories"><div class="story" onclick="pickPicture()">➕<br>Create story</div></div>
-<main id="feed"></main>
-</div>
+<main id="chat" class="page"><h2>💬 Chat</h2>
+<div class="card">
+<button class="btn" onclick="createGroup()">👥 Create Group Chat</button>
+<div id="groupList"></div>
+<h3 id="chatTitle">Nova AI</h3>
+<div id="msgs"><div class="msg">Nova AI: Hello Commander 🚀</div></div>
+<input id="chatInput" placeholder="Write a message...">
+<button class="btn" onclick="sendMsg()">Send</button>
+<button class="btn btn2" id="voiceBtn" onclick="toggleVoice()">🎤 Voice Note</button>
+<p id="voiceStatus"></p><p>Or upload a voice recording:</p>
+<input type="file" accept="audio/*" onchange="uploadVoice(event)">
+</div></main>
+
+<main id="profile" class="page"><h2>👨‍🚀 Profile</h2>
+<div class="card" style="text-align:center">
+<img id="profilePic"><div style="font-size:70px">👨‍🚀</div>
+<h2 id="displayName">Commander</h2><p id="displayBio">Exploring Nova Orbit 🪐</p>
+<input type="file" accept="image/*" onchange="showPic(event)">
+<input id="name" placeholder="Your name">
+<textarea id="bio" placeholder="Your bio"></textarea>
+<button class="btn" onclick="saveProfile()">Save Profile</button>
+<button class="btn btn2" id="signOutBtn">Sign Out</button>
+<button class="btn btn2" onclick="showTerms()">Terms</button>
+<button class="btn btn2" onclick="showPrivacy()">Privacy Policy</button>
+<button class="btn" style="background:red" onclick="deleteAccount()">Delete Account</button>
+</div></main>
 
 <nav>
-<button onclick="goHome()">🏠<small>Home</small></button>
-<button onclick="showPage('reelsPage')">🎬<small>Reels</small></button>
-<button class="plus" onclick="goHome();document.getElementById('text').focus()">➕</button>
-<button onclick="showPage('marketPage')">🛒<small>Market</small></button>
-<button onclick="showPage('profilePage')">👤<small>Profile</small></button>
+<button onclick="showPage('home')">🏠<br>Home</button>
+<button onclick="showPage('friends')">👥<br>Friends</button>
+<button onclick="showPage('reelz')">🎞️<br>Reels</button>
+<button onclick="showPage('market')">🛍️<br>Market</button>
+<button onclick="showPage('chat')">💬<br>Chat</button>
+<button onclick="showPage('profile')">👨‍🚀<br>Profile</button>
 </nav>
 
 <script>
-let currentChat="",chats={},mediaHTML="";
-function hidePages(){document.querySelectorAll(".page").forEach(function(p){p.style.display="none"})}
-function showPage(id){hidePages();document.getElementById("homePage").style.display="none";let p=document.getElementById(id);p.style.display="block";window.scrollTo(0,0)}
-function goHome(){hidePages();document.getElementById("homePage").style.display="block";window.scrollTo(0,0)}
-function darkMode(){document.body.style.background="#18191a";document.body.style.color="#fff"}
-function doSearch(){let t=document.getElementById("searchText").value;document.getElementById("searchResult").textContent=t?"No result for: "+t:"Type something"}
-function addFriend(){let n=document.getElementById("friendName").value.trim();if(!n)return;document.getElementById("friendList").innerHTML+="<div class='actions'><button onclick=\"openPrivate('"+n+"')\">👤 "+n+" 💬</button></div>";document.getElementById("friendName").value=""}
-function addItem(){let n=document.getElementById("itemName").value.trim();if(!n)return;document.getElementById("items").innerHTML+="<div class='card'>🛍️ "+n+"</div>";document.getElementById("itemName").value=""}
-function editProfile(){let n=prompt("Your name?");if(n)alert("Saved: "+n)}
-function pickPicture(){document.getElementById("picInput").click()}
-function pickVideo(){document.getElementById("vidInput").click()}
-function showFile(input,type){let f=input.files[0];if(!f)return;let url=URL.createObjectURL(f);mediaHTML=type=="img"?"<img class='postimg' src='"+url+"'>":"<video class='postimg' controls src='"+url+"'></video>";document.getElementById("preview").innerHTML=mediaHTML;goHome()}
-function showPrivate(){let l=document.getElementById("friendList").innerHTML;document.getElementById("people").innerHTML=l?l:"<p class='grey'>Add friend first</p>"}
-function openPrivate(n){showPage("chatPage");currentChat="private_"+n;openBox("🔒 "+n)}
-function createGroup(){let n=prompt("Group name?");if(!n)return;document.getElementById("groups").innerHTML+="<div class='actions'><button onclick=\"openGroup('"+n+"')\">👥 "+n+"</button></div>";openGroup(n)}
-function openGroup(n){currentChat="group_"+n;openBox("👥 "+n)}
-function openBox(t){document.getElementById("chatBox").style.display="block";document.getElementById("chatTitle").textContent=t;if(!chats[currentChat])chats[currentChat]=[];renderMsgs()}
-function renderMsgs(){document.getElementById("msgs").innerHTML=chats[currentChat].map(function(m){return "<div class='msg me'>"+m+"</div>"}).join("")}
-function sendMsg(){let t=document.getElementById("chatText").value.trim();if(!t||!currentChat)return;chats[currentChat].push(t);document.getElementById("chatText").value="";renderMsgs()}
-function like(b){b.textContent=b.textContent.includes("❤️")?"👍 Like":"❤️ Liked";b.style.color="#1877f2"}
-function commentBtn(b){let c=prompt("Comment?");if(c)b.parentElement.insertAdjacentHTML("beforebegin","<p>💬 "+c+"</p>")}
-function shareBtn(){if(navigator.share)navigator.share({title:"Orbit X",url:location.href});else alert("Link copied")}
-function addPost(){
- let t=document.getElementById("text").value.trim();
- if(!t&&!mediaHTML)return alert("Write something first");
- document.getElementById("feed").insertAdjacentHTML("afterbegin","<section class='card'><div class='posthead'><div class='avatar'>U</div><div><b>You</b><br><small>Just now • 🌍</small></div></div><p>"+t+"</p>"+mediaHTML+"<div class='postbtns'><button onclick='like(this)'>👍 Like</button><button onclick='commentBtn(this)'>💬 Comment</button><button onclick='shareBtn()'>↗️ Share</button></div></section>");
- document.getElementById("text").value="";document.getElementById("preview").innerHTML="";mediaHTML="";
-}
+let count=1,myPhoto='',currentChatId='ai',currentChatType='ai';
+let storiesData=[{n:'Create story',e:'➕',t:'Add your story ✨'},{n:'Nova Official',e:'🌌',t:'Nova: Welcome to Nova Orbit 🪐'}];
+function notify(m){count++;dot.textContent=count;toast.textContent='🔔 '+m;toast.style.display='block';setTimeout(()=>toast.style.display='none',4000)}
+bell.onclick=()=>{count=0;dot.textContent=0;notify('No new notifications')};
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function avatarHTML(photo){return photo&&photo.startsWith('data:image')?'<div class="avatar"><img src="'+photo+'"></div>':'<div class="avatar">👨‍🚀</div>'}
+function renderStories(){stories.innerHTML=storiesData.map((s,i)=>'<div class="storyCard" onclick="openStory('+i+')"><div class="mini">'+(s.photo?'<img src="'+s.photo+'">':s.e)+'</div><div class="big">'+s.e+'</div><div class="name">'+s.n+'</div></div>').join('')}
+function openStory(i){if(i===0){let t=prompt('Write your story ✨');if(t){storiesData[0]={n:'Your story',e:'👨‍🚀',t:t,photo:myPhoto};renderStories();notify('Story posted ✨')}return}viewer.innerHTML=storiesData[i].e+'<br>'+storiesData[i].t+'<br><small>Tap to close</small>';viewer.style.display='flex'}
+function showPic(e){let f=e.target.files[0];if(!f)return;let img=new Image();img.onload=()=>{let c=document.createElement('canvas');c.width=c.height=200;let s=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,200,200);myPhoto=c.toDataURL('image/jpeg',.7);profilePic.src=myPhoto;profilePic.style.display='block';if(window.savePhotoOnline)savePhotoOnline()};img.src=URL.createObjectURL(f)}
+function saveProfile(){notify('Sign in first 🔐')}
+function createPost(){notify('Sign in first 🔐')}
+function like(b){let s=b.querySelector('span');s.textContent=+s.textContent+1;notify('Liked 👍')}
+function commentPost(){let c=prompt('Comment?');if(c)notify('💬 '+c)}
+function sharePost(){if(navigator.share)navigator.share({title:'Nova Orbit',url:location.href});else notify('Link copied ↗')}
+function addItem(){let n=itemName.value.trim(),p=itemPrice.value.trim();if(!n||!p)return notify('Write item name and price');marketList.innerHTML='<div class="card"><h3>🛍️ '+n+'</h3><p>'+p+'</p></div>'+marketList.innerHTML;notify('Item added 🛍️')}
+function uploadVoice(e){let f=e.target.files[0];if(f)msgs.innerHTML+='<div class="msg me">🎤 Voice<br><audio controls src="'+URL.createObjectURL(f)+'"></audio></div>'}
+function likeReel(b){b.nextElementSibling.textContent=+b.nextElementSibling.textContent+1;notify('Liked ❤️')}
+function postVideo(e){let f=e.target.files[0];if(!f)return;if(f.size>500*1024*1024)return notify('Video too big');myVideos.innerHTML='<div class="reelWrap"><video autoplay muted loop playsinline controls src="'+URL.createObjectURL(f)+'"></video><div class="sideBtns"><div><button onclick="likeReel(this)">❤️</button><small>0</small></div><div><button onclick="commentPost()">💬</button><small>0</small></div><div><button onclick="sharePost()">↗</button><small>Share</small></div></div></div>';notify('Reel playing 🎞️')}
+let recorder,chunks=[],recording=false;
+async function toggleVoice(){if(recording){recorder.stop();recording=false;voiceBtn.textContent='🎤 Voice Note';return}try{let s=await navigator.mediaDevices.getUserMedia({audio:true});recorder=new MediaRecorder(s);chunks=[];recorder.ondataavailable=e=>chunks.push(e.data);recorder.onstop=()=>msgs.innerHTML+='<div class="msg me">🎤 Voice<br><audio controls src="'+URL.createObjectURL(new Blob(chunks,{type:'audio/webm'}))+'"></audio></div>';recorder.start();recording=true;voiceBtn.textContent='⏹ Stop'}catch(e){voiceStatus.textContent='Mic blocked. Use upload below 👇'}}
+function showTerms(){alert('NOVA ORBIT TERMS\n\nNo nudity, abuse, hate, scam, spam or illegal content.')}
+function showPrivacy(){alert('NOVA ORBIT PRIVACY\n\nWe collect email, name, bio, picture and posts. We do not sell your data.')}
+renderStories();
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyD5hjmubjjnRN4X0khRJefeBAJzfFEZSlM",authDomain:"nova-orbit-d89f0.firebaseapp.com",projectId:"nova-orbit-d89f0",storageBucket:"nova-orbit-d89f0.firebasestorage.app",messagingSenderId:"908117744691",appId:"1:908117744691:web:e790e10dda1c1d83529746"});
+const auth=firebase.auth(),db=firebase.firestore();
+let currentUser=null,stopPosts=null,stopMsgs=null;
+let blocked=JSON.parse(localStorage.getItem('novaBlocked')||'[]');
+gateSignIn.onclick=async()=>{try{gateStatus.textContent='Signing in...';await auth.signInWithEmailAndPassword(gateEmail.value.trim(),gatePassword.value)}catch(e){gateStatus.textContent=e.message}};
+gateSignUp.onclick=async()=>{try{gateStatus.textContent='Creating account...';await auth.createUserWithEmailAndPassword(gateEmail.value.trim(),gatePassword.value)}catch(e){gateStatus.textContent=e.message}};
+signOutBtn.onclick=()=>auth.signOut();
+window.deleteAccount=async()=>{if(confirm('Delete forever?')){await db.collection('users').doc(currentUser.uid).delete();await currentUser.delete()}};
+window.reportPost=async(id,owner)=>{await db.collection('reports').add({postId:id,ownerId:owner,reporterId:currentUser.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});notify('Reported 🚩')};
+window.blockUser=id=>{if(id!==currentUser.uid&&confirm('Block this user?')){blocked.push(id);localStorage.setItem('novaBlocked',JSON.stringify(blocked));loadPosts()}};
+auth.onAuthStateChanged(async user=>{
+currentUser=user;
+if(!user){authGate.style.display='flex';gateStatus.textContent='Sign in or create account';if(stopPosts)stopPosts();return}
+authGate.style.display='none';notify('Welcome to Nova Orbit 🪐');
+let ref=db.collection('users').doc(user.uid),snap=await ref.get();
+if(!snap.exists){await ref.set({name:'Commander',bio:'Exploring Nova Orbit 🪐',photo:'',email:user.email});snap=await ref.get()}
+let d=snap.data();displayName.textContent=d.name||'Commander';displayBio.textContent=d.bio||'';name.value=d.name||'';bio.value=d.bio||'';
+if(d.photo){myPhoto=d.photo;profilePic.src=myPhoto;profilePic.style.display='block'}
+loadPosts();loadUsers();loadGroups();
+});
+window.savePhotoOnline=async()=>{await db.collection('users').doc(currentUser.uid).update({photo:myPhoto});notify('Picture saved 📸')};
+saveProfile=async()=>{await db.collection('users').doc(currentUser.uid).set({name:name.value.trim()||'Commander',bio:bio.value.trim(),email:currentUser.email},{merge:true});displayName.textContent=name.value;displayBio.textContent=bio.value;notify('Profile saved 🪐')};
+function clean(t){let d=document.createElement('div');d.textContent=t||'';return d.innerHTML}
+window.createPost=async()=>{let t=postText.value.trim();if(!t)return notify('Write something first');await db.collection('posts').add({text:t,name:displayName.textContent,photo:myPhoto||'',uid:currentUser.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});postText.value='';notify('Post published 🚀')};
+function loadPosts(){if(stopPosts)stopPosts();stopPosts=db.collection('posts').orderBy('createdAt','desc').onSnapshot(s=>{feed.innerHTML='';s.forEach(item=>{let p=item.data();if(blocked.includes(p.uid))return;feed.innerHTML+='<div class="card"><div class="postHead">'+avatarHTML(p.photo)+'<div><b>'+clean(p.name)+'</b><br><small>Nova Orbit • 🌍</small></div></div><p>'+clean(p.text)+'</p><div class="postBtns"><button onclick="like(this)">👍 Like <span>0</span></button><button onclick="commentPost()">💬 Comment</button><button onclick="sharePost()">↗️ Share</button><button onclick="reportPost(\''+item.id+'\',\''+p.uid+'\')">🚩 Report</button><button onclick="blockUser(\''+p.uid+'\')">🚫 Block</button></div></div>'})})}
+function loadUsers(){db.collection('users').onSnapshot(s=>{friendsList.innerHTML='';s.forEach(doc=>{let u=doc.data();friendsList.innerHTML+='<div class="postHead" style="margin:12px 0">'+avatarHTML(u.photo)+'<div style="flex:1"><b>'+clean(u.name||'Commander')+'</b><br><small>'+clean(u.bio||'')+'</small></div>'+(doc.id!==currentUser.uid?'<button class="btn" style="width:auto;padding:10px" onclick="openPrivate(\''+doc.id+'\',\''+clean(u.name||'Friend')+'\')">💬 Message</button>':'')+'</div>'})})}
+window.openPrivate=async(uid,uname)=>{currentChatType='private';currentChatId=[currentUser.uid,uid].sort().join('_');await db.collection('privateChats').doc(currentChatId).set({participants:[currentUser.uid,uid]},{merge:true});chatTitle.textContent='🔒 '+uname;showPage('chat');listenMsgs()};
+window.createGroup=async()=>{let n=prompt('Group name?');if(!n)return;let doc=await db.collection('groupChats').add({name:n,members:[currentUser.uid],createdAt:firebase.firestore.FieldValue.serverTimestamp()});openGroup(doc.id,n)};
+window.openGroup=(id,n)=>{currentChatType='group';currentChatId=id;chatTitle.textContent='👥 '+n;showPage('chat');listenMsgs()};
+function loadGroups(){db.collection('groupChats').where('members','array-contains',currentUser.uid).onSnapshot(s=>{groupList.innerHTML='';s.forEach(d=>groupList.innerHTML+='<button class="btn btn2" onclick="openGroup(\''+d.id+'\',\''+clean(d.data().name)+'\')">👥 '+clean(d.data().name)+'</button>')})}
+function listenMsgs(){if(stopMsgs)stopMsgs();let col=currentChatType=='private'?'privateChats':'groupChats';stopMsgs=db.collection(col).doc(currentChatId).collection('messages').orderBy('createdAt').onSnapshot(s=>{msgs.innerHTML='';s.forEach(d=>{let m=d.data();msgs.innerHTML+='<div class="msg '+(m.uid===currentUser.uid?'me':'')+'"><b>'+clean(m.name)+'</b><br>'+clean(m.text)+'</div>'})})}
+window.sendMsg=async()=>{let t=chatInput.value.trim();if(!t)return;if(currentChatType=='ai'){msgs.innerHTML+='<div class="msg me">'+clean(t)+'</div>';chatInput.value='';setTimeout(()=>msgs.innerHTML+='<div class="msg">Nova AI: Received 🚀</div>',800);return}let col=currentChatType=='private'?'privateChats':'groupChats';await db.collection(col).doc(currentChatId).collection('messages').add({text:t,uid:currentUser.uid,name:displayName.textContent,createdAt:firebase.firestore.FieldValue.serverTimestamp()});chatInput.value=''};
 </script>
 </body>
 </html>
