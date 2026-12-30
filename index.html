@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orbit X</title>
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<script>
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");scrollTo(0,0);if(id==="near"&&typeof loadNear==="function")loadNear()}
+function toggleBox(id){document.getElementById(id).classList.toggle("open")}
+setTimeout(function(){var s=document.getElementById("splash");if(s)s.style.display="none"},3000);
+</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;color:white;padding-bottom:90px;min-height:100vh;background-image:linear-gradient(rgba(5,8,22,.72),rgba(5,8,22,.94)),url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900');background-size:cover;background-attachment:fixed;background-color:#050816}
@@ -25,8 +30,7 @@ input,textarea,select{width:100%;padding:15px;margin:7px 0;border-radius:16px;bo
 .compact{display:flex;align-items:center;gap:10px}.compact input{flex:1;border-radius:30px;margin:0;min-width:0}
 .postPill{background:linear-gradient(90deg,#7c3aed,#a855f7);color:white;border:0;border-radius:30px;padding:11px 18px;font-weight:800;box-shadow:0 0 18px rgba(168,85,247,.6)}
 .smallIcons{display:flex;justify-content:space-between;padding:16px 8px 2px;border-top:1px solid rgba(168,85,247,.25);margin-top:14px;align-items:center}
-.smallIcons span{font-size:20px;font-weight:bold;color:#a855f7}
-.hiddenBox{display:none}.hiddenBox.open{display:block}
+.smallIcons span{font-size:20px;font-weight:bold;color:#a855f7}.hiddenBox{display:none}.hiddenBox.open{display:block}
 .pollRow{display:flex;align-items:center;gap:14px;font-weight:bold;font-size:19px;padding:19px 17px}
 .pollRow small{display:block;color:#cbd5e1;font-weight:normal;font-size:14px;margin-top:4px}
 .pollRow span:last-child{margin-left:auto;font-size:28px}
@@ -34,17 +38,17 @@ input,textarea,select{width:100%;padding:15px;margin:7px 0;border-radius:16px;bo
 .time{color:#94a3b8;font-weight:normal}
 #stories{display:flex;gap:16px;overflow-x:auto;padding:8px 2px 4px}
 .storyCard{min-width:78px;height:104px;position:relative;text-align:center;font-size:13px}
-.storyCard img.bg{position:absolute;top:0;left:5px;width:68px;height:68px;object-fit:cover;border-radius:50%;border:3px solid transparent;background:linear-gradient(#111,#111) padding-box,linear-gradient(45deg,#ec4899,#a855f7,#6366f1) border-box;box-shadow:0 0 20px rgba(236,72,153,.75)}
+.storyCard img.bg{position:absolute;top:0;left:5px;width:68px;height:68px;object-fit:cover;border-radius:50%;border:3px solid #ec4899;box-shadow:0 0 20px rgba(236,72,153,.75)}
 .storyCard b{position:absolute;top:76px;left:0;right:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini{width:68px;height:68px;background:linear-gradient(#312e81,#7c3aed);border:3px solid transparent;border-radius:50%;margin:auto;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;box-shadow:0 0 20px rgba(236,72,153,.75);font-size:28px}
+.mini{width:68px;height:68px;background:linear-gradient(#312e81,#7c3aed);border:3px solid #ec4899;border-radius:50%;margin:auto;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;box-shadow:0 0 20px rgba(236,72,153,.75);font-size:28px}
 .mini img,.avatar img{width:100%;height:100%;object-fit:cover}
 .plusBadge{position:absolute;right:2px;top:48px;background:#9333ea;color:white;width:26px;height:26px;border-radius:50%;font-weight:900;z-index:3;display:flex;align-items:center;justify-content:center}
 .postHead{display:flex;gap:11px;align-items:center}
 .avatar{width:50px;height:50px;min-width:50px;border-radius:50%;background:linear-gradient(#312e81,#7c3aed);border:2px solid #a855f7;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .postImg{width:100%;border-radius:20px;margin-top:12px}
 .postBtns{display:flex;gap:8px;margin-top:10px}.postBtns button{flex:1;background:none;border:0;color:white;font-size:15px;text-align:left;padding:8px 2px;font-weight:bold}
-#reelsList{height:calc(100dvh - 230px);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
-.reel{position:relative;height:calc(100dvh - 230px);scroll-snap-align:start;scroll-snap-stop:always;background:black;overflow:hidden}
+#reelsList{height:calc(100dvh - 230px);overflow-y:auto;scroll-snap-type:y mandatory}
+.reel{position:relative;height:calc(100dvh - 230px);scroll-snap-align:start;background:black;overflow:hidden}
 .reel img,.reel video{width:100%;height:100%;object-fit:cover}
 .reelInfo{position:absolute;left:14px;bottom:20px;right:85px;text-shadow:0 2px 8px black;z-index:2}
 .reelActions{position:absolute;right:10px;bottom:14px;display:flex;flex-direction:column;gap:10px;z-index:2;text-align:center;font-size:12px}
@@ -54,16 +58,15 @@ nav{position:fixed;bottom:0;left:0;right:0;background:rgba(5,8,22,.92);backdrop-
 nav button{flex:1;background:none;border:0;color:white;padding:10px 1px;font-size:10px}
 #toast{display:none;position:fixed;top:78px;left:15px;right:15px;background:linear-gradient(90deg,#7c3aed,#a855f7);padding:14px;border-radius:16px;z-index:60;text-align:center;font-weight:bold}
 #authGate{position:fixed;inset:0;background:radial-gradient(circle at top,#2e1065,#050816 60%);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
-.gateBox{width:100%;max-width:430px;background:rgba(17,24,39,.9);border:1px solid rgba(139,92,246,.4);border-radius:28px;padding:24px;text-align:center;box-shadow:0 0 45px rgba(124,58,237,.4)}
+.gateBox{width:100%;max-width:430px;background:rgba(17,24,39,.9);border:1px solid rgba(139,92,246,.4);border-radius:28px;padding:24px;text-align:center}
 .msg{background:rgba(30,41,59,.95);padding:12px;border-radius:18px;margin:9px 0;max-width:85%}.msg.me{background:linear-gradient(90deg,#7c3aed,#a855f7);margin-left:auto}
-#profilePic{display:none;width:115px;height:115px;border-radius:50%;object-fit:cover;margin:auto;border:4px solid #a855f7;box-shadow:0 0 28px rgba(168,85,247,.8)}
+#profilePic{display:none;width:115px;height:115px;border-radius:50%;object-fit:cover;margin:auto;border:4px solid #a855f7}
 #viewer{display:none;position:fixed;inset:0;background:black;z-index:90;align-items:center;justify-content:center;flex-direction:column}
 #viewer img,#viewer video{max-width:100%;max-height:82vh}#viewerBar{display:flex;gap:10px;margin-top:14px}
 #viewerBar button{padding:13px 20px;border:0;border-radius:14px;background:linear-gradient(90deg,#7c3aed,#a855f7);color:white;font-weight:bold}
 .notif{padding:13px;border-bottom:1px solid rgba(139,92,246,.25)}
 .badge{display:inline-block;background:linear-gradient(90deg,#312e81,#7c3aed);padding:7px 11px;border-radius:20px;margin:3px}
 </style>
-<script>setTimeout(function(){var s=document.getElementById("splash");if(s)s.style.display="none"},3000)</script>
 </head>
 <body>
 <div id="splash"><img src="icon.png"></div>
@@ -81,7 +84,11 @@ nav button{flex:1;background:none;border:0;color:white;padding:10px 1px;font-siz
 <button class="btn center" id="gateSignIn">Sign In</button><button class="btn btn2 center" id="gateSignUp">Create Account</button>
 <p id="gateStatus">Loading...</p></div></div>
 
-<main id="home" class="page active"><div id="stories"></div>
+<main id="home" class="page active">
+<div id="stories">
+<div class="storyCard" onclick="storyFile.click()"><div class="mini">👨‍🚀</div><div class="plusBadge">+</div><b>Your Orbit</b></div>
+<div class="storyCard" onclick="showPage('friends')"><div class="mini">👥</div><div class="plusBadge">+</div><b>Add Friends</b></div>
+</div>
 <div class="card"><div class="compact"><div class="avatar">👨‍🚀</div>
 <input placeholder="What's happening in your orbit?" onclick="toggleBox('postBox')">
 <button class="postPill" onclick="toggleBox('postBox')">Post</button></div>
@@ -90,8 +97,9 @@ nav button{flex:1;background:none;border:0;color:white;padding:10px 1px;font-siz
 <input type="file" accept="image/*" onchange="previewPost(event)"><img id="postPreview" class="postImg" style="display:none">
 <button class="btn center" onclick="createPost()">Post 🚀 +10 🪙</button></div></div>
 <div class="card pollRow" onclick="toggleBox('pollBox')"><span class="pollIcon">📊</span><span>Create Poll<small>Ask your orbit a question</small></span><span>›</span></div>
-<div id="pollBox" class="card hiddenBox"><input id="pollQ" placeholder="Question, e.g. Best food?"><input id="pollA" placeholder="Option A"><input id="pollB" placeholder="Option B">
+<div id="pollBox" class="card hiddenBox"><input id="pollQ" placeholder="Question"><input id="pollA" placeholder="Option A"><input id="pollB" placeholder="Option B">
 <button class="btn center" onclick="createPoll()">Post Poll 📊</button></div>
+<button class="btn center" onclick="showPage('friends')">👥 Add Friends</button>
 <div id="pollList"></div><div id="feed"></div></main>
 
 <main id="reels" class="page"><div class="card"><input id="reelText" placeholder="Reel caption"><input id="reelMusic" placeholder="🎵 Music name">
@@ -124,8 +132,8 @@ nav button{flex:1;background:none;border:0;color:white;padding:10px 1px;font-siz
 <img id="profilePic"><div style="font-size:70px">👨‍🚀</div><h2 id="displayName">Commander</h2><p id="displayBio"></p>
 <p>🪙 <b id="coinText">0</b> Orbit Coins</p><div id="myBadges"></div>
 <input type="file" accept="image/*" onchange="showPic(event)"><input id="name" placeholder="Your name">
-<textarea id="bio" placeholder="Your bio"></textarea><input id="city" placeholder="📍 Your city, e.g. Kumasi">
-<select id="theme" onchange="applyTheme(this.value)"><option value="">🎨 Purple Theme</option><option value="gold">👑 Gold Theme</option><option value="fire">🔥 Fire Theme</option><option value="galaxy">🌌 Galaxy Theme</option><option value="light">☀️ Light Theme</option></select>
+<textarea id="bio" placeholder="Your bio"></textarea><input id="city" placeholder="📍 Your city">
+<select id="theme" onchange="applyTheme(this.value)"><option value="">🎨 Purple Theme</option><option value="gold">👑 Gold</option><option value="fire">🔥 Fire</option><option value="galaxy">🌌 Galaxy</option><option value="light">☀️ Light</option></select>
 <button class="btn center" onclick="saveProfile()">Save Profile</button></div></main>
 <main id="settings" class="page"><h2>⚙️ Settings</h2><div class="card">
 <button class="btn btn2" onclick="showPage('profile')">👨‍🚀 Edit Profile</button>
@@ -150,10 +158,8 @@ function verified(n){return n==="Commander"?" ✅":""}
 function timeAgo(t){let s=(Date.now()-t)/1000;if(s<3600)return Math.max(1,Math.floor(s/60))+"m";if(s<86400)return Math.floor(s/3600)+"h";return Math.floor(s/86400)+"d"}
 function fmt(n){return n>=1000?(n/1000).toFixed(1)+"K":n}
 function goodMedia(x){return x&&x.length>100}
-function toggleBox(id){document.getElementById(id).classList.toggle("open")}
 function badges(coins){let b='<span class="badge">⭐ Rising Star</span>';if(coins>=50)b+='<span class="badge">🔥 Hot Creator</span>';if(coins>=200)b+='<span class="badge">👑 Commander</span>';if(coins>=500)b+='<span class="badge">🏆 Orbit Legend</span>';return b}
 function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",3000)}
-function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");scrollTo(0,0);if(id!=="reels")document.querySelectorAll(".reel video").forEach(v=>v.pause());if(id==="near")loadNear()}
 function compress(file,w,cb){let img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{let s=Math.min(1,w/img.width),c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.72))};img.src=u}
 async function earn(n){myCoins+=n;coinText.textContent=myCoins;myBadges.innerHTML=badges(myCoins);await db.collection("users").doc(currentUser.uid).set({coins:myCoins},{merge:true})}
 async function giftCoins(uid){if(myCoins<10)return toast("You need 10 🪙");await earn(-10);await db.collection("users").doc(uid).update({coins:firebase.firestore.FieldValue.increment(10)});notify(uid,"gifted you 10 Orbit Coins 🪙");toast("Gifted 10 🪙")}
@@ -163,16 +169,28 @@ function loadNotifications(){db.collection("notifications").where("toUid","==",c
 async function changePassword(){let p=prompt("New password");if(p)try{await currentUser.updatePassword(p);toast("Password changed ✅")}catch(e){alert(e.message)}}
 async function deleteAccount(){if(confirm("Delete account forever?"))try{await db.collection("users").doc(currentUser.uid).delete();await currentUser.delete()}catch(e){alert(e.message)}}
 async function createPoll(){if(!pollQ.value||!pollA.value||!pollB.value)return toast("Fill poll");await db.collection("polls").add({q:pollQ.value,a:pollA.value,b:pollB.value,votesA:[],votesB:[],name:myName,uid:currentUser.uid,createdAt:Date.now()});pollQ.value=pollA.value=pollB.value="";earn(5)}
-function loadPolls(){db.collection("polls").orderBy("createdAt","desc").onSnapshot(s=>{let h="";s.forEach(doc=>{let p=doc.data();h+=`<div class="card"><b>📊 ${esc(p.name)}${verified(p.name)}</b><h3>${esc(p.q)}</h3><button class="btn" onclick="votePoll('${doc.id}','A')">${esc(p.a)} • ${(p.votesA||[]
+function loadPolls(){db.collection("polls").orderBy("createdAt","desc").onSnapshot(s=>{let h="";s.forEach(doc=>{let p=doc.data();h+=`<div class="card"><b>📊 ${esc(p.name)}${verified(p.name)}</b><h3>${esc(p.q)}</h3><button class="btn" onclick="votePoll('${doc.id}','A')">${esc(p.a)} • ${(p.votesA||
                                                                                                                                                                                                                                                                                               async function sendDM(){let t=dmInput.value.trim();if(!t||!currentDM)return;dmInput.value="";await db.collection("dms").doc(currentDM).collection("msgs").add({text:t,name:myName,uid:currentUser.uid,createdAt:Date.now()})}
-async function createPlanet(){if(!planetName.value.trim())return toast("Write planet nauth.onAuthStateChanged(async user=>{currentUser=user;if(!user){authGate.style.display="flex";gateStatus.textContent="Please sign in";return}authGate.style.display="none";let ref=db.collection("users").doc(user.uid),snap=await ref.get();if(!snap.exists){await ref.set({name:user.email.split("@")[0],email:user.email,bio:"Exploring Orbit X 🪐",photo:"",city:"",coins:0,following:[],createdAt:Date.now()});snap=await ref.get()}let d=snap.data();myName=d.name||"Commander";myPhoto=d.photo||"";myCity=d.city||"";myCoins=d.coins||0;following=d.following||[];displayName.textContent=myName+verified(myName);displayBio.textContent=d.bio||"";name.value=myName;bio.value=d.bio||"";city.value=myCity;coinText.textContent=myCoins;myBadges.innerHTML=badges(myCoins);if(myPhoto){profilePic.src=myPhoto;profilePic.style.display="block"}loadStories();loadFeed();loadPolls();loadReels();loadFriends();loadMarket();loadChat();loadNotifications();loadPlanets();});
+async function createPlanet(){if(!planetName.value.trim())return toast("Write planet name");await db.collection("planets").add({name:planetName.value,desc:planetDesc.value,owner:myName,uid:currentUser.uid,members:[currentUser.uid],createdAt:Date.now()});planetName.value="";planetDesc.value="";toast("Planet created 🪐")}
+function loadPlanets(){db.collection("planets").orderBy("createdAt","desc").onSnapshot(s=>{let h="";s.forEach(doc=>{let p=doc.data();h+=`<div class="card"><h3>🪐 ${esc(p.name)}</h3><p>${esc(p.desc||"")}</p><small>Owner: ${esc(p.owner)}${verified(p.owner)} • ${(p.members||[]).length} members</small><button class="btn center" onclick="openPlanet('${doc.id}','${esc(p.name)}')">Enter Planet 🚀</button></div>`});planetList.innerHTML=h||"No planets yet"})}
+async function openPlanet(id,planetName){currentPlanet=id;planetTitle.textContent="🪐 "+planetName;showPage('planetPage');let ref=db.collection("planets").doc(id),p=(await ref.get()).data(),m=p.members||[];if(!m.includes(currentUser.uid))await ref.update({members:[...m,currentUser.uid]});db.collection("planets").doc(id).collection("posts").orderBy("createdAt","desc").onSnapshot(s=>{let h="";s.forEach(doc=>{let x=doc.data();h+=`<div class="card"><b onclick="openUser('${x.uid}','${esc(x.name)}')">👤 ${esc(x.name)}${verified(x.name)} ›</b><p>${esc(x.text)}</p></div>`});planetPosts.innerHTML=h||"No posts yet"})}
+async function postInPlanet(){let t=planetPostText.value.trim();if(!t||!currentPlanet)return;planetPostText.value="";await db.collection("planets").doc(currentPlanet).collection("posts").add({text:t,name:myName,uid:currentUser.uid,createdAt:Date.now()})}
+async function openUser(uid,personName){showPage('userPage');userPageName.textContent="👨‍🚀 "+personName+verified(personName);let u=(await db.collection("users").doc(uid).get()).data()||{};userBadges.innerHTML=badges(u.coins||0)+`<p>🪙 ${u.coins||0} coins ${u.city?"• 📍 "+esc(u.city):""}</p>`;userActions.innerHTML=uid===currentUser.uid?"":`<button class="btn center" onclick="openDM('${uid}','${esc(personName)}')">💬 Private Chat</button><button class="btn btn2 center" onclick="followUser('${uid}')">${following.includes(uid)?"Following":"Follow"}</button><button class="btn center" onclick="giftCoins('${uid}')">🪙 Gift 10 Coins</button>`;userPosts.innerHTML="Loading...";userReels.innerHTML="Loading...";let ps=await db.collection("posts").where("uid","==",uid).get(),h="";ps.forEach(doc=>{let p=doc.data();h+=`<div class="card"><p>${esc(p.text)}</p>${p.image?`<img class="postImg" src="${p.image}" onclick="openMedia('posts','${doc.id}')">`:""}<button class="btn center" onclick="saveMedia('posts','${doc.id}')">⬇️ Save</button></div>`});userPosts.innerHTML=h||"No posts";let rs=await db.collection("reels").where("uid","==",uid).get();h="";rs.forEach(doc=>{let r=doc.data();if(goodMedia(r.image))h+=`<div class="card"><p>${esc(r.text)}</p>${r.type==="video"?`<video class="postImg" src="${r.image}" controls></video>`:`<img class="postImg" src="${r.image}" onclick="openMedia('reels','${doc.id}')">`}<button class="btn center" onclick="saveMedia('reels','${doc.id}')">⬇️ Save</button></div>`});userReels.innerHTML=h||"No reels"}
+async function openMedia(collection,id){let d=(await db.collection(collection).doc(id).get()).data();if(!d||!goodMedia(d.image))return toast("This media is broken");currentSave={collection,id};viewerContent.innerHTML=d.type==="video"?`<video src="${d.image}" controls autoplay></video>`:`<img src="${d.image}">`;viewer.style.display="flex"}
+function closeViewer(){viewer.style.display="none";viewerContent.innerHTML=""}
+async function saveMedia(collection,id){let d=(await db.collection(collection).doc(id).get()).data();if(!d||!goodMedia(d.image))return toast("This media is broken");let a=document.createElement("a");a.href=d.image;a.download="orbitx-"+Date.now()+(d.type==="video"?".mp4":".jpg");document.body.appendChild(a);a.click();a.remove();toast("Saved ⬇️")}
+function saveCurrent(){if(currentSave)saveMedia(currentSave.collection,currentSave.id)}
+function startDuet(id){duetOf=id;toast("Choose your duet picture/video 🎬");duetFile.click()}
+function finishDuet(e){let f=e.target.files[0];if(!f)return;let done=async(data,type)=>{await db.collection("reels").add({text:"🎬 Duet reaction",music:"Duet",image:data,type,name:myName,photo:myPhoto,uid:currentUser.uid,likes:0,likedBy:[],duetOf,createdAt:Date.now()});earn(10);toast("Duet posted 🎬");showPage('reels')};if(f.type.startsWith("video")){if(f.size>700000)return toast("Video too big");let r=new FileReader();r.onload=()=>done(r.result,"video");r.readAsDataURL(f)}else compress(f,800,d=>done(d,"image"))}
+function loadNear(){if(!myCity){nearList.innerHTML="Add your city in Profile first 📍";return}let h=allUsers.filter(u=>u.uid!==currentUser.uid&&(u.city||"").toLowerCase()===myCity.toLowerCase()).map(u=>`<p onclick="openUser('${u.uid}','${esc(u.name)}')">📍 <b>${esc(u.name)}${verified(u.name)} ›</b> ${esc(u.city)}</p>`).join("");nearList.innerHTML=h||"No one in "+esc(myCity)+" yet"}
+                                                                                       auth.onAuthStateChanged(async user=>{currentUser=user;if(!user){authGate.style.display="flex";gateStatus.textContent="Please sign in";return}authGate.style.display="none";let ref=db.collection("users").doc(user.uid),snap=await ref.get();if(!snap.exists){await ref.set({name:user.email.split("@")[0],email:user.email,bio:"Exploring Orbit X 🪐",photo:"",city:"",coins:0,following:[],createdAt:Date.now()});snap=await ref.get()}let d=snap.data();myName=d.name||"Commander";myPhoto=d.photo||"";myCity=d.city||"";myCoins=d.coins||0;following=d.following||[];displayName.textContent=myName+verified(myName);displayBio.textContent=d.bio||"";name.value=myName;bio.value=d.bio||"";city.value=myCity;coinText.textContent=myCoins;myBadges.innerHTML=badges(myCoins);if(myPhoto){profilePic.src=myPhoto;profilePic.style.display="block"}loadStories();loadFeed();loadPolls();loadReels();loadFriends();loadMarket();loadChat();loadNotifications();loadPlanets();});
 gateSignIn.onclick=async()=>{try{await auth.signInWithEmailAndPassword(gateEmail.value.trim(),gatePassword.value)}catch(e){gateStatus.textContent=e.message}};
 gateSignUp.onclick=async()=>{try{await auth.createUserWithEmailAndPassword(gateEmail.value.trim(),gatePassword.value)}catch(e){gateStatus.textContent=e.message}};
 function saveProfile(){myName=name.value.trim()||myName;myCity=city.value.trim();displayName.textContent=myName+verified(myName);displayBio.textContent=bio.value;db.collection("users").doc(currentUser.uid).set({name:myName,bio:bio.value,photo:myPhoto,city:myCity,coins:myCoins},{merge:true});toast("Profile saved ✅")}
 function showPic(e){let f=e.target.files[0];if(f)compress(f,400,d=>{myPhoto=d;profilePic.src=d;profilePic.style.display="block";saveProfile()})}
 function previewPost(e){let f=e.target.files[0];if(f)compress(f,900,d=>{postImgData=d;postPreview.src=d;postPreview.style.display="block"})}
 function previewItem(e){let f=e.target.files[0];if(f)compress(f,900,d=>itemImgData=d)}
-function previewReel(e){let f=e.target.files[0];if(!f)return;reelData="";reelStatus.textContent="Loading... wait";if(f.type.startsWith("video")){if(f.size>700000){reelStatus.textContent="Video too big";return toast("Video too big, under 700KB")}reelType="video";let r=new FileReader();r.onload=()=>{reelData=r.result;reelStatus.textContent="Video ready ✅"};r.readAsDataURL(f)}else{reelType="image";compress(f,800,d=>{reelData=d;reelPreview.src=d;reelPreview.style.display="block";reelStatus.textContent="Picture ready ✅"})}}
+function previewReel(e){let f=e.target.files[0];if(!f)return;reelData="";reelStatus.textContent="Loading... wait";if(f.type.startsWith("video")){if(f.size>700000){reelStatus.textContent="Video too big";return toast("Video too big")}reelType="video";let r=new FileReader();r.onload=()=>{reelData=r.result;reelStatus.textContent="Video ready ✅"};r.readAsDataURL(f)}else{reelType="image";compress(f,800,d=>{reelData=d;reelPreview.src=d;reelPreview.style.display="block";reelStatus.textContent="Picture ready ✅"})}}
 async function createPost(){let t=postText.value.trim();if(!t&&!postImgData)return toast("Write something");try{await db.collection("posts").add({text:t,image:postImgData,type:"image",name:myName,photo:myPhoto,uid:currentUser.uid,likes:0,likedBy:[],createdAt:Date.now()});postText.value="";postImgData="";postPreview.style.display="none";earn(10);toast("Posted 🚀 +10 🪙")}catch(e){alert(e.message)}}
 function loadFeed(){db.collection("posts").orderBy("createdAt","desc").onSnapshot(s=>{let h="";s.forEach(doc=>{let p=doc.data();h+=`<div class="card"><div class="postHead"><div class="avatar" onclick="openUser('${p.uid}','${esc(p.name)}')">${p.photo?`<img src="${p.photo}">`:"👨‍🚀"}</div><div><b onclick="openUser('${p.uid}','${esc(p.name)}')">${esc(p.name)}${verified(p.name)}</b><br><small class="time">@${esc(p.name).toLowerCase()} • ${timeAgo(p.createdAt)}</small></div></div><p>${esc(p.text)}</p>${p.image?`<img class="postImg" src="${p.image}" onclick="openMedia('posts','${doc.id}')">`:""}<div class="postBtns"><button onclick="likePost('${doc.id}')">❤️ ${fmt(p.likes||0)}</button><button onclick="commentPost('${doc.id}')">💬 Comment</button><button onclick="shareReel()">🔁 Share</button><button onclick="saveMedia('posts','${doc.id}')">⬇️</button></div><div id="c-${doc.id}"></div></div>`;loadComments(doc.id)});feed.innerHTML=h||"<p>No posts yet</p>"})}
 async function likePost(id){let r=db.collection("posts").doc(id),p=(await r.get()).data(),l=p.likedBy||[];let adding=!l.includes(currentUser.uid);l=adding?[...l,currentUser.uid]:l.filter(x=>x!==currentUser.uid);await r.update({likedBy:l,likes:l.length});if(adding)notify(p.uid,"liked your post ❤️")}
@@ -186,7 +204,7 @@ async function commentReel(id){let t=prompt("Write comment");if(t){await db.coll
 function loadReelComments(id){db.collection("reels").doc(id).collection("comments").orderBy("createdAt").limitToLast(3).onSnapshot(s=>{let el=document.getElementById("rc-"+id);if(el){let h="";s.forEach(d=>h+=`<p><b>${esc(d.data().name)}:</b> ${esc(d.data().text)}</p>`);el.innerHTML=h}})}
 async function shareReel(){let data={title:"Orbit X Reel",text:"Watch this reel on Orbit X 🪐",url:location.href};if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);toast("Link copied 🔁")}}
 async function followUser(uid){let adding=!following.includes(uid);following=adding?[...following,uid]:following.filter(x=>x!==uid);await db.collection("users").doc(currentUser.uid).set({following},{merge:true});toast(adding?"Following ✅":"Unfollowed");if(adding)notify(uid,"followed you 👤");loadReels()}
-function loadStories(){db.collection("stories").orderBy("createdAt","desc").onSnapshot(s=>{let h=`<div class="storyCard" onclick="storyFile.click()"><div class="mini">${myPhoto?`<img src="${myPhoto}">`:"👨‍🚀"}</div><div class="plusBadge">+</div><b>Your Orbit</b></div>`;s.forEach(doc=>{let x=doc.data();if(Date.now()-x.createdAt<86400000)h+=`<div class="storyCard" onclick="openMedia('stories','${doc.id}')">${x.image?`<img class="bg" src="${x.image}">`:""}<b>${esc(x.name)}${verified(x.name)}</b></div>`});stories.innerHTML=h})}
+function loadStories(){db.collection("stories").orderBy("createdAt","desc").onSnapshot(s=>{let h=`<div class="storyCard" onclick="storyFile.click()"><div class="mini">${myPhoto?`<img src="${myPhoto}">`:"👨‍🚀"}</div><div class="plusBadge">+</div><b>Your Orbit</b></div><div class="storyCard" onclick="showPage('friends')"><div class="mini">👥</div><div class="plusBadge">+</div><b>Add Friends</b></div>`;s.forEach(doc=>{let x=doc.data();if(Date.now()-x.createdAt<86400000)h+=`<div class="storyCard" onclick="openMedia('stories','${doc.id}')">${x.image?`<img class="bg" src="${x.image}">`:""}<b>${esc(x.name)}${verified(x.name)}</b></div>`});stories.innerHTML=h})}
 function uploadStory(e){let f=e.target.files[0];if(f)compress(f,800,async d=>{await db.collection("stories").add({image:d,type:"image",name:myName,photo:myPhoto,uid:currentUser.uid,createdAt:Date.now()});earn(5);toast("Story posted ✅")})}
 function loadFriends(){db.collection("users").onSnapshot(s=>{allUsers=[];let h="";s.forEach(doc=>{let u=doc.data();let item=Object.assign({uid:doc.id},u);allUsers.push(item);if(doc.id!==currentUser.uid)h+=`<div class="postHead" style="margin:12px 0"><div class="avatar" onclick="openUser('${doc.id}','${esc(u.name)}')">${u.photo?`<img src="${u.photo}">`:"👨‍🚀"}</div><div style="flex:1" onclick="openUser('${doc.id}','${esc(u.name)}')"><b>${esc(u.name)}${verified(u.name)} ›</b><br><small>${esc(u.bio||"")} ${u.city?"• 📍"+esc(u.city):""}</small></div><button class="followBtn" onclick="openDM('${doc.id}','${esc(u.name)}')">💬</button></div>`});friendsList.innerHTML=h||"No friends yet"})}
 function searchNova(){let q=searchInput.value.toLowerCase();searchResults.innerHTML=allUsers.filter(u=>(u.name||"").toLowerCase().includes(q)).map(u=>`<p onclick="openUser('${u.uid}','${esc(u.name)}')">👨‍🚀 <b>${esc(u.name)}${verified(u.name)} ›</b></p>`).join("")||"No result"}
