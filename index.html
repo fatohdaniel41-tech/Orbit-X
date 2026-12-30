@@ -22,17 +22,14 @@ nav button{background:none;border:0;color:#fff}
 <button class="btn" style="width:100%" onclick="doLogin()">Log In</button>
 <button class="btn" style="width:100%;margin-top:8px" onclick="doSignup()">Create Account</button>
 <p id="loginMsg"></p></div>
-
 <div id="appBox" style="display:none">
 <h1>Orbit <span style="color:#e879f9">X</span>
 <span style="float:right" onclick="showPage('settingsPage');loadSettings()">⚙️</span>
 <span style="float:right;margin-right:14px" onclick="showPage('friendsPage')">👥</span>
 <span style="float:right;margin-right:14px" onclick="showPage('chatPage')">💬</span></h1>
-
 <section id="homePage" class="page active">
 <div id="storyRow" style="display:flex;gap:14px;overflow-x:auto"></div>
-<div class="card">
-<textarea id="postText" placeholder="What's on your mind?"></textarea>
+<div class="card"><textarea id="postText" placeholder="What's on your mind?"></textarea>
 <div id="preview"></div>
 <div style="font-size:26px"><span onclick="addEmoji()">😊</span> <span onclick="addLoc()">📍</span> <span onclick="tagFriend()">👥</span></div>
 <select id="privacy"><option>🌍 Public</option><option>👥 Friends only</option></select>
@@ -40,35 +37,26 @@ nav button{background:none;border:0;color:#fff}
 <button class="btn" onclick="pickPost('video/*')">🎬 Video</button>
 <button class="btn" style="width:100%;margin-top:8px" onclick="makePost()">Post</button></div>
 <h2>Feed</h2><div id="feed"></div></section>
-
 <section id="reelsPage" class="page"><h2>🎬 Reels</h2>
 <input id="reelText" placeholder="Reel caption">
 <button class="btn" style="width:100%" onclick="pickReel()">➕ Upload Reel</button>
 <div id="reelFeed"></div></section>
-
-<section id="chatPage" class="page"><h2>💬 Chat</h2>
-<div id="chatBox"></div>
+<section id="chatPage" class="page"><h2>💬 Chat</h2><div id="chatBox"></div>
 <input id="chatText" placeholder="Type message">
 <button class="btn" style="width:100%" onclick="sendChat()">Send</button>
 <h3>👤 People</h3><div id="people"></div></section>
-
 <section id="friendsPage" class="page"><h2>👥 Friends</h2>
 <h3>🔔 Requests</h3><div id="reqBox"></div>
 <h3>⭐ People You May Know</h3><div id="friendBox"></div></section>
-
 <section id="marketPage" class="page"><h2>🛍️ Market</h2>
 <input id="marketSearch" placeholder="🔍 Search" oninput="drawMarket()">
 <div class="card"><div id="sellPreview"></div>
 <button class="btn" style="width:100%" onclick="pickSell()">📷 Item Photo</button>
-<input id="itemName" placeholder="Item name">
-<input id="itemPrice" type="number" placeholder="Price GH₵">
-<input id="itemLoc" placeholder="Location">
-<input id="itemCat" placeholder="Category">
+<input id="itemName" placeholder="Item name"><input id="itemPrice" type="number" placeholder="Price GH₵">
+<input id="itemLoc" placeholder="Location"><input id="itemCat" placeholder="Category">
 <button class="btn" style="width:100%" onclick="sellItem()">Sell Item</button></div>
 <div id="marketBox"></div></section>
-
-<section id="profilePage" class="page">
-<div class="card" style="text-align:center">
+<section id="profilePage" class="page"><div class="card" style="text-align:center">
 <img id="coverPic" src="icon.png" style="width:100%;height:150px;object-fit:cover;border-radius:18px">
 <img id="profilePic" src="icon.png" style="width:110px;height:110px;border-radius:50%;object-fit:cover;margin-top:-55px;border:4px solid #e879f9">
 <h2 id="profileName">You</h2><p id="profileUser" class="small">@orbitx</p>
@@ -77,7 +65,6 @@ nav button{background:none;border:0;color:#fff}
 <button class="btn" onclick="pickCover()">🖼️ Cover</button>
 <button class="btn" onclick="showPage('settingsPage');loadSettings()">✏️ Edit</button></div>
 <h3>My Posts</h3><div id="myPosts"></div></section>
-
 <section id="settingsPage" class="page"><h2>⚙️ Settings</h2>
 <div class="card"><h3>👤 Edit Profile</h3>
 <input id="setName" placeholder="Your name"><input id="setUser" placeholder="@username">
@@ -91,25 +78,19 @@ nav button{background:none;border:0;color:#fff}
 <button class="btn" style="width:100%" onclick="changePassword()">Change Password</button></div>
 <div class="card"><button class="btn" style="width:100%" id="notifBtn" onclick="toggleSetting('notif')">🔔 Notifications</button>
 <button class="btn" style="width:100%;margin-top:8px" id="privacyBtn" onclick="toggleSetting('privacy')">🔒 Privacy</button>
-<button class="btn" style="width:100%;margin-top:8px" onclick="toggleTheme()">🌙 Dark / 💜 Purple</button>
-<button class="btn" style="width:100%;margin-top:8px" onclick="changeTextSize()">🔤 Text Size</button></div>
+<button class="btn" style="width:100%;margin-top:8px" onclick="toggleTheme()">🌙 Dark / 💜 Purple</button></div>
 <div class="card"><h3>🚫 Blocked</h3><input id="blockInput" placeholder="Email to block">
 <button class="btn" style="width:100%" onclick="blockFromSettings()">Block</button><div id="blockedBox"></div></div>
-<div class="card" onclick="alert('Orbit X 💜 Version 1.0')"><h3>📱 About</h3></div>
 <div class="card"><h3 style="color:#f87171">🗑️ Delete Account</h3>
 <input id="delPassInput" type="password" placeholder="Password">
 <button class="btn" style="width:100%;background:#dc2626" onclick="deleteMyAccount()">Delete</button></div>
 <button class="btn" style="width:100%" onclick="auth.signOut()">🚪 Log Out</button></section>
-
-<nav>
-<button onclick="showPage('homePage')">🏠<br>Home</button>
+<nav><button onclick="showPage('homePage')">🏠<br>Home</button>
 <button onclick="showPage('reelsPage')">🎬<br>Reels</button>
 <button class="plus" onclick="showPage('homePage')">+</button>
 <button onclick="showPage('marketPage')">🛍️<br>Market</button>
-<button onclick="showPage('profilePage');loadProfile()">👤<br>Profile</button>
-</nav></div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<button onclick="showPage('profilePage');loadProfile()">👤<br>Profile</button></nav></div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -117,70 +98,45 @@ firebase.initializeApp({apiKey:"AIzaSyD5hjmubjjnRN4X0khRJefeBAJzfFEZSlM",authDom
 var auth=firebase.auth(),db=firebase.firestore(),me=null;
 var postImg="",postVideo="",postImgs=[],postLoc="",marketImg="",marketItems=[],userPhotos={},allStories=[],storyIndex=0,storyTimer=null;
 function el(id){return document.getElementById(id)}
-function showPage(id){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});el(id).classList.add("active");window.scrollTo(0,0)}
-function doLogin(){el("loginMsg").textContent="Logging in... ⏳";auth.signInWithEmailAndPassword(el("emailInput").value.trim(),el("passInput").value).catch(function(e){alert(e.message)})}
-function doSignup(){el("loginMsg").textContent="Creating... ⏳";auth.createUserWithEmailAndPassword(el("emailInput").value.trim(),el("passInput").value).then(function(r){var n=el("nameInput").value.trim();if(n)return r.user.updateProfile({displayName:n})}).catch(function(e){alert(e.message)})}
-auth.onAuthStateChanged(function(u){me=u;el("loginBox").style.display=u?"none":"block";el("appBox").style.display=u?"block":"none";if(u){db.collection("users").doc(u.uid).set({uid:u.uid,name:u.displayName||u.email,email:u.email,lastSeen:Date.now()},{merge:true});loadUsersPhotos();loadPosts();loadStories();loadChat();loadPeople();loadMarket();loadProfile();applySettings()}});
-function loadUsersPhotos(){db.collection("users").onSnapshot(function(s){s.docs.forEach(function(d){var u=d.data();if(u.photo)userPhotos[u.uid]=u.photo})})}
+function showPage(id){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});el(id).classList.add("active")}
+function doLogin(){auth.signInWithEmailAndPassword(el("emailInput").value.trim(),el("passInput").value).catch(function(e){alert(e.message)})}
+function doSignup(){auth.createUserWithEmailAndPassword(el("emailInput").value.trim(),el("passInput").value).then(function(r){var n=el("nameInput").value.trim();if(n)return r.user.updateProfile({displayName:n})}).catch(function(e){alert(e.message)})}
+auth.onAuthStateChanged(function(u){me=u;el("loginBox").style.display=u?"none":"block";el("appBox").style.display=u?"block":"none";if(u){db.collection("users").doc(u.uid).set({uid:u.uid,name:u.displayName||u.email,email:u.email,lastSeen:Date.now()},{merge:true});loadPosts();loadStories();loadChat();loadPeople();loadMarket();loadProfile()}});
 function shrinkPhoto(f,cb){var img=new Image(),r=new FileReader();r.onload=function(){img.src=r.result};img.onload=function(){var c=document.createElement("canvas"),s=Math.min(1,700/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",0.72))};r.readAsDataURL(f)}
-function readFile(accept,cb){var i=document.createElement("input");i.type="file";i.accept=accept;i.onchange=function(){var f=i.files[0];if(!f)return;if(f.type.indexOf("image")>-1)shrinkPhoto(f,cb);else{if(f.size>650000){alert("Video too big ❌ Use under 10 seconds / 650KB");return}var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}};i.click()}
+function readFile(a,cb){var i=document.createElement("input");i.type="file";i.accept=a;i.onchange=function(){var f=i.files[0];if(!f)return;if(f.type.indexOf("image")>-1)shrinkPhoto(f,cb);else{if(f.size>650000){alert("Video too big ❌ under 650KB");return}var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}};i.click()}
 function addEmoji(){var e=prompt("Emoji","😍");if(e)el("postText").value+=e}
-function addLoc(){var l=prompt("Location 📍","Kumasi");if(l){postLoc=l;el("postText").value+=" 📍 "+l}}
+function addLoc(){var l=prompt("Location","Kumasi");if(l){postLoc=l;el("postText").value+=" 📍 "+l}}
 function tagFriend(){var n=prompt("Tag @name");if(n)el("postText").value+=" @"+n.replace("@","")}
-function pickPost(a){if(a.indexOf("image")>-1){var i=document.createElement("input");i.type="file";i.accept="image/*";i.multiple=true;i.onchange=function(){postImgs=[];postImg="";postVideo="";el("preview").innerHTML="";Array.from(i.files).slice(0,4).forEach(function(f){shrinkPhoto(f,function(d){postImgs.push(d);postImg=postImgs[0];el("preview").innerHTML+='<img class="postimg" src="'+d+'">'})})};i.click()}else readFile(a,function(d){postVideo=d;postImg="";postImgs=[];el("preview").innerHTML='<video class="postimg" controls src="'+d+'"></video>'})}
-function makePost(){if(!el("postText").value.trim()&&!postImg&&!postVideo){alert("Write something");return}db.collection("posts").add({text:el("postText").value,img:postImg,imgs:postImgs,video:postVideo,location:postLoc,privacy:el("privacy").value,uid:me.uid,name:me.displayName||me.email,email:me.email,likes:0,comments:0,shares:0,createdAt:Date.now()}).then(function(){el("postText").value="";postImg="";postVideo="";postImgs=[];el("preview").innerHTML="";alert("Posted ✅")}).catch(function(e){alert(e.message)})}
-function timeAgo(t){var s=Math.floor((Date.now()-t)/1000);if(s<60)return"now";if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";return Math.floor(s/86400)+"d ago"}
-function postCard(p,id){var liked=JSON.parse(localStorage.getItem("liked")||"[]"),saved=JSON.parse(localStorage.getItem("saved")||"[]"),pic=userPhotos[p.uid],h='<div class="card"><div style="display:flex;gap:10px;align-items:center">';h+=pic?'<img src="'+pic+'" style="width:50px;height:50px;border-radius:50%;object-fit:cover">':'<div style="width:50px;height:50px;border-radius:50%;background:#7c3aed;display:flex;align-items:center;justify-content:center">👤</div>';h+='<div><b>'+(p.name||p.email)+' ✔️</b><br><span class="small">'+timeAgo(p.createdAt||Date.now())+' • '+(p.privacy||"🌍")+'</span></div></div><p>'+(p.text||"")+'</p>';if(p.imgs&&p.imgs.length)p.imgs.forEach(function(x){h+='<img class="postimg" src="'+x+'">'});else if(p.img)h+='<img class="postimg" src="'+p.img+'">';if(p.video)h+='<video class="postimg" controls playsinline src="'+p.video+'"></video>';if(p.reaction)h+='<div style="font-size:24px">'+p.reaction+'</div>';h+='<p style="display:flex;justify-content:space-between"><span onclick="likePost(\''+id+'\')">'+(liked.includes(id)?"❤️":"🤍")+" "+(p.likes||0)+'</span><span onclick="reactPost(\''+id+'\')">😍</span><span onclick="viewComments(\''+id+'\')">💬 '+(p.comments||0)+'</span><span onclick="sharePost(\''+id+'\')">↗️ '+(p.shares||0)+'</span><span onclick="savePost(\''+id+'\')">'+(saved.includes(id)?"🔖":"🤍 Save")+'</span></p>';if(p.uid==me.uid)h+='<p><span onclick="editPost(\''+id+'\')">✏️ Edit</span> &nbsp;<span onclick="deletePost(\''+id+'\')">🗑️ Delete</span></p>';return h+'</div>'}
-function loadPosts(){db.collection("posts").orderBy("createdAt","desc").onSnapshot(function(s){var f="",r="",m="";s.docs.forEach(function(d){var p=d.data();f+=postCard(p,d.id);if(p.video)r+=postCard(p,d.id);if(p.uid==me.uid)m+=postCard(p,d.id)});el("feed").innerHTML=f||"No posts yet";el("reelFeed").innerHTML=r||"No reels yet 🎬";el("myPosts").innerHTML=m||"No posts yet"})}
-function likePost(id){var l=JSON.parse(localStorage.getItem("liked")||"[]"),has=l.includes(id);l=has?l.filter(function(x){return x!=id}):l.concat(id);localStorage.setItem("liked",JSON.stringify(l));db.collection("posts").doc(id).update({likes:firebase.firestore.FieldValue.increment(has?-1:1)})}
-function reactPost(id){var r=prompt("React ❤️😂😮😢🔥","😍");if(r)db.collection("posts").doc(id).update({reaction:r})}
-function savePost(id){var s=JSON.parse(localStorage.getItem("saved")||"[]");s=s.includes(id)?s.filter(function(x){return x!=id}):s.concat(id);localStorage.setItem("saved",JSON.stringify(s));loadPosts()}
-function sharePost(id){db.collection("posts").doc(id).update({shares:firebase.firestore.FieldValue.increment(1)});var link="https://fatohdaniel41-tech.github.io/Orbit-X/";if(navigator.share)navigator.share({title:"Orbit X",url:link});else prompt("Copy link",link)}
-function editPost(id){db.collection("posts").doc(id).get().then(function(d){var t=prompt("Edit ✏️",d.data().text||"");if(t!==null)db.collection("posts").doc(id).update({text:t})})}
-function deletePost(id){if(confirm("Delete post?"))db.collection("posts").doc(id).delete()}
-function viewComments(id){var ref=db.collection("posts").doc(id).collection("comments");ref.orderBy("createdAt","asc").get().then(function(s){var old="";s.docs.forEach(function(d){var c=d.data();old+=c.name+": "+c.text+"\n"});var t=prompt(old+"\nWrite comment 💬");if(!t)return;ref.add({text:t,name:me.displayName||me.email,uid:me.uid,createdAt:Date.now()});db.collection("posts").doc(id).update({comments:firebase.firestore.FieldValue.increment(1)})})}
-function pickReel(){readFile("video/*",function(d){db.collection("posts").add({text:el("reelText").value,img:"",imgs:[],video:d,uid:me.uid,name:me.displayName||me.email,email:me.email,likes:0,comments:0,shares:0,createdAt:Date.now()}).then(function(){alert("Reel posted 🎬✅")})})}
-function loadStories(){db.collection("stories").orderBy("createdAt","desc").onSnapshot(function(s){allStories=[];s.docs.forEach(function(d){var x=d.data();x.id=d.id;if(Date.now()-x.createdAt<86400000)allStories.push(x)});drawStories()})}
-function drawStories(){var seen=JSON.parse(localStorage.getItem("seenStories")||"[]"),h='<div style="text-align:center;min-width:72px" onclick="addStoryMenu()"><div style="width:68px;height:68px;border-radius:50%;border:3px solid #7c3aed;display:flex;align-items:center;justify-content:center;font-size:34px">➕</div><div class="small">Your Story</div></div>';allStories.forEach(function(x,i){var ring=seen.includes(x.id)?"#666":"#e879f9";h+='<div style="text-align:center;min-width:72px" onclick="openStory('+i+')">';if(x.img)h+='<img src="'+x.img+'" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid '+ring+'">';else if(x.video)h+='<video src="'+x.video+'" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid '+ring+'"></video>';else h+='<div style="width:68px;height:68px;border-radius:50%;background:linear-gradient(#e879f9,#7c3aed);display:flex;align-items:center;justify-content:center">✍️</div>';h+='<div class="small">'+(x.name||"Story").split("@")[0]+'</div></div>'});el("storyRow").innerHTML=h}
-function addStoryMenu(){var c=prompt("1=📷 Photo\n2=🎬 Video\n3=✍️ Text","1");if(c=="1")readFile("image/*",function(d){saveStory({img:d})});else if(c=="2")readFile("video/*",function(d){saveStory({video:d})});else if(c=="3"){var t=prompt("Write story ✍️");if(t)saveStory({text:t})}}
-function saveStory(x){db.collection("stories").add({uid:me.uid,name:me.displayName||me.email,email:me.email,text:x.text||"",img:x.img||"",video:x.video||"",likes:0,viewers:[],createdAt:Date.now()}).then(function(){alert("Story added ⭕✅")})}
-function openStory(i){storyIndex=i;var x=allStories[i];if(!x)return;var seen=JSON.parse(localStorage.getItem("seenStories")||"[]");if(!seen.includes(x.id)){seen.push(x.id);localStorage.setItem("seenStories",JSON.stringify(seen))}if(x.uid!=me.uid)db.collection("stories").doc(x.id).update({viewers:firebase.firestore.FieldValue.arrayUnion(me.displayName||me.email)}).catch(function(){});var old=el("storyViewer");if(old)old.remove();var d=document.createElement("div");d.id="storyViewer";d.style.cssText="position:fixed;inset:0;background:#000;z-index:99;padding:16px";var media=x.img?'<img src="'+x.img+'" style="width:100%;height:72vh;object-fit:cover;border-radius:24px">':x.video?'<video src="'+x.video+'" autoplay playsinline style="width:100%;height:72vh;object-fit:cover;border-radius:24px"></video>':'<div style="height:72vh;border-radius:24px;background:linear-gradient(#e879f9,#4c1d95);display:flex;align-items:center;justify-content:center;font-size:34px;padding:24px;text-align:center">'+x.text+'</div>';d.innerHTML='<div style="display:flex;justify-content:space-between"><b>'+x.name+' ✔️</b><span style="font-size:30px" onclick="closeStory()">✕</span></div><div onclick="storyTap(event)">'+media+'</div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" style="flex:1" onclick="likeStory()">❤️ '+(x.likes||0)+'</button><button class="btn" style="flex:1" onclick="replyStory()">💬 Reply</button>'+(x.uid==me.uid?'<button class="btn" style="flex:1" onclick="storyViewers()">👁️ '+(x.viewers?x.viewers.length:0)+'</button><button class="btn" style="flex:1;background:#dc2626" onclick="deleteStory()">🗑️</button>':'')+'</div>';document.body.appendChild(d);clearTimeout(storyTimer);storyTimer=setTimeout(nextStory,5000);drawStories()}
-function storyTap(e){if(e.clientX>window.innerWidth/2)nextStory();else if(storyIndex>0)openStory(storyIndex-1)}
-function nextStory(){if(storyIndex+1<allStories.length)openStory(storyIndex+1);else closeStory()}
-function closeStory(){clearTimeout(storyTimer);var d=el("storyViewer");if(d)d.remove()}
-function likeStory(){db.collection("stories").doc(allStories[storyIndex].id).update({likes:firebase.firestore.FieldValue.increment(1)});alert("Liked ❤️")}
-function replyStory(){var x=allStories[storyIndex],t=prompt("Reply 💬");if(!t)return;db.collection("chats").doc([me.uid,x.uid].sort().join("_")).collection("messages").add({text:"↩️ Story: "+t,uid:me.uid,createdAt:Date.now()}).then(function(){alert("Reply sent 💬");closeStory()})}
-function storyViewers(){var x=allStories[storyIndex];alert("👁️ Viewers:\n"+((x.viewers&&x.viewers.length)?x.viewers.join("\n"):"No viewers yet"))}
-function deleteStory(){if(confirm("Delete story?")){db.collection("stories").doc(allStories[storyIndex].id).delete();closeStory()}}
-function loadChat(){db.collection("messages").orderBy("createdAt","asc").limit(100).onSnapshot(function(s){var h="";s.docs.forEach(function(d){var m=d.data(),mine=m.uid==me.uid;h+='<div style="display:flex;justify-content:'+(mine?"flex-end":"flex-start")+';margin:8px 0"><div style="max-width:80%;padding:12px;border-radius:20px;background:'+(mine?"linear-gradient(90deg,#e879f9,#7c3aed)":"#2a145e")+'">'+(mine?"":"<b>"+m.name+"</b><br>")+m.text+'</div></div>'});el("chatBox").innerHTML=h||"Say hi 💜"})}
-function sendChat(){if(!el("chatText").value.trim())return;db.collection("messages").add({text:el("chatText").value,uid:me.uid,name:me.displayName||me.email,createdAt:Date.now()});el("chatText").value=""}
-function loadPeople(){db.collection("users").onSnapshot(function(s){var h="";s.docs.forEach(function(d){var u=d.data();if(!u.uid||u.uid==me.uid)return;var on=Date.now()-(u.lastSeen||0)<30000;h+='<div class="card"><b>'+(u.name||u.email)+' ✔️</b><br><span class="small">'+(on?"🟢 Online":"⚪ Offline")+'</span><br><br><button class="btn" onclick="addFriend(\''+u.uid+'\',\''+(u.name||u.email)+'\')">➕ Add Friend</button> <button class="btn" onclick="privateChat(\''+u.uid+'\',\''+(u.name||u.email)+'\')">💬 Message</button></div>'});el("people").innerHTML=h||"No other users yet";el("friendBox").innerHTML=h||"No people yet"});db.collection("friendRequests").onSnapshot(function(s){var h="";s.docs.forEach(function(d){var r=d.data();if(r.to==me.uid&&r.status=="pending")h+='<div class="card"><b>'+r.fromName+'</b> wants to be friends<br><br><button class="btn" onclick="acceptFriend(\''+d.id+'\')">✅ Accept</button> <button class="btn" onclick="declineFriend(\''+d.id+'\')">❌ Decline</button></div>';if(r.status=="accepted"&&(r.from==me.uid||r.to==me.uid))h+='<div class="card">👫 Friend: <b>'+(r.from==me.uid?r.toName:r.fromName)+'</b></div>'});el("reqBox").innerHTML=h||"No requests"})}
-function addFriend(uid,name){db.collection("friendRequests").doc(me.uid+"_"+uid).set({from:me.uid,to:uid,fromName:me.displayName||me.email,toName:name,status:"pending",createdAt:Date.now()}).then(function(){alert("Request sent ➕")})}
-function acceptFriend(id){db.collection("friendRequests").doc(id).update({status:"accepted"});alert("Now friends 👫")}
-function declineFriend(id){db.collection("friendRequests").doc(id).delete()}
-function privateChat(uid,name){var ref=db.collection("chats").doc([me.uid,uid].sort().join("_")).collection("messages");ref.orderBy("createdAt","asc").get().then(function(s){var old="";s.docs.forEach(function(d){var m=d.data();old+=(m.uid==me.uid?"You":name)+": "+m.text+"\n"});var t=prompt("💬 "+name+"\n\n"+old+"\nType message:");if(t)ref.add({text:t,uid:me.uid,createdAt:Date.now()}).then(function(){alert("Sent 💬✅")})})}
+function pickPost(a){if(a.indexOf("image")>-1){var i=document.createElement("input");i.type="file";i.accept="image/*";i.multiple=true;i.onchange=function(){postImgs=[];el("preview").innerHTML="";Array.from(i.files).slice(0,4).forEach(function(f){shrinkPhoto(f,function(d){postImgs.push(d);postImg=postImgs[0];el("preview").innerHTML+='<img class="postimg" src="'+d+'">'})})};i.click()}else readFile(a,function(d){postVideo=d;el("preview").innerHTML='<video class="postimg" controls src="'+d+'"></video>'})}
+function makePost(){db.collection("posts").add({text:el("postText").value,img:postImg,imgs:postImgs,video:postVideo,privacy:el("privacy").value,uid:me.uid,name:me.displayName||me.email,likes:0,comments:0,shares:0,createdAt:Date.now()}).then(function(){el("postText").value="";postImg="";postVideo="";postImgs=[];el("preview").innerHTML="";alert("Posted ✅")})}
+function postCard(p,id){var h='<div class="card"><b>'+(p.name||"User")+' ✔️</b><p>'+(p.text||"")+'</p>';if(p.imgs&&p.imgs.length)p.imgs.forEach(function(x){h+='<img class="postimg" src="'+x+'">'});else if(p.img)h+='<img class="postimg" src="'+p.img+'">';if(p.video)h+='<video class="postimg" controls src="'+p.video+'"></video>';h+='<p style="display:flex;justify-content:space-between"><span onclick="likePost(\''+id+'\')">❤️ '+(p.likes||0)+'</span><span onclick="viewComments(\''+id+'\')">💬 '+(p.comments||0)+'</span><span onclick="sharePost(\''+id+'\')">↗️ '+(p.shares||0)+'</span></p>';if(p.uid==me.uid)h+='<span onclick="deletePost(\''+id+'\')">🗑️ Delete</span>';return h+'</div>'}
+function loadPosts(){db.collection("posts").orderBy("createdAt","desc").onSnapshot(function(s){var f="",r="",m="";s.docs.forEach(function(d){var p=d.data();f+=postCard(p,d.id);if(p.video)r+=postCard(p,d.id);if(p.uid==me.uid)m+=postCard(p,d.id)});el("feed").innerHTML=f||"No posts";el("reelFeed").innerHTML=r||"No reels";el("myPosts").innerHTML=m||"No posts"})}
+function likePost(id){db.collection("posts").doc(id).update({likes:firebase.firestore.FieldValue.increment(1)})}
+function sharePost(id){db.collection("posts").doc(id).update({shares:firebase.firestore.FieldValue.increment(1)});prompt("Copy link","https://fatohdaniel41-tech.github.io/Orbit-X/")}
+function deletePost(id){if(confirm("Delete?"))db.collection("posts").doc(id).delete()}
+function viewComments(id){var ref=db.collection("posts").doc(id).collection("comments");ref.get().then(function(s){var old="";s.docs.forEach(function(d){old+=d.data().name+": "+d.data().text+"\n"});var t=prompt(old+"\nComment 💬");if(t){ref.add({text:t,name:me.displayName||me.email,createdAt:Date.now()});db.collection("posts").doc(id).update({comments:firebase.firestore.FieldValue.increment(1)})}})}
+function pickReel(){readFile("video/*",function(d){db.collection("posts").add({text:el("reelText").value,video:d,uid:me.uid,name:me.displayName||me.email,likes:0,comments:0,shares:0,createdAt:Date.now()}).then(function(){alert("Reel posted 🎬")})})}
+</script>
+  <script>
 function pickSell(){readFile("image/*",function(d){marketImg=d;el("sellPreview").innerHTML='<img class="postimg" src="'+d+'">'})}
-function sellItem(){if(!el("itemName").value||!el("itemPrice").value){alert("Name and price");return}db.collection("market").add({name:el("itemName").value,price:Number(el("itemPrice").value),img:marketImg,location:el("itemLoc").value||"Kumasi",category:el("itemCat").value||"Fashion",seller:me.displayName||me.email,uid:me.uid,createdAt:Date.now()}).then(function(){alert("Item posted 🛍️✅");marketImg="";el("sellPreview").innerHTML=""})}
+function sellItem(){db.collection("market").add({name:el("itemName").value,price:Number(el("itemPrice").value),img:marketImg,location:el("itemLoc").value||"Kumasi",category:el("itemCat").value||"Fashion",seller:me.displayName||me.email,uid:me.uid,createdAt:Date.now()}).then(function(){alert("Item posted 🛍️")})}
 function loadMarket(){db.collection("market").orderBy("createdAt","desc").onSnapshot(function(s){marketItems=[];s.docs.forEach(function(d){var x=d.data();x.id=d.id;marketItems.push(x)});drawMarket()})}
-function drawMarket(){if(!me)return;var q=(el("marketSearch").value||"").toLowerCase(),favs=JSON.parse(localStorage.getItem("favItems")||"[]"),h="";marketItems.forEach(function(x){if((x.name+" "+x.category+" "+x.location).toLowerCase().indexOf(q)<0)return;h+='<div class="card">';if(x.img)h+='<img class="postimg" src="'+x.img+'">';h+='<h3>'+x.name+'</h3><b style="color:#e879f9;font-size:22px">GH₵ '+x.price+'</b><p class="small">🏷️ '+x.category+'<br>📍 '+x.location+'<br>👤 '+x.seller+'</p><button class="btn" onclick="favItem(\''+x.id+'\')">'+(favs.includes(x.id)?"❤️ Saved":"🤍 Favorite")+'</button> ';h+=x.uid==me.uid?'<button class="btn" style="background:#dc2626" onclick="deleteItem(\''+x.id+'\')">🗑️ Delete</button>':'<button class="btn" onclick="privateChat(\''+x.uid+'\',\''+x.seller+'\')">💬 Chat Seller</button>';h+='</div>'});el("marketBox").innerHTML=h||"No items yet 🛍️"}
-function favItem(id){var f=JSON.parse(localStorage.getItem("favItems")||"[]");f=f.includes(id)?f.filter(function(x){return x!=id}):f.concat(id);localStorage.setItem("favItems",JSON.stringify(f));drawMarket()}
-function deleteItem(id){if(confirm("Delete item?"))db.collection("market").doc(id).delete()}
-function pickProfile(){readFile("image/*",function(d){el("profilePic").src=d;userPhotos[me.uid]=d;db.collection("users").doc(me.uid).set({photo:d},{merge:true});alert("Profile saved ✅")})}
-function pickCover(){readFile("image/*",function(d){el("coverPic").src=d;db.collection("users").doc(me.uid).set({cover:d},{merge:true});alert("Cover saved ✅")})}
-function loadProfile(){if(!me)return;db.collection("users").doc(me.uid).get().then(function(d){var u=d.data()||{};el("profileName").textContent=u.name||me.displayName||"You";el("profileUser").textContent="@"+(u.username||"orbitx").replace("@","");el("profileBio").textContent=u.bio||"Connect beyond limits 💜";el("profileLoc").textContent="📍 "+(u.location||"Kumasi");if(u.photo)el("profilePic").src=u.photo;if(u.cover)el("coverPic").src=u.cover})}
-function loadSettings(){db.collection("users").doc(me.uid).get().then(function(d){var u=d.data()||{};el("setName").value=u.name||me.displayName||"";el("setUser").value=u.username||"";el("setBio").value=u.bio||"";el("setLoc").value=u.location||""});drawBlocked();applySettings()}
-function saveSettingsProfile(){var data={name:el("setName").value,username:el("setUser").value,bio:el("setBio").value,location:el("setLoc").value,email:me.email,uid:me.uid,lastSeen:Date.now()};db.collection("users").doc(me.uid).set(data,{merge:true}).then(function(){if(data.name)me.updateProfile({displayName:data.name});loadProfile();alert("Profile saved 💜")})}
+function drawMarket(){if(!me)return;var q=(el("marketSearch").value||"").toLowerCase(),h="";marketItems.forEach(function(x){if((x.name+" "+x.category).toLowerCase().indexOf(q)<0)return;h+='<div class="card">';if(x.img)h+='<img class="postimg" src="'+x.img+'">';h+='<h3>'+x.name+'</h3><b>GH₵ '+x.price+'</b><p class="small">📍 '+x.location+'<br>👤 '+x.seller+'</p>';h+=x.uid==me.uid?'<button class="btn" onclick="deleteItem(\''+x.id+'\')">🗑️ Delete</button>':'<button class="btn" onclick="privateChat(\''+x.uid+'\',\''+x.seller+'\')">💬 Chat Seller</button>';h+='</div>'});el("marketBox").innerHTML=h||"No items 🛍️"}
+function deleteItem(id){db.collection("market").doc(id).delete()}
+function pickProfile(){readFile("image/*",function(d){el("profilePic").src=d;db.collection("users").doc(me.uid).set({photo:d},{merge:true})})}
+function pickCover(){readFile("image/*",function(d){el("coverPic").src=d;db.collection("users").doc(me.uid).set({cover:d},{merge:true})})}
+function loadProfile(){db.collection("users").doc(me.uid).get().then(function(d){var u=d.data()||{};el("profileName").textContent=u.name||me.displayName||"You";el("profileUser").textContent="@"+(u.username||"orbitx");el("profileBio").textContent=u.bio||"Connect beyond limits 💜";el("profileLoc").textContent="📍 "+(u.location||"Kumasi");if(u.photo)el("profilePic").src=u.photo;if(u.cover)el("coverPic").src=u.cover})}
+function loadSettings(){db.collection("users").doc(me.uid).get().then(function(d){var u=d.data()||{};el("setName").value=u.name||"";el("setUser").value=u.username||"";el("setBio").value=u.bio||"";el("setLoc").value=u.location||""});drawBlocked()}
+function saveSettingsProfile(){db.collection("users").doc(me.uid).set({name:el("setName").value,username:el("setUser").value,bio:el("setBio").value,location:el("setLoc").value,email:me.email,uid:me.uid},{merge:true}).then(function(){loadProfile();alert("Saved 💜")})}
 function reauth(p){return me.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(me.email,p))}
-function changeEmail(){reauth(el("setPass1").value).then(function(){return me.updateEmail(el("setEmailNew").value.trim())}).then(function(){alert("Email changed 📧✅")}).catch(function(e){alert(e.message)})}
-function changePassword(){reauth(el("setOldPass").value).then(function(){return me.updatePassword(el("setNewPass").value)}).then(function(){alert("Password changed 🔐✅")}).catch(function(e){alert(e.message)})}
-function toggleSetting(k){localStorage.setItem(k,localStorage.getItem(k)=="1"?"0":"1");applySettings()}
-function applySettings(){if(el("notifBtn"))el("notifBtn").textContent="🔔 Notifications: "+(localStorage.getItem("notif")=="0"?"OFF":"ON ✅");if(el("privacyBtn"))el("privacyBtn").textContent="🔒 Account: "+(localStorage.getItem("privacy")=="1"?"Private":"Public 🌍");document.body.style.fontSize=(localStorage.getItem("textSize")||"16")+"px";document.body.style.background=localStorage.getItem("theme")=="dark"?"#000":"#160a33"}
-function toggleTheme(){localStorage.setItem("theme",localStorage.getItem("theme")=="dark"?"purple":"dark");applySettings()}
-function changeTextSize(){var s=prompt("Text size 14,16,18,20","16");if(s){localStorage.setItem("textSize",s);applySettings()}}
-function blockFromSettings(){var v=el("blockInput").value.trim();if(!v)return;var b=JSON.parse(localStorage.getItem("blocked")||"[]");if(!b.includes(v))b.push(v);localStorage.setItem("blocked",JSON.stringify(b));el("blockInput").value="";drawBlocked()}
-function drawBlocked(){if(!el("blockedBox"))return;var b=JSON.parse(localStorage.getItem("blocked")||"[]");el("blockedBox").innerHTML=b.length?b.map(function(x,i){return '<p>🚫 '+x+' <button class="btn" onclick="unblockUser('+i+')">Unblock</button></p>'}).join(""):'<p class="small">No blocked users</p>'}
-function unblockUser(i){var b=JSON.parse(localStorage.getItem("blocked")||"[]");b.splice(i,1);localStorage.setItem("blocked",JSON.stringify(b));drawBlocked()}
-function deleteMyAccount(){if(!confirm("Delete account forever?"))return;reauth(el("delPassInput").value).then(function(){return me.delete()}).then(function(){alert("Deleted")}).catch(function(e){alert(e.message)})}
+function changeEmail(){reauth(el("setPass1").value).then(function(){return me.updateEmail(el("setEmailNew").value)}).then(function(){alert("Email changed ✅")}).catch(function(e){alert(e.message)})}
+function changePassword(){reauth(el("setOldPass").value).then(function(){return me.updatePassword(el("setNewPass").value)}).then(function(){alert("Password changed ✅")}).catch(function(e){alert(e.message)})}
+function toggleSetting(k){alert(k+" toggled ✅")}
+function toggleTheme(){document.body.style.background=document.body.style.background=="black"?"#160a33":"black"}
+function blockFromSettings(){var b=JSON.parse(localStorage.getItem("blocked")||"[]");b.push(el("blockInput").value);localStorage.setItem("blocked",JSON.stringify(b));drawBlocked()}
+function drawBlocked(){el("blockedBox").innerHTML=(JSON.parse(localStorage.getItem("blocked")||"[]").join("<br>"))||"No blocked users"}
+function deleteMyAccount(){if(confirm("Delete forever?"))reauth(el("delPassInput").value).then(function(){return me.delete()}).catch(function(e){alert(e.message)})}
 </script>
 </body></html>
+
 
