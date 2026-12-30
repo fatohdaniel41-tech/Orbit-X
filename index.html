@@ -4,183 +4,71 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Orbit X</title>
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
 
   <style>
     * { box-sizing: border-box; }
+    body { margin:0; font-family:Arial,sans-serif; background:#050816; color:white; padding-bottom:85px; }
+    body.light { background:#f3e8ff; color:#111; }
+    body.light .card { background:white; }
+    body.light input, body.light textarea { background:white; color:#111; }
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #050816;
-      color: white;
-      padding-bottom: 85px;
+    /* SPLASH SCREEN */
+    #splash {
+      position:fixed; inset:0; background:#050816; z-index:100;
+      display:flex; align-items:center; justify-content:center;
     }
-
-    body.light { background: #f3e8ff; color: #111; }
-    body.light .card { background: white; }
-    body.light input, body.light textarea { background: white; color: #111; }
+    #splash img { width:100%; height:100%; object-fit:cover; }
 
     header {
-      position: sticky;
-      top: 0;
-      background: #0b1026;
-      padding: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 10;
+      position:sticky; top:0; background:#0b1026; padding:14px;
+      display:flex; justify-content:space-between; align-items:center; z-index:10;
     }
+    .logo { font-size:25px; font-weight:bold; color:#8b5cf6; }
+    .iconBtn { background:#1e293b; color:white; border:0; border-radius:50%; width:44px; height:44px; font-size:21px; }
+    .page { display:none; padding:15px; max-width:650px; margin:auto; }
+    .page.active { display:block; }
+    .card { background:#111827; border:1px solid #26324d; border-radius:18px; padding:16px; margin:14px 0; }
+    input, textarea { width:100%; padding:14px; margin:7px 0; border-radius:12px; border:1px solid #334155; background:#0f172a; color:white; font-size:16px; }
+    .btn { width:100%; padding:14px; border:0; border-radius:12px; background:#7c3aed; color:white; font-size:16px; font-weight:bold; margin:7px 0; text-align:left; }
+    .btn2 { background:#1e293b; }
+    .red { background:#dc2626; }
+    .center { text-align:center; }
 
-    .logo { font-size: 25px; font-weight: bold; color: #8b5cf6; }
+    #stories { display:flex; gap:12px; overflow-x:auto; }
+    .storyCard { min-width:105px; height:165px; background:linear-gradient(#312e81,#7c3aed); border-radius:18px; padding:10px; position:relative; overflow:hidden; text-align:center; }
+    .storyCard img.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .mini { width:42px; height:42px; background:#111827; border:3px solid #8b5cf6; border-radius:50%; margin:auto; overflow:hidden; display:flex; align-items:center; justify-content:center; position:relative; z-index:2; }
+    .mini img, .avatar img { width:100%; height:100%; object-fit:cover; }
+    .postHead { display:flex; gap:10px; align-items:center; }
+    .avatar { width:48px; height:48px; border-radius:50%; background:#312e81; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .postImg { width:100%; border-radius:14px; margin-top:10px; }
+    .postBtns { display:flex; gap:7px; }
+    .postBtns button { flex:1; padding:11px; border:0; border-radius:10px; background:#1e293b; color:white; }
 
-    .iconBtn {
-      background: #1e293b;
-      color: white;
-      border: 0;
-      border-radius: 50%;
-      width: 44px;
-      height: 44px;
-      font-size: 21px;
-    }
+    nav { position:fixed; bottom:0; left:0; right:0; background:#0b1026; display:flex; border-top:1px solid #26324d; }
+    nav button { flex:1; background:none; border:0; color:white; padding:9px 2px; font-size:12px; }
 
-    .page { display: none; padding: 15px; max-width: 650px; margin: auto; }
-    .page.active { display: block; }
+    #toast { display:none; position:fixed; top:75px; left:15px; right:15px; background:#7c3aed; padding:14px; border-radius:14px; z-index:30; text-align:center; font-weight:bold; }
 
-    .card {
-      background: #111827;
-      border: 1px solid #26324d;
-      border-radius: 18px;
-      padding: 16px;
-      margin: 14px 0;
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 14px;
-      margin: 7px 0;
-      border-radius: 12px;
-      border: 1px solid #334155;
-      background: #0f172a;
-      color: white;
-      font-size: 16px;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 14px;
-      border: 0;
-      border-radius: 12px;
-      background: #7c3aed;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      margin: 7px 0;
-      text-align: left;
-    }
-
-    .btn2 { background: #1e293b; }
-    .red { background: #dc2626; }
-    .center { text-align: center; }
-
-    #stories { display: flex; gap: 12px; overflow-x: auto; }
-
-    .storyCard {
-      min-width: 105px;
-      height: 165px;
-      background: linear-gradient(#312e81, #7c3aed);
-      border-radius: 18px;
-      padding: 10px;
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-    }
-
-    .storyCard img.bg {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%; object-fit: cover;
-    }
-
-    .mini {
-      width: 42px; height: 42px;
-      background: #111827;
-      border: 3px solid #8b5cf6;
-      border-radius: 50%;
-      margin: auto;
-      overflow: hidden;
-      display: flex; align-items: center; justify-content: center;
-      position: relative; z-index: 2;
-    }
-
-    .mini img, .avatar img { width: 100%; height: 100%; object-fit: cover; }
-
-    .postHead { display: flex; gap: 10px; align-items: center; }
-
-    .avatar {
-      width: 48px; height: 48px;
-      border-radius: 50%;
-      background: #312e81;
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden;
-    }
-
-    .postImg { width: 100%; border-radius: 14px; margin-top: 10px; }
-    .postBtns { display: flex; gap: 7px; }
-
-    .postBtns button {
-      flex: 1; padding: 11px; border: 0;
-      border-radius: 10px; background: #1e293b; color: white;
-    }
-
-    nav {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: #0b1026;
-      display: flex;
-      border-top: 1px solid #26324d;
-    }
-
-    nav button {
-      flex: 1; background: none; border: 0;
-      color: white; padding: 9px 2px; font-size: 12px;
-    }
-
-    #toast {
-      display: none;
-      position: fixed; top: 75px; left: 15px; right: 15px;
-      background: #7c3aed; padding: 14px;
-      border-radius: 14px; z-index: 30;
-      text-align: center; font-weight: bold;
-    }
-
+    /* LOGIN - hidden first, only shows if not logged in */
     #authGate {
-      position: fixed; inset: 0;
-      background: #050816; z-index: 50;
-      display: flex; align-items: center; justify-content: center;
-      padding: 18px;
+      position:fixed; inset:0; background:#050816; z-index:50;
+      display:none; align-items:center; justify-content:center; padding:18px;
     }
-
-    .gateBox {
-      width: 100%; max-width: 430px;
-      background: #111827; border-radius: 22px;
-      padding: 24px; text-align: center;
-    }
-
-    #gateStatus { color: #c4b5fd; min-height: 24px; }
-
-    .msg {
-      background: #1e293b; padding: 12px;
-      border-radius: 15px; margin: 9px 0; max-width: 85%;
-    }
-
-    .msg.me { background: #7c3aed; margin-left: auto; }
-
-    #profilePic {
-      display: none; width: 110px; height: 110px;
-      border-radius: 50%; object-fit: cover; margin: auto;
-    }
+    .gateBox { width:100%; max-width:430px; background:#111827; border-radius:22px; padding:24px; text-align:center; }
+    #gateStatus { color:#c4b5fd; min-height:24px; }
+    .msg { background:#1e293b; padding:12px; border-radius:15px; margin:9px 0; max-width:85%; }
+    .msg.me { background:#7c3aed; margin-left:auto; }
+    #profilePic { display:none; width:110px; height:110px; border-radius:50%; object-fit:cover; margin:auto; }
   </style>
 </head>
 
 <body>
+
+  <!-- SPLASH / SCREEN ONE -->
+  <div id="splash"><img src="icon.png"></div>
 
   <!-- HEADER -->
   <header>
@@ -198,6 +86,7 @@
   <!-- LOGIN -->
   <div id="authGate">
     <div class="gateBox">
+      <img src="icon.png" style="width:120px;height:120px;border-radius:24px;object-fit:cover">
       <h1>🪐 Orbit X</h1>
       <p>Sign in to enter your orbit</p>
       <input id="gateEmail" type="email" placeholder="Email">
@@ -211,7 +100,6 @@
   <!-- HOME -->
   <main id="home" class="page active">
     <div id="stories"></div>
-
     <div class="card">
       <h3>Create Post</h3>
       <textarea id="postText" placeholder="What's happening in your orbit?"></textarea>
@@ -219,7 +107,6 @@
       <img id="postPreview" class="postImg" style="display:none">
       <button class="btn center" onclick="createPost()">Post 🚀</button>
     </div>
-
     <div id="feed"></div>
   </main>
 
@@ -317,340 +204,73 @@
     const auth = firebase.auth();
     const db = firebase.firestore();
 
-    let currentUser = null;
-    let myName = "Commander";
-    let myPhoto = "";
-    let postImgData = "";
-    let itemImgData = "";
-    let allUsers = [];
+    /* STAY LOGGED IN */
+    auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 
-    function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
-    }
+    /* HIDE SPLASH AFTER 2.5 SECONDS */
+    setTimeout(() => {
+      document.getElementById("splash").style.display = "none";
+    }, 2500);
 
-    function toast(t) {
-      let x = document.getElementById("toast");
-      x.textContent = t;
-      x.style.display = "block";
-      setTimeout(() => x.style.display = "none", 3000);
-    }
+    let currentUser = null, myName = "Commander", myPhoto = "";
+    let postImgData = "", itemImgData = "", allUsers = [];
 
-    function showPage(id) {
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-      scrollTo(0, 0);
-    }
+    function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+    function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",3000)}
+    function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");scrollTo(0,0)}
+    function compress(file,w,cb){let img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{let s=Math.min(1,w/img.width),c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.72))};img.src=u}
 
-    function compress(file, w, cb) {
-      let img = new Image();
-      let u = URL.createObjectURL(file);
-      img.onload = () => {
-        let s = Math.min(1, w / img.width);
-        let c = document.createElement("canvas");
-        c.width = img.width * s;
-        c.height = img.height * s;
-        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-        cb(c.toDataURL("image/jpeg", .72));
-      };
-      img.src = u;
-    }
-
-    async function changePassword() {
-      let p = prompt("New password, at least 6 characters");
-      if (!p) return;
-      try {
-        await currentUser.updatePassword(p);
-        toast("Password changed ✅");
-      } catch (e) {
-        alert("Sign out, sign in again, then change. " + e.message);
-      }
-    }
-
-    async function deleteAccount() {
-      if (!confirm("Delete account forever?")) return;
-      try {
-        await db.collection("users").doc(currentUser.uid).delete();
-        await currentUser.delete();
-      } catch (e) {
-        alert("Sign out, sign in again, then delete. " + e.message);
-      }
-    }
+    async function changePassword(){let p=prompt("New password, at least 6 characters");if(!p)return;try{await currentUser.updatePassword(p);toast("Password changed ✅")}catch(e){alert("Sign out, sign in again, then change. "+e.message)}}
+    async function deleteAccount(){if(!confirm("Delete account forever?"))return;try{await db.collection("users").doc(currentUser.uid).delete();await currentUser.delete()}catch(e){alert("Sign out, sign in again, then delete. "+e.message)}}
 
     auth.onAuthStateChanged(async user => {
       currentUser = user;
-
       if (!user) {
         authGate.style.display = "flex";
         gateStatus.textContent = "Please sign in";
         return;
       }
-
       authGate.style.display = "none";
-
       let ref = db.collection("users").doc(user.uid);
       let snap = await ref.get();
-
       if (!snap.exists) {
-        await ref.set({
-          name: user.email.split("@")[0],
-          email: user.email,
-          bio: "Exploring Orbit X 🪐",
-          photo: "",
-          createdAt: Date.now()
-        });
+        await ref.set({name:user.email.split("@")[0],email:user.email,bio:"Exploring Orbit X 🪐",photo:"",createdAt:Date.now()});
         snap = await ref.get();
       }
-
       let d = snap.data();
-      myName = d.name || "Commander";
-      myPhoto = d.photo || "";
-
+      myName = d.name || "Commander"; myPhoto = d.photo || "";
       displayName.textContent = myName;
       displayBio.textContent = d.bio || "";
-      name.value = myName;
-      bio.value = d.bio || "";
-
-      if (myPhoto) {
-        profilePic.src = myPhoto;
-        profilePic.style.display = "block";
-      }
-
-      loadStories();
-      loadFeed();
-      loadFriends();
-      loadMarket();
-      loadChat();
+      name.value = myName; bio.value = d.bio || "";
+      if (myPhoto) { profilePic.src = myPhoto; profilePic.style.display = "block"; }
+      loadStories(); loadFeed(); loadFriends(); loadMarket(); loadChat();
     });
 
-    gateSignIn.onclick = async () => {
-      try {
-        gateStatus.textContent = "Signing in...";
-        await auth.signInWithEmailAndPassword(gateEmail.value.trim(), gatePassword.value);
-      } catch (e) {
-        gateStatus.textContent = e.message;
-      }
-    };
+    gateSignIn.onclick = async () => { try{gateStatus.textContent="Signing in...";await auth.signInWithEmailAndPassword(gateEmail.value.trim(),gatePassword.value)}catch(e){gateStatus.textContent=e.message} };
+    gateSignUp.onclick = async () => { try{gateStatus.textContent="Creating account...";await auth.createUserWithEmailAndPassword(gateEmail.value.trim(),gatePassword.value)}catch(e){gateStatus.textContent=e.message} };
 
-    gateSignUp.onclick = async () => {
-      try {
-        gateStatus.textContent = "Creating account...";
-        await auth.createUserWithEmailAndPassword(gateEmail.value.trim(), gatePassword.value);
-      } catch (e) {
-        gateStatus.textContent = e.message;
-      }
-    };
+    function saveProfile(){myName=name.value.trim()||myName;displayName.textContent=myName;displayBio.textContent=bio.value;db.collection("users").doc(currentUser.uid).set({name:myName,bio:bio.value,photo:myPhoto},{merge:true});toast("Profile saved ✅")}
+    function showPic(e){let f=e.target.files[0];if(f)compress(f,400,d=>{myPhoto=d;profilePic.src=d;profilePic.style.display="block";saveProfile()})}
+    function previewPost(e){let f=e.target.files[0];if(f)compress(f,900,d=>{postImgData=d;postPreview.src=d;postPreview.style.display="block"})}
+    function previewItem(e){let f=e.target.files[0];if(f)compress(f,900,d=>itemImgData=d)}
 
-    function saveProfile() {
-      myName = name.value.trim() || myName;
-      displayName.textContent = myName;
-      displayBio.textContent = bio.value;
-      db.collection("users").doc(currentUser.uid).set(
-        { name: myName, bio: bio.value, photo: myPhoto },
-        { merge: true }
-      );
-      toast("Profile saved ✅");
-    }
+    async function createPost(){let t=postText.value.trim();if(!t&&!postImgData)return toast("Write something");await db.collection("posts").add({text:t,image:postImgData,name:myName,photo:myPhoto,uid:currentUser.uid,likes:0,likedBy:[],createdAt:Date.now()});postText.value="";postImgData="";postPreview.style.display="none";toast("Posted 🚀")}
+    function loadFeed(){db.collection("posts").orderBy("createdAt","desc").onSnapshot(s=>{let h="";s.forEach(doc=>{let p=doc.data();h+=`<div class="card"><div class="postHead"><div class="avatar">${p.photo?`<img src="${p.photo}">`:"👨‍🚀"}</div><b>${esc(p.name)}</b></div><p>${esc(p.text)}</p>${p.image?`<img class="postImg" src="${p.image}">`:""}<div class="postBtns"><button onclick="likePost('${doc.id}')">❤️ ${p.likes||0}</button><button onclick="commentPost('${doc.id}')">💬 Comment</button></div><div id="c-${doc.id}"></div></div>`;loadComments(doc.id)});feed.innerHTML=h||"<p>No posts yet</p>"})}
+    async function likePost(id){let r=db.collection("posts").doc(id),p=(await r.get()).data(),l=p.likedBy||[];l=l.includes(currentUser.uid)?l.filter(x=>x!==currentUser.uid):[...l,currentUser.uid];await r.update({likedBy:l,likes:l.length})}
+    function loadComments(id){db.collection("posts").doc(id).collection("comments").orderBy("createdAt").onSnapshot(s=>{let el=document.getElementById("c-"+id);if(el){let h="";s.forEach(d=>h+=`<p><b>${esc(d.data().name)}:</b> ${esc(d.data().text)}</p>`);el.innerHTML=h}})}
+    async function commentPost(id){let t=prompt("Write comment");if(t)await db.collection("posts").doc(id).collection("comments").add({text:t,name:myName,uid:currentUser.uid,createdAt:Date.now()})}
 
-    function showPic(e) {
-      let f = e.target.files[0];
-      if (f) compress(f, 400, d => {
-        myPhoto = d;
-        profilePic.src = d;
-        profilePic.style.display = "block";
-        saveProfile();
-      });
-    }
+    function loadStories(){db.collection("stories").orderBy("createdAt","desc").onSnapshot(s=>{let h=`<div class="storyCard" onclick="storyFile.click()"><div class="mini">${myPhoto?`<img src="${myPhoto}">`:"👨‍🚀"}</div><div style="font-size:48px">➕</div><b>Your Story</b></div>`;s.forEach(doc=>{let x=doc.data();if(Date.now()-x.createdAt<86400000)h+=`<div class="storyCard">${x.image?`<img class="bg" src="${x.image}">`:""}<div class="mini">${x.photo?`<img src="${x.photo}">`:"👨‍🚀"}</div><b style="position:relative;z-index:2">${esc(x.name)}</b></div>`});stories.innerHTML=h})}
+    function uploadStory(e){let f=e.target.files[0];if(f)compress(f,800,async d=>{await db.collection("stories").add({image:d,name:myName,photo:myPhoto,uid:currentUser.uid,createdAt:Date.now()});toast("Story posted ✅")})}
 
-    function previewPost(e) {
-      let f = e.target.files[0];
-      if (f) compress(f, 900, d => {
-        postImgData = d;
-        postPreview.src = d;
-        postPreview.style.display = "block";
-      });
-    }
+    function loadFriends(){db.collection("users").onSnapshot(s=>{allUsers=[];let h="";s.forEach(doc=>{let u=doc.data();allUsers.push(u);if(doc.id!==currentUser.uid)h+=`<div class="postHead" style="margin:12px 0"><div class="avatar">${u.photo?`<img src="${u.photo}">`:"👨‍🚀"}</div><div><b>${esc(u.name)}</b><br><small>${esc(u.bio||"")}</small></div></div>`});friendsList.innerHTML=h||"No friends yet"})}
+    function searchNova(){let q=searchInput.value.toLowerCase();searchResults.innerHTML=allUsers.filter(u=>(u.name||"").toLowerCase().includes(q)).map(u=>`<p>👨‍🚀 <b>${esc(u.name)}</b></p>`).join("")||"No result"}
 
-    function previewItem(e) {
-      let f = e.target.files[0];
-      if (f) compress(f, 900, d => itemImgData = d);
-    }
+    async function addItem(){if(!itemName.value||!itemPrice.value)return toast("Write name and price");await db.collection("market").add({name:itemName.value,price:itemPrice.value,image:itemImgData,seller:myName,uid:currentUser.uid,createdAt:Date.now()});toast("Added 🛍️")}
+    function loadMarket(){db.collection("market").orderBy("createdAt","desc").onSnapshot(s=>{let h="";s.forEach(doc=>{let i=doc.data();h+=`<div class="card">${i.image?`<img class="postImg" src="${i.image}">`:"🛍️"}<h3>${esc(i.name)}</h3><b>${esc(i.price)}</b><p>Seller: ${esc(i.seller)}</p></div>`});marketList.innerHTML=h||"No items yet"})}
 
-    async function createPost() {
-      let t = postText.value.trim();
-      if (!t && !postImgData) return toast("Write something");
-
-      await db.collection("posts").add({
-        text: t, image: postImgData, name: myName, photo: myPhoto,
-        uid: currentUser.uid, likes: 0, likedBy: [], createdAt: Date.now()
-      });
-
-      postText.value = "";
-      postImgData = "";
-      postPreview.style.display = "none";
-      toast("Posted 🚀");
-    }
-
-    function loadFeed() {
-      db.collection("posts").orderBy("createdAt", "desc").onSnapshot(s => {
-        let h = "";
-        s.forEach(doc => {
-          let p = doc.data();
-          h += `<div class="card">
-            <div class="postHead">
-              <div class="avatar">${p.photo ? `<img src="${p.photo}">` : "👨‍🚀"}</div>
-              <b>${esc(p.name)}</b>
-            </div>
-            <p>${esc(p.text)}</p>
-            ${p.image ? `<img class="postImg" src="${p.image}">` : ""}
-            <div class="postBtns">
-              <button onclick="likePost('${doc.id}')">❤️ ${p.likes || 0}</button>
-              <button onclick="commentPost('${doc.id}')">💬 Comment</button>
-            </div>
-            <div id="c-${doc.id}"></div>
-          </div>`;
-          loadComments(doc.id);
-        });
-        feed.innerHTML = h || "<p>No posts yet</p>";
-      });
-    }
-
-    async function likePost(id) {
-      let r = db.collection("posts").doc(id);
-      let p = (await r.get()).data();
-      let l = p.likedBy || [];
-      l = l.includes(currentUser.uid)
-        ? l.filter(x => x !== currentUser.uid)
-        : [...l, currentUser.uid];
-      await r.update({ likedBy: l, likes: l.length });
-    }
-
-    function loadComments(id) {
-      db.collection("posts").doc(id).collection("comments")
-        .orderBy("createdAt").onSnapshot(s => {
-          let el = document.getElementById("c-" + id);
-          if (!el) return;
-          let h = "";
-          s.forEach(d => h += `<p><b>${esc(d.data().name)}:</b> ${esc(d.data().text)}</p>`);
-          el.innerHTML = h;
-        });
-    }
-
-    async function commentPost(id) {
-      let t = prompt("Write comment");
-      if (t) await db.collection("posts").doc(id).collection("comments").add({
-        text: t, name: myName, uid: currentUser.uid, createdAt: Date.now()
-      });
-    }
-
-    function loadStories() {
-      db.collection("stories").orderBy("createdAt", "desc").onSnapshot(s => {
-        let h = `<div class="storyCard" onclick="storyFile.click()">
-          <div class="mini">${myPhoto ? `<img src="${myPhoto}">` : "👨‍🚀"}</div>
-          <div style="font-size:48px">➕</div>
-          <b>Your Story</b>
-        </div>`;
-
-        s.forEach(doc => {
-          let x = doc.data();
-          if (Date.now() - x.createdAt < 86400000) {
-            h += `<div class="storyCard">
-              ${x.image ? `<img class="bg" src="${x.image}">` : ""}
-              <div class="mini">${x.photo ? `<img src="${x.photo}">` : "👨‍🚀"}</div>
-              <b style="position:relative;z-index:2">${esc(x.name)}</b>
-            </div>`;
-          }
-        });
-
-        stories.innerHTML = h;
-      });
-    }
-
-    function uploadStory(e) {
-      let f = e.target.files[0];
-      if (f) compress(f, 800, async d => {
-        await db.collection("stories").add({
-          image: d, name: myName, photo: myPhoto,
-          uid: currentUser.uid, createdAt: Date.now()
-        });
-        toast("Story posted ✅");
-      });
-    }
-
-    function loadFriends() {
-      db.collection("users").onSnapshot(s => {
-        allUsers = [];
-        let h = "";
-        s.forEach(doc => {
-          let u = doc.data();
-          allUsers.push(u);
-          if (doc.id !== currentUser.uid) {
-            h += `<div class="postHead" style="margin:12px 0">
-              <div class="avatar">${u.photo ? `<img src="${u.photo}">` : "👨‍🚀"}</div>
-              <div><b>${esc(u.name)}</b><br><small>${esc(u.bio || "")}</small></div>
-            </div>`;
-          }
-        });
-        friendsList.innerHTML = h || "No friends yet";
-      });
-    }
-
-    function searchNova() {
-      let q = searchInput.value.toLowerCase();
-      searchResults.innerHTML = allUsers
-        .filter(u => (u.name || "").toLowerCase().includes(q))
-        .map(u => `<p>👨‍🚀 <b>${esc(u.name)}</b></p>`)
-        .join("") || "No result";
-    }
-
-    async function addItem() {
-      if (!itemName.value || !itemPrice.value) return toast("Write name and price");
-      await db.collection("market").add({
-        name: itemName.value, price: itemPrice.value, image: itemImgData,
-        seller: myName, uid: currentUser.uid, createdAt: Date.now()
-      });
-      toast("Added 🛍️");
-    }
-
-    function loadMarket() {
-      db.collection("market").orderBy("createdAt", "desc").onSnapshot(s => {
-        let h = "";
-        s.forEach(doc => {
-          let i = doc.data();
-          h += `<div class="card">
-            ${i.image ? `<img class="postImg" src="${i.image}">` : "🛍️"}
-            <h3>${esc(i.name)}</h3>
-            <b>${esc(i.price)}</b>
-            <p>Seller: ${esc(i.seller)}</p>
-          </div>`;
-        });
-        marketList.innerHTML = h || "No items yet";
-      });
-    }
-
-    function loadChat() {
-      db.collection("chat").orderBy("createdAt").limitToLast(50).onSnapshot(s => {
-        let h = "";
-        s.forEach(doc => {
-          let m = doc.data();
-          h += `<div class="msg ${m.uid === currentUser.uid ? "me" : ""}">
-            <b>${esc(m.name)}:</b> ${esc(m.text)}
-          </div>`;
-        });
-        msgs.innerHTML = h || "No messages yet";
-      });
-    }
-
-    async function sendMsg() {
-      let t = chatInput.value.trim();
-      if (!t) return;
-      chatInput.value = "";
-      await db.collection("chat").add({
-        text: t, name: myName, uid: currentUser.uid, createdAt: Date.now()
-      });
-    }
+    function loadChat(){db.collection("chat").orderBy("createdAt").limitToLast(50).onSnapshot(s=>{let h="";s.forEach(doc=>{let m=doc.data();h+=`<div class="msg ${m.uid===currentUser.uid?"me":""}"><b>${esc(m.name)}:</b> ${esc(m.text)}</div>`});msgs.innerHTML=h||"No messages yet"})}
+    async function sendMsg(){let t=chatInput.value.trim();if(!t)return;chatInput.value="";await db.collection("chat").add({text:t,name:myName,uid:currentUser.uid,createdAt:Date.now()})}
   </script>
-
 </body>
 </html>
