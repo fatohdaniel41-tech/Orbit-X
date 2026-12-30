@@ -5,123 +5,153 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orbit X</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
+*{box-sizing:border-box;font-family:Arial,sans-serif;max-width:100%}
+html,body{width:100%;overflow-x:hidden}
 body{margin:0;background:#07071a;color:#fff;padding-bottom:85px}
-header{position:sticky;top:0;background:#0b0b24;padding:14px;z-index:5}
+button{border:1px solid rgba(168,85,247,.5);background:linear-gradient(145deg,#1e1b3a,#0f0f26);color:#fff;border-radius:999px;padding:10px 14px;font-weight:800;font-size:14px;box-shadow:0 0 14px rgba(168,85,247,.35)}
+button:active{transform:scale(.94);background:linear-gradient(90deg,#7c3aed,#d946ef)}
+header{position:sticky;top:0;background:#0b0b24;padding:12px;z-index:5}
 .top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:28px;font-weight:900}
-.logo span{color:#a855f7}
-.icons{display:flex;gap:8px}
-.icon{width:42px;height:42px;border:0;border-radius:50%;background:#1e1b3a;color:#fff;font-size:19px}
-.tabs{display:flex;gap:10px;margin-top:14px}
-.tabs button{flex:1;padding:12px;border:0;border-radius:25px;background:#1e1b3a;color:#fff;font-weight:700}
-.tabs .active{background:linear-gradient(90deg,#7c3aed,#d946ef)}
-.card{margin:14px;padding:16px;background:#12122b;border:1px solid #2e1065;border-radius:22px}
+.logo{font-size:26px;font-weight:900}.logo span{color:#c026d3}
+.icons{display:flex;gap:7px}.icon{width:40px;height:40px;padding:0;border-radius:50%}
+.tabs{display:flex;gap:8px;margin-top:12px}.tabs button{flex:1}
+.active,.post{background:linear-gradient(90deg,#7c3aed,#d946ef)!important}
+.card{margin:12px;padding:15px;background:#12122b;border:1px solid #2e1065;border-radius:22px}
 .mind{display:flex;gap:10px;align-items:center}
-.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ec4899);display:grid;place-items:center;font-weight:900;flex:none}
-.mind input{flex:1;padding:14px;border:0;border-radius:25px;background:#1e1b3a;color:#fff}
-.actions{display:flex;gap:10px;margin-top:14px}
-.actions button{flex:1;padding:12px;border:0;border-radius:25px;background:#1e1b3a;color:#fff;font-weight:700}
-.actions .post{background:linear-gradient(90deg,#7c3aed,#d946ef)}
-.stories{display:flex;gap:14px;overflow:auto;padding:4px 14px}
-.story{text-align:center;font-size:13px}
-.ring{width:68px;height:68px;padding:3px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#ec4899)}
-.ring div{width:100%;height:100%;border-radius:50%;background:#1e1b3a;display:grid;place-items:center;font-size:26px}
-.posthead{display:flex;gap:10px;align-items:center}
-.posthead small{color:#aaa}
-.postimg{width:100%;height:320px;object-fit:cover;border-radius:18px;margin-top:14px}
-.postbtns{display:flex;gap:8px;margin-top:12px}
-.postbtns button{flex:1;padding:11px;border:0;border-radius:25px;background:#1e1b3a;color:#fff;font-weight:700}
-nav{position:fixed;left:0;right:0;bottom:0;height:74px;background:#0b0b24;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #2e1065}
-nav button{background:none;border:0;color:#fff;font-size:22px}
-nav small{display:block;font-size:11px;margin-top:3px}
-.plus{width:56px;height:56px;border-radius:50%!important;background:linear-gradient(135deg,#7c3aed,#d946ef)!important;font-size:32px!important;margin-top:-28px}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ec4899);display:grid;place-items:center;font-weight:900;flex:none}
+input{flex:1;min-width:0;padding:13px;border:0;border-radius:25px;background:#1e1b3a;color:#fff}
+.actions,.postbtns{display:flex;gap:8px;margin-top:12px}
+.actions button,.postbtns button{flex:1}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:4px 14px}
+.story{text-align:center;font-size:13px;flex:none}
+.ring{width:66px;height:66px;padding:3px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#ec4899)}
+.ring div{width:100%;height:100%;border-radius:50%;background:#1e1b3a;display:grid;place-items:center;font-size:25px}
+.posthead{display:flex;gap:10px;align-items:center}.posthead small{color:#aaa}
+.postimg{width:100%;height:300px;object-fit:cover;border-radius:18px;margin-top:12px}
+.msg{padding:10px 13px;border-radius:18px;margin:7px 0;max-width:80%;width:fit-content}
+.me{background:linear-gradient(90deg,#7c3aed,#d946ef);margin-left:auto}
+.them{background:#1e1b3a}
+nav{position:fixed;left:0;right:0;bottom:0;height:72px;background:#0b0b24;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #2e1065;z-index:5}
+nav button{background:none;border:0;box-shadow:none;padding:4px;font-size:21px}
+nav small{display:block;font-size:11px}
+.plus{width:54px;height:54px;border-radius:50%!important;background:linear-gradient(135deg,#7c3aed,#d946ef)!important;margin-top:-26px}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="top">
-    <div class="logo">Orbit <span>X</span></div>
-    <div class="icons">
-      <button class="icon">🎥</button>
-      <button class="icon">🔍</button>
-      <button class="icon">♡</button>
-      <button class="icon">🛍️</button>
-    </div>
-  </div>
-  <div class="tabs">
-    <button class="active">👥 Friends</button>
-    <button>💬 Chat</button>
-    <button>⚙️ Settings</button>
-  </div>
+<div class="top"><div class="logo">Orbit <span>X</span></div>
+<div class="icons"><button class="icon">🎥</button><button class="icon">🔍</button><button class="icon">♡</button><button class="icon">🛍️</button></div></div>
+<div class="tabs">
+<button class="active">👥 Friends</button>
+<button onclick="openChat()">💬 Chat</button>
+<button>⚙️ Settings</button>
+</div>
 </header>
 
+<section id="chatPage" class="card" style="display:none">
+<h3>💬 Chat</h3>
+<p style="color:#aaa">🔒 Private = only you + that person see it</p>
+<div class="actions">
+<button onclick="showPrivate()">👤 Private Chat</button>
+<button class="post" onclick="createGroup()">👥 Create Group</button>
+</div>
+
+<div id="people"></div>
+<div id="groups"></div>
+
+<div id="chatBox" style="display:none;margin-top:16px">
+<h4 id="chatTitle"></h4>
+<div id="msgs" style="min-height:140px"></div>
+<div class="mind">
+<input id="chatText" placeholder="Type message...">
+<button class="post" onclick="sendMsg()">Send</button>
+</div>
+</div>
+</section>
+
 <section class="card">
-  <div class="mind">
-    <div class="avatar">U</div>
-    <input id="text" placeholder="What's on your mind?">
-  </div>
-  <div class="actions">
-    <button>🖼️ Picture</button>
-    <button>🎬 Video</button>
-    <button class="post" onclick="addPost()">Post</button>
-  </div>
+<div class="mind"><div class="avatar">U</div><input id="text" placeholder="What's on your mind?"></div>
+<div class="actions"><button>🖼️ Picture</button><button>🎬 Video</button><button class="post" onclick="addPost()">Post</button></div>
 </section>
 
 <div class="stories">
-  <div class="story"><div class="ring"><div>➕</div></div>Your story</div>
-  <div class="story"><div class="ring"><div>😎</div></div>Kwame</div>
-  <div class="story"><div class="ring"><div>🌸</div></div>Ama</div>
-  <div class="story"><div class="ring"><div>🔥</div></div>Kojo</div>
-  <div class="story"><div class="ring"><div>⭐</div></div>Efua</div>
+<div class="story"><div class="ring"><div>➕</div></div>Your story</div>
+<div class="story"><div class="ring"><div>😎</div></div>Kwame</div>
+<div class="story"><div class="ring"><div>🌸</div></div>Ama</div>
+<div class="story"><div class="ring"><div>🔥</div></div>Kojo</div>
 </div>
 
 <main id="feed">
-  <section class="card">
-    <div class="posthead">
-      <div class="avatar">K</div>
-      <div><b>Kwame Mensah</b><br><small>2h • Kumasi 🌍</small></div>
-    </div>
-    <p>Beautiful day in Kumasi 🇬🇭🔥</p>
-    <img class="postimg" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900">
-    <div class="postbtns">
-      <button onclick="like(this)">👍 Like</button>
-      <button>💬 Comment</button>
-      <button>↗️ Share</button>
-    </div>
-  </section>
+<section class="card">
+<div class="posthead"><div class="avatar">K</div><div><b>Kwame Mensah</b><br><small>2h • Kumasi 🌍</small></div></div>
+<p>Beautiful day in Kumasi 🇬🇭🔥</p>
+<img class="postimg" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900">
+<div class="postbtns"><button onclick="like(this)">👍 Like</button><button>💬 Comment</button><button>↗️ Share</button></div>
+</section>
 </main>
 
 <nav>
-  <button>🏠<small>Home</small></button>
-  <button>🎬<small>Reels</small></button>
-  <button class="plus">➕</button>
-  <button>🛒<small>Market</small></button>
-  <button>👤<small>Profile</small></button>
+<button>🏠<small>Home</small></button>
+<button>🎬<small>Reels</small></button>
+<button class="plus">➕</button>
+<button>🛒<small>Market</small></button>
+<button>👤<small>Profile</small></button>
 </nav>
 
 <script>
-function like(btn){
-  btn.textContent = btn.textContent.includes("❤️") ? "👍 Like" : "❤️ Liked";
+let currentChat="";
+let chats={}; // privateChats + groupChats saved here, connect Firebase here
+
+function openChat(){
+ let p=document.getElementById("chatPage");
+ p.style.display=p.style.display=="none"?"block":"none";
+ p.scrollIntoView({behavior:"smooth"});
 }
+function showPrivate(){
+ document.getElementById("people").innerHTML=
+ ["Kwame","Ama","Kojo","Efua"].map(n=>
+ `<div class="actions"><button onclick="openPrivate('${n}')">👤 ${n} 🔒</button></div>`).join("");
+}
+function openPrivate(name){
+ currentChat="private_"+name;
+ openBox("🔒 "+name);
+}
+function createGroup(){
+ let name=prompt("Group name?");
+ if(!name)return;
+ document.getElementById("groups").innerHTML+=
+ `<div class="actions"><button onclick="openGroup('${name}')">👥 ${name}</button></div>`;
+ openGroup(name);
+}
+function openGroup(name){
+ currentChat="group_"+name;
+ openBox("👥 "+name);
+}
+function openBox(title){
+ document.getElementById("chatBox").style.display="block";
+ document.getElementById("chatTitle").textContent=title;
+ if(!chats[currentChat])chats[currentChat]=[];
+ renderMsgs();
+}
+function renderMsgs(){
+ document.getElementById("msgs").innerHTML=
+ chats[currentChat].map(m=>`<div class="msg me">${m}</div>`).join("");
+}
+function sendMsg(){
+ let t=document.getElementById("chatText").value.trim();
+ if(!t||!currentChat)return;
+ chats[currentChat].push(t);
+ document.getElementById("chatText").value="";
+ renderMsgs();
+}
+function like(b){b.textContent=b.textContent.includes("❤️")?"👍 Like":"❤️ Liked"}
 function addPost(){
-  const text = document.getElementById("text").value.trim();
-  if(!text) return alert("Write something first");
-  document.getElementById("feed").insertAdjacentHTML("afterbegin", `
-    <section class="card">
-      <div class="posthead">
-        <div class="avatar">U</div>
-        <div><b>You</b><br><small>Now • 🌍</small></div>
-      </div>
-      <p>${text}</p>
-      <div class="postbtns">
-        <button onclick="like(this)">👍 Like</button>
-        <button>💬 Comment</button>
-        <button>↗️ Share</button>
-      </div>
-    </section>`);
-  document.getElementById("text").value = "";
+ let t=document.getElementById("text").value.trim();
+ if(!t)return alert("Write something first");
+ document.getElementById("feed").insertAdjacentHTML("afterbegin",
+ `<section class="card"><div class="posthead"><div class="avatar">U</div><div><b>You</b><br><small>Now • 🌍</small></div></div><p>${t}</p><div class="postbtns"><button onclick="like(this)">👍 Like</button><button>💬 Comment</button><button>↗️ Share</button></div></section>`);
+ document.getElementById("text").value="";
 }
 </script>
 </body>
